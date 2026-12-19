@@ -1,0 +1,42 @@
+import { Outlet } from 'react-router-dom';
+import {
+  Activity,
+  FileText,
+  HeartPulse,
+  LayoutDashboard,
+  Pill,
+  Settings,
+  ShieldAlert,
+  Sparkles,
+  UploadCloud,
+} from 'lucide-react';
+import { Sidebar, type NavItem } from './Sidebar';
+import { MobileNavigation } from './MobileNavigation';
+
+const PATIENT_NAV_ITEMS: NavItem[] = [
+  { to: '/patient/dashboard', label: 'Overview', icon: LayoutDashboard },
+  { to: '/patient/upload', label: 'Upload Documents', icon: UploadCloud },
+  { to: '/patient/prescriptions', label: 'My Prescriptions', icon: Pill },
+  { to: '/patient/timeline', label: 'Medical Timeline', icon: Activity },
+  { to: '/patient/safety', label: 'Medicine Safety', icon: ShieldAlert },
+  { to: '/patient/summary', label: 'AI Health Summary', icon: Sparkles },
+  { to: '/patient/healthpass', label: 'Emergency HealthPass', icon: HeartPulse },
+  { to: '/patient/settings', label: 'Consent & Profile', icon: Settings },
+];
+
+// Keep FileText imported if needed in future; avoid unused import error
+void FileText;
+
+export function PatientLayout() {
+  return (
+    <div className="min-h-screen bg-[#F4F8FF] text-[#0F2544]">
+      <Sidebar portalLabel="Patient" items={PATIENT_NAV_ITEMS} />
+      <MobileNavigation portalLabel="Patient" items={PATIENT_NAV_ITEMS} />
+      <main className="lg:pl-72 min-h-screen">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 py-6 sm:py-8 pb-24">
+          <Outlet />
+        </div>
+      </main>
+    </div>
+  );
+}

@@ -1,20 +1,123 @@
-
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Manrope:wght@500;600;700;800&display=swap');
 @import "tailwindcss";
 
 :root {
-  font-family: 'DM Sans', sans-serif;
-  color: #142C4C;
-  background: #F8FBFF;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
+  --veyra-navy: #07152e;
+  --veyra-navy-mid: #0b2042;
+  --veyra-royal: #174a91;
+  --veyra-primary: #2879e8;
+  --veyra-primary-dark: #1559c5;
+  --veyra-cyan: #55c8ff;
+  --veyra-ice: #eef5ff;
+  --veyra-surface: #f5f9ff;
+  --veyra-white: #ffffff;
+  --veyra-text: #0f2544;
+  --veyra-muted: #5c718c;
+  --veyra-border: #dbe7f5;
+  --veyra-shadow-sm: 0 8px 24px rgba(10, 34, 72, 0.06);
+  --veyra-shadow-md: 0 18px 46px rgba(10, 34, 72, 0.1);
+  --veyra-shadow-lg: 0 28px 72px rgba(7, 21, 46, 0.22);
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
 body {
   margin: 0;
   min-width: 320px;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--veyra-text);
+  background: var(--veyra-surface);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Manrope', 'DM Sans', sans-serif;
+}
+
+::selection {
+  background: #bdd9ff;
+  color: var(--veyra-navy);
+}
+
+/* Architectural grid overlays (TechFiesta-inspired depth) */
+.veyra-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(99, 201, 245, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 201, 245, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.veyra-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(40, 121, 232, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(40, 121, 232, 0.055) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eef4fc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b7cde8;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #89add8;
+}
+
+@keyframes veyraPulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes veyraFloatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-veyra-float {
+  animation: veyraFloatSlow 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

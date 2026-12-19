@@ -1,0 +1,60 @@
+.veyra-hero-bg {
+  background:
+    radial-gradient(ellipse 65% 55% at 78% 36%, rgba(40, 121, 232, 0.34), transparent 62%),
+    radial-gradient(ellipse 50% 45% at 15% 88%, rgba(85, 200, 255, 0.16), transparent 55%),
+    linear-gradient(125deg, #050f22 0%, #07152e 42%, #0c244c 76%, #133972 100%);
+}
+
+.veyra-orb-drift {
+  animation: veyraOrbDrift 12s ease-in-out infinite alternate;
+}
+
+.veyra-orb-drift-slow {
+  animation: veyraOrbDrift 17s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes veyraOrbDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(26px, -22px, 0) scale(1.08);
+  }
+}
+
+.veyra-scan-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.veyra-scan-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(85, 200, 255, 0.12) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: veyraShimmer 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes veyraShimmer {
+  0%, 55% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .veyra-orb-drift,
+  .veyra-orb-drift-slow,
+  .veyra-scan-line::after {
+    animation: none !important;
+  }
+}
