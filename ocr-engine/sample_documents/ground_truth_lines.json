@@ -1,0 +1,1404 @@
+{
+ "rx_clear.png": [
+  {
+   "text": "Sunrise Family Clinic",
+   "box": [
+    80,
+    81,
+    524,
+    127
+   ],
+   "page": 1
+  },
+  {
+   "text": "12 Lake View Road, Pune (synthetic address)",
+   "box": [
+    80,
+    141,
+    647,
+    168
+   ],
+   "page": 1
+  },
+  {
+   "text": "Dr. Ananya Rao, MBBS, MD",
+   "box": [
+    80,
+    209,
+    461,
+    238
+   ],
+   "page": 1
+  },
+  {
+   "text": "Date: 01/12/2026",
+   "box": [
+    820,
+    208,
+    1073,
+    233
+   ],
+   "page": 1
+  },
+  {
+   "text": "Patient: Sample Patient (synthetic)",
+   "box": [
+    80,
+    256,
+    514,
+    283
+   ],
+   "page": 1
+  },
+  {
+   "text": "Age: 40",
+   "box": [
+    820,
+    259,
+    916,
+    283
+   ],
+   "page": 1
+  },
+  {
+   "text": "Rx",
+   "box": [
+    80,
+    373,
+    128,
+    403
+   ],
+   "page": 1
+  },
+  {
+   "text": "1. Tab Paracetamol 500 mg",
+   "box": [
+    80,
+    447,
+    473,
+    478
+   ],
+   "page": 1
+  },
+  {
+   "text": "1-0-1",
+   "box": [
+    640,
+    449,
+    715,
+    472
+   ],
+   "page": 1
+  },
+  {
+   "text": "x 5 days",
+   "box": [
+    799,
+    447,
+    915,
+    478
+   ],
+   "page": 1
+  },
+  {
+   "text": "(after food)",
+   "box": [
+    960,
+    446,
+    1121,
+    475
+   ],
+   "page": 1
+  },
+  {
+   "text": "2. Cap Amoxicillin 500 mg",
+   "box": [
+    80,
+    527,
+    449,
+    558
+   ],
+   "page": 1
+  },
+  {
+   "text": "1 cap TDS",
+   "box": [
+    640,
+    529,
+    786,
+    558
+   ],
+   "page": 1
+  },
+  {
+   "text": "x 7 days",
+   "box": [
+    799,
+    527,
+    915,
+    558
+   ],
+   "page": 1
+  },
+  {
+   "text": "3. Syp Ambroxol 15 mg/5 ml",
+   "box": [
+    80,
+    607,
+    482,
+    638
+   ],
+   "page": 1
+  },
+  {
+   "text": "5 ml BD",
+   "box": [
+    640,
+    607,
+    750,
+    632
+   ],
+   "page": 1
+  },
+  {
+   "text": "x 5 days",
+   "box": [
+    799,
+    607,
+    915,
+    638
+   ],
+   "page": 1
+  },
+  {
+   "text": "4. Tab Pantoprazole 40 mg",
+   "box": [
+    80,
+    687,
+    464,
+    718
+   ],
+   "page": 1
+  },
+  {
+   "text": "OD AC",
+   "box": [
+    640,
+    689,
+    734,
+    712
+   ],
+   "page": 1
+  },
+  {
+   "text": "x 14 days",
+   "box": [
+    799,
+    687,
+    934,
+    718
+   ],
+   "page": 1
+  },
+  {
+   "text": "Advice: Drink plenty of fluids. Review after 5 days.",
+   "box": [
+    80,
+    807,
+    706,
+    833
+   ],
+   "page": 1
+  },
+  {
+   "text": "Signature",
+   "box": [
+    820,
+    929,
+    944,
+    953
+   ],
+   "page": 1
+  }
+ ],
+ "rx_rotated.jpg": [
+  {
+   "text": "Lotus Care Hospital",
+   "box": [
+    80,
+    81,
+    499,
+    126
+   ],
+   "page": 1
+  },
+  {
+   "text": "45 Station Road, Nashik (synthetic address)",
+   "box": [
+    80,
+    141,
+    625,
+    168
+   ],
+   "page": 1
+  },
+  {
+   "text": "Dr. Vikram Mehta, MBBS",
+   "box": [
+    80,
+    207,
+    425,
+    236
+   ],
+   "page": 1
+  },
+  {
+   "text": "Date: 15-11-2026",
+   "box": [
+    820,
+    209,
+    1071,
+    232
+   ],
+   "page": 1
+  },
+  {
+   "text": "Patient: Sample Patient (synthetic)",
+   "box": [
+    80,
+    256,
+    514,
+    283
+   ],
+   "page": 1
+  },
+  {
+   "text": "Age: 40",
+   "box": [
+    820,
+    259,
+    916,
+    283
+   ],
+   "page": 1
+  },
+  {
+   "text": "Rx",
+   "box": [
+    80,
+    373,
+    128,
+    403
+   ],
+   "page": 1
+  },
+  {
+   "text": "1. Tab Azithromycin 500 mg",
+   "box": [
+    80,
+    447,
+    478,
+    478
+   ],
+   "page": 1
+  },
+  {
+   "text": "1-0-0",
+   "box": [
+    680,
+    449,
+    755,
+    472
+   ],
+   "page": 1
+  },
+  {
+   "text": "x 3 days",
+   "box": [
+    839,
+    447,
+    955,
+    478
+   ],
+   "page": 1
+  },
+  {
+   "text": "2. Tab Cetirizine 10 mg",
+   "box": [
+    80,
+    527,
+    407,
+    558
+   ],
+   "page": 1
+  },
+  {
+   "text": "0-0-1",
+   "box": [
+    680,
+    529,
+    755,
+    552
+   ],
+   "page": 1
+  },
+  {
+   "text": "x 5 days",
+   "box": [
+    839,
+    527,
+    955,
+    558
+   ],
+   "page": 1
+  },
+  {
+   "text": "3. Tab Dolo 650",
+   "box": [
+    80,
+    607,
+    307,
+    632
+   ],
+   "page": 1
+  },
+  {
+   "text": "SOS",
+   "box": [
+    680,
+    609,
+    741,
+    632
+   ],
+   "page": 1
+  },
+  {
+   "text": "Advice: Steam inhalation twice a day.",
+   "box": [
+    80,
+    727,
+    547,
+    753
+   ],
+   "page": 1
+  },
+  {
+   "text": "Signature",
+   "box": [
+    820,
+    849,
+    944,
+    873
+   ],
+   "page": 1
+  }
+ ],
+ "rx_blurred.jpg": [
+  {
+   "text": "Green Valley Clinic",
+   "box": [
+    80,
+    81,
+    483,
+    127
+   ],
+   "page": 1
+  },
+  {
+   "text": "8 Hill Road, Mumbai (synthetic address)",
+   "box": [
+    80,
+    141,
+    579,
+    168
+   ],
+   "page": 1
+  },
+  {
+   "text": "Dr. Sana Iqbal, MD",
+   "box": [
+    80,
+    207,
+    342,
+    238
+   ],
+   "page": 1
+  },
+  {
+   "text": "Date: 08/12/2026",
+   "box": [
+    820,
+    208,
+    1073,
+    233
+   ],
+   "page": 1
+  },
+  {
+   "text": "Patient: Sample Patient (synthetic)",
+   "box": [
+    80,
+    256,
+    514,
+    283
+   ],
+   "page": 1
+  },
+  {
+   "text": "Age: 40",
+   "box": [
+    820,
+    259,
+    916,
+    283
+   ],
+   "page": 1
+  },
+  {
+   "text": "Rx",
+   "box": [
+    80,
+    373,
+    128,
+    403
+   ],
+   "page": 1
+  },
+  {
+   "text": "1. Tab Metformin 500 mg",
+   "box": [
+    80,
+    447,
+    441,
+    478
+   ],
+   "page": 1
+  },
+  {
+   "text": "1-0-1",
+   "box": [
+    640,
+    449,
+    715,
+    472
+   ],
+   "page": 1
+  },
+  {
+   "text": "PC",
+   "box": [
+    800,
+    449,
+    841,
+    472
+   ],
+   "page": 1
+  },
+  {
+   "text": "x 30 days",
+   "box": [
+    899,
+    447,
+    1034,
+    478
+   ],
+   "page": 1
+  },
+  {
+   "text": "2. Tab Telmisartan 40 mg",
+   "box": [
+    80,
+    527,
+    440,
+    558
+   ],
+   "page": 1
+  },
+  {
+   "text": "1-0-0",
+   "box": [
+    640,
+    529,
+    715,
+    552
+   ],
+   "page": 1
+  },
+  {
+   "text": "x 30 days",
+   "box": [
+    899,
+    527,
+    1034,
+    558
+   ],
+   "page": 1
+  },
+  {
+   "text": "3. Tab Atorvastatin 10 mg",
+   "box": [
+    80,
+    607,
+    443,
+    638
+   ],
+   "page": 1
+  },
+  {
+   "text": "0-0-1",
+   "box": [
+    640,
+    609,
+    715,
+    632
+   ],
+   "page": 1
+  },
+  {
+   "text": "HS",
+   "box": [
+    800,
+    609,
+    843,
+    632
+   ],
+   "page": 1
+  },
+  {
+   "text": "x 30 days",
+   "box": [
+    899,
+    607,
+    1034,
+    638
+   ],
+   "page": 1
+  },
+  {
+   "text": "Advice: Low salt diet. Review after 1 month.",
+   "box": [
+    80,
+    727,
+    627,
+    748
+   ],
+   "page": 1
+  },
+  {
+   "text": "Signature",
+   "box": [
+    820,
+    849,
+    944,
+    873
+   ],
+   "page": 1
+  }
+ ],
+ "lab_report.png": [
+  {
+   "text": "CityCare Diagnostics Laboratory",
+   "box": [
+    80,
+    81,
+    750,
+    125
+   ],
+   "page": 1
+  },
+  {
+   "text": "21 MG Road, Bengaluru (synthetic address)",
+   "box": [
+    80,
+    141,
+    628,
+    168
+   ],
+   "page": 1
+  },
+  {
+   "text": "Patient: Sample Patient (synthetic)",
+   "box": [
+    80,
+    206,
+    514,
+    233
+   ],
+   "page": 1
+  },
+  {
+   "text": "Age: 45 Yrs",
+   "box": [
+    760,
+    209,
+    901,
+    233
+   ],
+   "page": 1
+  },
+  {
+   "text": "Report Date: 05/12/2026",
+   "box": [
+    80,
+    253,
+    388,
+    278
+   ],
+   "page": 1
+  },
+  {
+   "text": "Collected: 04/12/2026",
+   "box": [
+    760,
+    253,
+    1039,
+    274
+   ],
+   "page": 1
+  },
+  {
+   "text": "Test Name",
+   "box": [
+    80,
+    350,
+    224,
+    370
+   ],
+   "page": 1
+  },
+  {
+   "text": "Result",
+   "box": [
+    560,
+    349,
+    645,
+    370
+   ],
+   "page": 1
+  },
+  {
+   "text": "Unit",
+   "box": [
+    720,
+    350,
+    776,
+    370
+   ],
+   "page": 1
+  },
+  {
+   "text": "Reference Range",
+   "box": [
+    900,
+    348,
+    1135,
+    376
+   ],
+   "page": 1
+  },
+  {
+   "text": "HbA1c",
+   "box": [
+    80,
+    419,
+    172,
+    440
+   ],
+   "page": 1
+  },
+  {
+   "text": "5.6",
+   "box": [
+    560,
+    420,
+    601,
+    440
+   ],
+   "page": 1
+  },
+  {
+   "text": "%",
+   "box": [
+    720,
+    420,
+    742,
+    440
+   ],
+   "page": 1
+  },
+  {
+   "text": "4.0-5.6",
+   "box": [
+    900,
+    420,
+    990,
+    440
+   ],
+   "page": 1
+  },
+  {
+   "text": "Fasting Blood Glucose",
+   "box": [
+    80,
+    489,
+    383,
+    516
+   ],
+   "page": 1
+  },
+  {
+   "text": "92",
+   "box": [
+    560,
+    490,
+    594,
+    510
+   ],
+   "page": 1
+  },
+  {
+   "text": "mg/dL",
+   "box": [
+    720,
+    489,
+    808,
+    516
+   ],
+   "page": 1
+  },
+  {
+   "text": "70-100",
+   "box": [
+    900,
+    490,
+    993,
+    510
+   ],
+   "page": 1
+  },
+  {
+   "text": "TSH",
+   "box": [
+    80,
+    560,
+    138,
+    580
+   ],
+   "page": 1
+  },
+  {
+   "text": "6.8",
+   "box": [
+    560,
+    560,
+    601,
+    580
+   ],
+   "page": 1
+  },
+  {
+   "text": "uIU/mL",
+   "box": [
+    720,
+    559,
+    819,
+    581
+   ],
+   "page": 1
+  },
+  {
+   "text": "0.4-4.0",
+   "box": [
+    900,
+    560,
+    990,
+    580
+   ],
+   "page": 1
+  },
+  {
+   "text": "H",
+   "box": [
+    1120,
+    560,
+    1142,
+    580
+   ],
+   "page": 1
+  },
+  {
+   "text": "Haemoglobin",
+   "box": [
+    80,
+    629,
+    264,
+    656
+   ],
+   "page": 1
+  },
+  {
+   "text": "12.1",
+   "box": [
+    560,
+    630,
+    618,
+    650
+   ],
+   "page": 1
+  },
+  {
+   "text": "g/dL",
+   "box": [
+    720,
+    629,
+    783,
+    656
+   ],
+   "page": 1
+  },
+  {
+   "text": "13.0-17.0",
+   "box": [
+    900,
+    630,
+    1024,
+    650
+   ],
+   "page": 1
+  },
+  {
+   "text": "L",
+   "box": [
+    1120,
+    630,
+    1138,
+    650
+   ],
+   "page": 1
+  },
+  {
+   "text": "Vitamin D (25-OH)",
+   "box": [
+    80,
+    696,
+    319,
+    722
+   ],
+   "page": 1
+  },
+  {
+   "text": "18.2",
+   "box": [
+    560,
+    700,
+    618,
+    720
+   ],
+   "page": 1
+  },
+  {
+   "text": "ng/mL",
+   "box": [
+    720,
+    699,
+    808,
+    726
+   ],
+   "page": 1
+  },
+  {
+   "text": "30-100",
+   "box": [
+    900,
+    700,
+    993,
+    720
+   ],
+   "page": 1
+  },
+  {
+   "text": "L",
+   "box": [
+    1120,
+    700,
+    1138,
+    720
+   ],
+   "page": 1
+  },
+  {
+   "text": "End of report",
+   "box": [
+    80,
+    826,
+    237,
+    851
+   ],
+   "page": 1
+  }
+ ],
+ "lab_report_text.pdf": [
+  {
+   "text": "Metro Path Labs",
+   "box": [
+    50,
+    42,
+    185.0,
+    60
+   ],
+   "page": 1
+  },
+  {
+   "text": "7 Ring Road, Delhi (synthetic address)",
+   "box": [
+    50,
+    72,
+    240.0,
+    82
+   ],
+   "page": 1
+  },
+  {
+   "text": "Patient: Sample Patient (synthetic)",
+   "box": [
+    50,
+    105,
+    225.0,
+    115
+   ],
+   "page": 1
+  },
+  {
+   "text": "Age: 52 Yrs",
+   "box": [
+    350,
+    105,
+    405.0,
+    115
+   ],
+   "page": 1
+  },
+  {
+   "text": "Reported on: 10 Dec 2026",
+   "box": [
+    50,
+    122,
+    170.0,
+    132
+   ],
+   "page": 1
+  },
+  {
+   "text": "Investigation",
+   "box": [
+    50,
+    159,
+    121.5,
+    170
+   ],
+   "page": 1
+  },
+  {
+   "text": "Result",
+   "box": [
+    250,
+    159,
+    283.0,
+    170
+   ],
+   "page": 1
+  },
+  {
+   "text": "Units",
+   "box": [
+    330,
+    159,
+    357.5,
+    170
+   ],
+   "page": 1
+  },
+  {
+   "text": "Biological Ref. Interval",
+   "box": [
+    420,
+    159,
+    552.0,
+    170
+   ],
+   "page": 1
+  },
+  {
+   "text": "Total Cholesterol",
+   "box": [
+    50,
+    184.0,
+    143.5,
+    195.0
+   ],
+   "page": 1
+  },
+  {
+   "text": "212",
+   "box": [
+    250,
+    184.0,
+    266.5,
+    195.0
+   ],
+   "page": 1
+  },
+  {
+   "text": "mg/dL",
+   "box": [
+    330,
+    184.0,
+    357.5,
+    195.0
+   ],
+   "page": 1
+  },
+  {
+   "text": "< 200",
+   "box": [
+    420,
+    184.0,
+    447.5,
+    195.0
+   ],
+   "page": 1
+  },
+  {
+   "text": "H",
+   "box": [
+    540,
+    184.0,
+    545.5,
+    195.0
+   ],
+   "page": 1
+  },
+  {
+   "text": "LDL Cholesterol",
+   "box": [
+    50,
+    206.0,
+    132.5,
+    217.0
+   ],
+   "page": 1
+  },
+  {
+   "text": "138",
+   "box": [
+    250,
+    206.0,
+    266.5,
+    217.0
+   ],
+   "page": 1
+  },
+  {
+   "text": "mg/dL",
+   "box": [
+    330,
+    206.0,
+    357.5,
+    217.0
+   ],
+   "page": 1
+  },
+  {
+   "text": "< 100",
+   "box": [
+    420,
+    206.0,
+    447.5,
+    217.0
+   ],
+   "page": 1
+  },
+  {
+   "text": "H",
+   "box": [
+    540,
+    206.0,
+    545.5,
+    217.0
+   ],
+   "page": 1
+  },
+  {
+   "text": "HDL Cholesterol",
+   "box": [
+    50,
+    228.0,
+    132.5,
+    239.0
+   ],
+   "page": 1
+  },
+  {
+   "text": "45",
+   "box": [
+    250,
+    228.0,
+    261.0,
+    239.0
+   ],
+   "page": 1
+  },
+  {
+   "text": "mg/dL",
+   "box": [
+    330,
+    228.0,
+    357.5,
+    239.0
+   ],
+   "page": 1
+  },
+  {
+   "text": "> 40",
+   "box": [
+    420,
+    228.0,
+    442.0,
+    239.0
+   ],
+   "page": 1
+  },
+  {
+   "text": "Serum Creatinine",
+   "box": [
+    50,
+    250.0,
+    138.0,
+    261.0
+   ],
+   "page": 1
+  },
+  {
+   "text": "0.9",
+   "box": [
+    250,
+    250.0,
+    266.5,
+    261.0
+   ],
+   "page": 1
+  },
+  {
+   "text": "mg/dL",
+   "box": [
+    330,
+    250.0,
+    357.5,
+    261.0
+   ],
+   "page": 1
+  },
+  {
+   "text": "0.7-1.3",
+   "box": [
+    420,
+    250.0,
+    458.5,
+    261.0
+   ],
+   "page": 1
+  }
+ ],
+ "rx_scanned.pdf": [
+  {
+   "text": "Shanti Clinic",
+   "box": [
+    80,
+    81,
+    349,
+    118
+   ],
+   "page": 1
+  },
+  {
+   "text": "3 Temple Street, Jaipur (synthetic address)",
+   "box": [
+    80,
+    141,
+    622,
+    168
+   ],
+   "page": 1
+  },
+  {
+   "text": "Dr. Rahul Verma, MBBS",
+   "box": [
+    80,
+    207,
+    409,
+    236
+   ],
+   "page": 1
+  },
+  {
+   "text": "Date: 20/11/2026",
+   "box": [
+    820,
+    208,
+    1073,
+    233
+   ],
+   "page": 1
+  },
+  {
+   "text": "Patient: Sample Patient (synthetic)",
+   "box": [
+    80,
+    256,
+    514,
+    283
+   ],
+   "page": 1
+  },
+  {
+   "text": "Age: 40",
+   "box": [
+    820,
+    259,
+    916,
+    283
+   ],
+   "page": 1
+  },
+  {
+   "text": "Rx",
+   "box": [
+    80,
+    373,
+    128,
+    403
+   ],
+   "page": 1
+  },
+  {
+   "text": "1. Cap Omeprazole 20 mg",
+   "box": [
+    80,
+    447,
+    452,
+    478
+   ],
+   "page": 1
+  },
+  {
+   "text": "1-0-0",
+   "box": [
+    640,
+    449,
+    715,
+    472
+   ],
+   "page": 1
+  },
+  {
+   "text": "AC",
+   "box": [
+    800,
+    449,
+    842,
+    472
+   ],
+   "page": 1
+  },
+  {
+   "text": "x 14 days",
+   "box": [
+    899,
+    447,
+    1034,
+    478
+   ],
+   "page": 1
+  },
+  {
+   "text": "2. Tab Montelukast 10 mg",
+   "box": [
+    80,
+    527,
+    451,
+    558
+   ],
+   "page": 1
+  },
+  {
+   "text": "0-0-1",
+   "box": [
+    640,
+    529,
+    715,
+    552
+   ],
+   "page": 1
+  },
+  {
+   "text": "x 10 days",
+   "box": [
+    899,
+    527,
+    1034,
+    558
+   ],
+   "page": 1
+  },
+  {
+   "text": "3. Syp Cetirizine 5 mg/5 ml",
+   "box": [
+    80,
+    607,
+    458,
+    638
+   ],
+   "page": 1
+  },
+  {
+   "text": "5 ml HS",
+   "box": [
+    640,
+    607,
+    751,
+    632
+   ],
+   "page": 1
+  },
+  {
+   "text": "x 5 days",
+   "box": [
+    899,
+    607,
+    1015,
+    638
+   ],
+   "page": 1
+  },
+  {
+   "text": "Advice: Avoid cold drinks.",
+   "box": [
+    80,
+    728,
+    405,
+    748
+   ],
+   "page": 1
+  },
+  {
+   "text": "Signature",
+   "box": [
+    820,
+    849,
+    944,
+    873
+   ],
+   "page": 1
+  }
+ ]
+}
