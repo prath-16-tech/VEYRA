@@ -1,0 +1,14 @@
+# VEYRA OCR engine: full install (API + PaddleOCR engine).
+#   pip install -r requirements.txt
+# Tests only need requirements-core.txt; they never import PaddleOCR.
+# Versions checked on PyPI on 2026-12-20.
+-r requirements-core.txt
+
+# PaddlePaddle 3.3.1 publishes wheels for CPython 3.9-3.13 only. On newer
+# Pythons these lines are skipped: the service still runs (text PDFs work,
+# images return extraction_status "failed" with a clear reason).
+paddlepaddle==3.3.1 ; python_version < "3.14"
+paddleocr==3.8.0 ; python_version < "3.14"
+# Default OCR runtime (OCR_PADDLE_RUNTIME=onnxruntime). PaddleX downloads ONNX
+# versions of the official models on first use.
+onnxruntime==1.32.0

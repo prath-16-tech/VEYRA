@@ -1,0 +1,19 @@
+# VEYRA OCR engine: everything except the PaddleOCR stack.
+# Enough to run the API, the PDF text-layer path and the full test suite
+# (tests use a fake OCR engine and never download models).
+# Versions checked on PyPI on 2026-12-20.
+fastapi==0.168.3
+uvicorn[standard]==0.58.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-multipart==0.0.37
+# PaddleX 3.8 pins exactly this OpenCV build. Installing a second OpenCV
+# package (e.g. opencv-python-headless) would overwrite the same `cv2` module.
+opencv-contrib-python==4.10.0.84
+Pillow==13.0.0
+PyMuPDF==2.3
+rapidfuzz==4.0.1
+# PaddleX 3.8 requires numpy<2.4.
+numpy==2.3.5
+httpx==0.29.0
+pytest==9.2.0
