@@ -1,0 +1,596 @@
+{
+  "metadata": {
+    "dataset_id": "veyra_catalogue_v1",
+    "version": "1.0.0",
+    "last_updated": "2026-12-20",
+    "scope": "prototype_curated",
+    "description": "Structured prototype medicine catalogue with generic names, documented brand aliases, active ingredients, strengths, dosage forms, and provenance. Not an exhaustive national drug registry."
+  },
+  "medicines": [
+    {
+      "medicine_id": "MED-0001",
+      "generic_name": "Paracetamol",
+      "brand_names": ["Dolo 650", "Dolo-650", "Calpol 650", "Crocin 650"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-PARACETAMOL", "name": "Paracetamol", "strength_value": 650, "strength_unit": "mg"}
+      ],
+      "strength": "650 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022 / CDSCO public label references",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0002",
+      "generic_name": "Paracetamol",
+      "brand_names": ["Crocin", "Calpol", "Tylenol", "P-500", "Dolo 500"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-PARACETAMOL", "name": "Paracetamol", "strength_value": 500, "strength_unit": "mg"}
+      ],
+      "strength": "500 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022 / CDSCO public label references",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0003",
+      "generic_name": "Paracetamol + Caffeine",
+      "brand_names": ["Crocin Pain Relief", "Panadol Extra"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-PARACETAMOL", "name": "Paracetamol", "strength_value": 650, "strength_unit": "mg"},
+        {"ingredient_id": "ING-CAFFEINE", "name": "Caffeine", "strength_value": 50, "strength_unit": "mg"}
+      ],
+      "strength": "650 mg / 50 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference FDC entry)",
+      "is_combination": true,
+      "source_id": "SRC-CDSCO-REF",
+      "source_version": "CDSCO-FDC-Ref-2024",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0004",
+      "generic_name": "Ibuprofen + Paracetamol",
+      "brand_names": ["Combiflam", "Ibugesic Plus", "Brufen Plus"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-IBUPROFEN", "name": "Ibuprofen", "strength_value": 400, "strength_unit": "mg"},
+        {"ingredient_id": "ING-PARACETAMOL", "name": "Paracetamol", "strength_value": 325, "strength_unit": "mg"}
+      ],
+      "strength": "400 mg / 325 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference FDC entry)",
+      "is_combination": true,
+      "source_id": "SRC-CDSCO-REF",
+      "source_version": "CDSCO-FDC-Ref-2024",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0005",
+      "generic_name": "Ibuprofen",
+      "brand_names": ["Brufen 400", "Advil", "Ibugesic 400"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-IBUPROFEN", "name": "Ibuprofen", "strength_value": 400, "strength_unit": "mg"}
+      ],
+      "strength": "400 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0006",
+      "generic_name": "Paracetamol + Phenylephrine + Chlorpheniramine",
+      "brand_names": ["Sinarest New", "Wikoryl", "Cheston Cold"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-PARACETAMOL", "name": "Paracetamol", "strength_value": 500, "strength_unit": "mg"},
+        {"ingredient_id": "ING-PHENYLEPHRINE", "name": "Phenylephrine", "strength_value": 10, "strength_unit": "mg"},
+        {"ingredient_id": "ING-CHLORPHENIRAMINE", "name": "Chlorpheniramine", "strength_value": 2, "strength_unit": "mg"}
+      ],
+      "strength": "500 mg / 10 mg / 2 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference FDC entry)",
+      "is_combination": true,
+      "source_id": "SRC-CDSCO-REF",
+      "source_version": "CDSCO-FDC-Ref-2024",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0007",
+      "generic_name": "Aspirin",
+      "brand_names": ["Ecosprin 75", "Disprin CV 75", "Loprin 75"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-ASPIRIN", "name": "Aspirin", "strength_value": 75, "strength_unit": "mg"}
+      ],
+      "strength": "75 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0008",
+      "generic_name": "Diclofenac",
+      "brand_names": ["Voveran 50", "Voltaren 50", "Reactin 50"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-DICLOFENAC", "name": "Diclofenac", "strength_value": 50, "strength_unit": "mg"}
+      ],
+      "strength": "50 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0009",
+      "generic_name": "Amoxicillin",
+      "brand_names": ["Mox 500", "Novamox 500", "Amoxil 500"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-AMOXICILLIN", "name": "Amoxicillin", "strength_value": 500, "strength_unit": "mg"}
+      ],
+      "strength": "500 mg",
+      "dosage_form": "capsule",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0010",
+      "generic_name": "Amoxicillin + Clavulanic Acid",
+      "brand_names": ["Augmentin 625 Duo", "Moxikind-CV 625", "Clavam 625"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-AMOXICILLIN", "name": "Amoxicillin", "strength_value": 500, "strength_unit": "mg"},
+        {"ingredient_id": "ING-CLAVULANIC-ACID", "name": "Clavulanic Acid", "strength_value": 125, "strength_unit": "mg"}
+      ],
+      "strength": "500 mg / 125 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference FDC entry)",
+      "is_combination": true,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0011",
+      "generic_name": "Azithromycin",
+      "brand_names": ["Azithral 500", "Azee 500", "Zithromax 500"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-AZITHROMYCIN", "name": "Azithromycin", "strength_value": 500, "strength_unit": "mg"}
+      ],
+      "strength": "500 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0012",
+      "generic_name": "Clarithromycin",
+      "brand_names": ["Claribid 500", "Klacid 500"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-CLARITHROMYCIN", "name": "Clarithromycin", "strength_value": 500, "strength_unit": "mg"}
+      ],
+      "strength": "500 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-WHO-EML-2023",
+      "source_version": "WHO-EML-23rd",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0013",
+      "generic_name": "Cefixime",
+      "brand_names": ["Taxim-O 200", "Zifi 200", "Mahacef 200"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-CEFIXIME", "name": "Cefixime", "strength_value": 200, "strength_unit": "mg"}
+      ],
+      "strength": "200 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0014",
+      "generic_name": "Sulfamethoxazole + Trimethoprim",
+      "brand_names": ["Septran", "Bactrim DS", "Co-Trimoxazole"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-SULFAMETHOXAZOLE", "name": "Sulfamethoxazole", "strength_value": 800, "strength_unit": "mg"},
+        {"ingredient_id": "ING-TRIMETHOPRIM", "name": "Trimethoprim", "strength_value": 160, "strength_unit": "mg"}
+      ],
+      "strength": "800 mg / 160 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference FDC entry)",
+      "is_combination": true,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0015",
+      "generic_name": "Budesonide + Formoterol",
+      "brand_names": ["Foracort 200", "Symbicort 200/6", "Budamate 200"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-BUDESONIDE", "name": "Budesonide", "strength_value": 200, "strength_unit": "mcg"},
+        {"ingredient_id": "ING-FORMOTEROL", "name": "Formoterol", "strength_value": 6, "strength_unit": "mcg"}
+      ],
+      "strength": "200 mcg / 6 mcg",
+      "dosage_form": "inhaler",
+      "route": "inhalation",
+      "manufacturer": "Multiple (reference FDC entry)",
+      "is_combination": true,
+      "source_id": "SRC-WHO-EML-2023",
+      "source_version": "WHO-EML-23rd",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0016",
+      "generic_name": "Budesonide",
+      "brand_names": ["Budecort 200", "Pulmicort 200"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-BUDESONIDE", "name": "Budesonide", "strength_value": 200, "strength_unit": "mcg"}
+      ],
+      "strength": "200 mcg",
+      "dosage_form": "inhaler",
+      "route": "inhalation",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0017",
+      "generic_name": "Montelukast",
+      "brand_names": ["Montair 10", "Singulair 10", "Romilast 10"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-MONTELUKAST", "name": "Montelukast", "strength_value": 10, "strength_unit": "mg"}
+      ],
+      "strength": "10 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-CDSCO-REF",
+      "source_version": "CDSCO-Ref-2024",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0018",
+      "generic_name": "Montelukast + Levocetirizine",
+      "brand_names": ["Montair LC", "Montek LC", "Telekast L"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-MONTELUKAST", "name": "Montelukast", "strength_value": 10, "strength_unit": "mg"},
+        {"ingredient_id": "ING-LEVOCETIRIZINE", "name": "Levocetirizine", "strength_value": 5, "strength_unit": "mg"}
+      ],
+      "strength": "10 mg / 5 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference FDC entry)",
+      "is_combination": true,
+      "source_id": "SRC-CDSCO-REF",
+      "source_version": "CDSCO-FDC-Ref-2024",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0019",
+      "generic_name": "Cetirizine",
+      "brand_names": ["Cetzine 10", "Zyrtec 10", "Okacet 10"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-CETIRIZINE", "name": "Cetirizine", "strength_value": 10, "strength_unit": "mg"}
+      ],
+      "strength": "10 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0020",
+      "generic_name": "Fexofenadine",
+      "brand_names": ["Allegra 120", "Fexova 120"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-FEXOFENADINE", "name": "Fexofenadine", "strength_value": 120, "strength_unit": "mg"}
+      ],
+      "strength": "120 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-CDSCO-REF",
+      "source_version": "CDSCO-Ref-2024",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0021",
+      "generic_name": "Cholecalciferol",
+      "brand_names": ["Uprise-D3 60K", "Calcirol 60K", "D-Rise 60K", "Vitamin D3 60000"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-CHOLECALCIFEROL", "name": "Cholecalciferol", "strength_value": 60000, "strength_unit": "IU"}
+      ],
+      "strength": "60,000 IU",
+      "dosage_form": "capsule",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0022",
+      "generic_name": "Calcium Carbonate + Cholecalciferol",
+      "brand_names": ["Shelcal 500", "Cipcal 500"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-CALCIUM-CARBONATE", "name": "Calcium Carbonate", "strength_value": 500, "strength_unit": "mg"},
+        {"ingredient_id": "ING-CHOLECALCIFEROL", "name": "Cholecalciferol", "strength_value": 250, "strength_unit": "IU"}
+      ],
+      "strength": "500 mg / 250 IU",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference FDC entry)",
+      "is_combination": true,
+      "source_id": "SRC-CDSCO-REF",
+      "source_version": "CDSCO-FDC-Ref-2024",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0023",
+      "generic_name": "Metformin",
+      "brand_names": ["Glycomet 500", "Glycomet GP", "Glucophage 500", "Metformin XR 500"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-METFORMIN", "name": "Metformin", "strength_value": 500, "strength_unit": "mg"}
+      ],
+      "strength": "500 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0024",
+      "generic_name": "Warfarin",
+      "brand_names": ["Warf 5", "Coumadin 5"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-WARFARIN", "name": "Warfarin", "strength_value": 5, "strength_unit": "mg"}
+      ],
+      "strength": "5 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0025",
+      "generic_name": "Clopidogrel",
+      "brand_names": ["Clopilet 75", "Plavix 75", "Deplatt 75"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-CLOPIDOGREL", "name": "Clopidogrel", "strength_value": 75, "strength_unit": "mg"}
+      ],
+      "strength": "75 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0026",
+      "generic_name": "Omeprazole",
+      "brand_names": ["Omez 20", "Prilosec 20"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-OMEPRAZOLE", "name": "Omeprazole", "strength_value": 20, "strength_unit": "mg"}
+      ],
+      "strength": "20 mg",
+      "dosage_form": "capsule",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0027",
+      "generic_name": "Pantoprazole",
+      "brand_names": ["Pan 40", "Pantocid 40", "Pantodac 40"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-PANTOPRAZOLE", "name": "Pantoprazole", "strength_value": 40, "strength_unit": "mg"}
+      ],
+      "strength": "40 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0028",
+      "generic_name": "Atorvastatin",
+      "brand_names": ["Atorva 10", "Lipitor 10", "Storvas 10"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-ATORVASTATIN", "name": "Atorvastatin", "strength_value": 10, "strength_unit": "mg"}
+      ],
+      "strength": "10 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0029",
+      "generic_name": "Amlodipine",
+      "brand_names": ["Stamlo 5", "Amlong 5", "Norvasc 5"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-AMLODIPINE", "name": "Amlodipine", "strength_value": 5, "strength_unit": "mg"}
+      ],
+      "strength": "5 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0030",
+      "generic_name": "Telmisartan",
+      "brand_names": ["Telma 40", "Micardis 40", "Telmikind 40"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-TELMISARTAN", "name": "Telmisartan", "strength_value": 40, "strength_unit": "mg"}
+      ],
+      "strength": "40 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0031",
+      "generic_name": "Levothyroxine",
+      "brand_names": ["Thyronorm 50", "Eltroxin 50", "Synthroid 50"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-LEVOTHYROXINE", "name": "Levothyroxine", "strength_value": 50, "strength_unit": "mcg"}
+      ],
+      "strength": "50 mcg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0032",
+      "generic_name": "Methotrexate",
+      "brand_names": ["Folitrax 7.5", "Trexall 7.5"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-METHOTREXATE", "name": "Methotrexate", "strength_value": 7.5, "strength_unit": "mg"}
+      ],
+      "strength": "7.5 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0033",
+      "generic_name": "Paracetamol",
+      "brand_names": ["Calpol 250 Suspension", "Crocin DS"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-PARACETAMOL", "name": "Paracetamol", "strength_value": 250, "strength_unit": "mg/5mL"}
+      ],
+      "strength": "250 mg/5 mL",
+      "dosage_form": "suspension",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0034",
+      "generic_name": "Amoxicillin",
+      "brand_names": ["Mox 250", "Novamox 250", "Amoxil 250"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-AMOXICILLIN", "name": "Amoxicillin", "strength_value": 250, "strength_unit": "mg"}
+      ],
+      "strength": "250 mg",
+      "dosage_form": "capsule",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0035",
+      "generic_name": "Atorvastatin",
+      "brand_names": ["Atorva 20", "Lipitor 20", "Storvas 20"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-ATORVASTATIN", "name": "Atorvastatin", "strength_value": 20, "strength_unit": "mg"}
+      ],
+      "strength": "20 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    },
+    {
+      "medicine_id": "MED-0036",
+      "generic_name": "Metformin",
+      "brand_names": ["Glycomet 1000", "Glucophage 1000"],
+      "active_ingredients": [
+        {"ingredient_id": "ING-METFORMIN", "name": "Metformin", "strength_value": 1000, "strength_unit": "mg"}
+      ],
+      "strength": "1000 mg",
+      "dosage_form": "tablet",
+      "route": "oral",
+      "manufacturer": "Multiple (reference generic entry)",
+      "is_combination": false,
+      "source_id": "SRC-NLEM-2022",
+      "source_version": "NLEM-2022",
+      "verification_status": "verified_reference"
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "metadata": {
+    "dataset_id": "veyra_interactions_v1",
+    "version": "1.0.0",
+    "last_updated": "2026-12-20",
+    "scope": "prototype_curated",
+    "description": "Selected well-documented pairwise drug interactions grounded in published regulatory labelling and reference literature. Absence of an entry indicates UNKNOWN coverage in this prototype, NOT absence of clinical interaction."
+  },
+  "interactions": [
+    {
+      "interaction_id": "INT-001",
+      "ingredient_a_id": "ING-WARFARIN",
+      "ingredient_b_id": "ING-ASPIRIN",
+      "severity": "HIGH",
+      "mechanism": "Additive antiplatelet and anticoagulant effects plus gastrointestinal mucosal injury risk.",
+      "explanation": "Concurrent use of warfarin and aspirin substantially increases the risk of major and gastrointestinal bleeding. This reference entry highlights the need for prescriber or pharmacist review.",
+      "evidence_level": "established_label",
+      "source_id": "SRC-DAILYMED-REF",
+      "reference_citation": "FDA DailyMed Warfarin Sodium prescribing label (Drug Interactions section); DDInter 2.0 research catalogue reference."
+    },
+    {
+      "interaction_id": "INT-002",
+      "ingredient_a_id": "ING-WARFARIN",
+      "ingredient_b_id": "ING-IBUPROFEN",
+      "severity": "HIGH",
+      "mechanism": "Additive bleeding risk via platelet inhibition, GI mucosal erosion, and possible INR elevation.",
+      "explanation": "NSAIDs such as ibuprofen used alongside warfarin increase the risk of serious gastrointestinal bleeding and may destabilise anticoagulation control.",
+      "evidence_level": "established_label",
+      "source_id": "SRC-DAILYMED-REF",
+      "reference_citation": "FDA DailyMed Warfarin Sodium prescribing label; NHS Medicines A to Z anticoagulant guidance notes."
+    },
+    {
+      "interaction_id": "INT-003",
+      "ingredient_a_id": "ING-WARFARIN",
+      "ingredient_b_id": "ING-DICLOFENAC",
+      "severity": "HIGH",
+      "mechanism": "Additive bleeding risk and GI mucosal toxicity.",
+      "explanation": "Combining diclofenac (an NSAID) with warfarin is associated with markedly elevated risk of gastrointestinal and systemic bleeding.",
+      "evidence_level": "established_label",
+      "source_id": "SRC-DAILYMED-REF",
+      "reference_citation": "FDA DailyMed Warfarin Sodium prescribing label (NSAIDs interaction class)."
+    },
+    {
+      "interaction_id": "INT-004",
+      "ingredient_a_id": "ING-WARFARIN",
+      "ingredient_b_id": "ING-PARACETAMOL",
+      "severity": "MODERATE",
+      "mechanism": "Possible INR elevation with regular or high-dose paracetamol exposure (hypothesised vitamin K metabolism interaction).",
+      "explanation": "Prolonged or high-dose paracetamol use may enhance warfarin's anticoagulant effect and elevate INR; occasional low doses are generally monitored less closely.",
+      "evidence_level": "established_label",
+      "source_id": "SRC-NHS-A2Z-REF",
+      "reference_citation": "FDA DailyMed Warfarin Sodium label (acetaminophen note); NHS Medicines A to Z warfarin notes."
+    },
+    {
+      "interaction_id": "INT-005",
+      "ingredient_a_id": "ING-CLOPIDOGREL",
+      "ingredient_b_id": "ING-OMEPRAZOLE",
+      "severity": "HIGH",
+      "mechanism": "CYP2C19 inhibition by omeprazole reduces metabolic activation of clopidogrel to its active antiplatelet form.",
+      "explanation": "Omeprazole can significantly lower exposure to clopidogrel's active metabolite, potentially reducing its antiplatelet effect. Consult the prescribing clinician or pharmacist.",
+      "evidence_level": "established_label",
+      "source_id": "SRC-DAILYMED-REF",
+      "reference_citation": "FDA DailyMed Clopidogrel Bisulfate label (Warning: CYP2C19 inhibitors)."
+    },
+    {
+      "interaction_id": "INT-006",
+      "ingredient_a_id": "ING-ASPIRIN",
+      "ingredient_b_id": "ING-IBUPROFEN",
+      "severity": "MODERATE",
+      "mechanism": "Competitive interference at COX-1 binding site may attenuate aspirin's antiplatelet effect; additive GI bleeding risk.",
+      "explanation": "Co-administration of ibuprofen can interfere with low-dose aspirin's cardioprotective antiplatelet activity and increases gastrointestinal irritation/bleeding risk.",
+      "evidence_level": "established_label",
+      "source_id": "SRC-DAILYMED-REF",
+      "reference_citation": "FDA Drug Safety Information (Ibuprofen and Aspirin); DailyMed Aspirin/Ibuprofen labels."
+    },
+    {
+      "interaction_id": "INT-007",
+      "ingredient_a_id": "ING-IBUPROFEN",
+      "ingredient_b_id": "ING-DICLOFENAC",
+      "severity": "HIGH",
+      "mechanism": "Duplicate systemic NSAID exposure causing additive gastrointestinal, renal, and cardiovascular adverse effects.",
+      "explanation": "Combining two systemic NSAIDs (ibuprofen and diclofenac) increases risk of gastrointestinal ulceration/bleeding and kidney strain without added therapeutic benefit.",
+      "evidence_level": "established_label",
+      "source_id": "SRC-DAILYMED-REF",
+      "reference_citation": "FDA DailyMed NSAID class prescribing information."
+    },
+    {
+      "interaction_id": "INT-008",
+      "ingredient_a_id": "ING-AMOXICILLIN",
+      "ingredient_b_id": "ING-METHOTREXATE",
+      "severity": "HIGH",
+      "mechanism": "Penicillins may reduce renal tubular secretion of methotrexate, increasing serum methotrexate concentrations.",
+      "explanation": "Co-administration of amoxicillin with methotrexate can impair renal clearance of methotrexate and elevate the risk of methotrexate toxicity.",
+      "evidence_level": "established_label",
+      "source_id": "SRC-DAILYMED-REF",
+      "reference_citation": "FDA DailyMed Methotrexate Sodium and Amoxicillin prescribing labels."
+    },
+    {
+      "interaction_id": "INT-009",
+      "ingredient_a_id": "ING-IBUPROFEN",
+      "ingredient_b_id": "ING-METHOTREXATE",
+      "severity": "HIGH",
+      "mechanism": "Reduced renal clearance and protein-binding displacement of methotrexate.",
+      "explanation": "NSAIDs like ibuprofen may reduce renal elimination of methotrexate and elevate toxicity risk, particularly at higher methotrexate doses.",
+      "evidence_level": "established_label",
+      "source_id": "SRC-DAILYMED-REF",
+      "reference_citation": "FDA DailyMed Methotrexate Sodium prescribing label (NSAIDs interaction)."
+    },
+    {
+      "interaction_id": "INT-010",
+      "ingredient_a_id": "ING-ATORVASTATIN",
+      "ingredient_b_id": "ING-CLARITHROMYCIN",
+      "severity": "HIGH",
+      "mechanism": "Strong CYP3A4 inhibition by clarithromycin markedly increases systemic atorvastatin exposure.",
+      "explanation": "Concurrent clarithromycin and atorvastatin can substantially increase statin blood levels and the risk of myopathy or rhabdomyolysis.",
+      "evidence_level": "established_label",
+      "source_id": "SRC-DAILYMED-REF",
+      "reference_citation": "FDA DailyMed Atorvastatin Calcium prescribing label (CYP3A4 inhibitors)."
+    },
+    {
+      "interaction_id": "INT-011",
+      "ingredient_a_id": "ING-TELMISARTAN",
+      "ingredient_b_id": "ING-IBUPROFEN",
+      "severity": "MODERATE",
+      "mechanism": "NSAID inhibition of renal prostaglandins can oppose ARB antihypertensive action and reduce renal perfusion.",
+      "explanation": "Ibuprofen may blunt the blood-pressure-lowering effect of telmisartan and increase the risk of impaired kidney function, especially in dehydrated or older patients.",
+      "evidence_level": "established_label",
+      "source_id": "SRC-DAILYMED-REF",
+      "reference_citation": "FDA DailyMed Telmisartan prescribing label (NSAIDs interaction section)."
+    },
+    {
+      "interaction_id": "INT-012",
+      "ingredient_a_id": "ING-TELMISARTAN",
+      "ingredient_b_id": "ING-DICLOFENAC",
+      "severity": "MODERATE",
+      "mechanism": "NSAID-mediated reduction of vasodilatory renal prostaglandins.",
+      "explanation": "Diclofenac may diminish telmisartan's antihypertensive effect and heighten risk of renal impairment.",
+      "evidence_level": "established_label",
+      "source_id": "SRC-DAILYMED-REF",
+      "reference_citation": "FDA DailyMed Telmisartan prescribing label (NSAIDs interaction section)."
+    },
+    {
+      "interaction_id": "INT-013",
+      "ingredient_a_id": "ING-CALCIUM-CARBONATE",
+      "ingredient_b_id": "ING-LEVOTHYROXINE",
+      "severity": "MODERATE",
+      "mechanism": "Calcium binds levothyroxine in the gastrointestinal tract, forming an insoluble complex that reduces absorption.",
+      "explanation": "Calcium carbonate can significantly decrease levothyroxine absorption when taken together; prescribing labels commonly advise separating doses (consult clinician/pharmacist).",
+      "evidence_level": "established_label",
+      "source_id": "SRC-DAILYMED-REF",
+      "reference_citation": "FDA DailyMed Levothyroxine Sodium prescribing label (Calcium salts)."
+    },
+    {
+      "interaction_id": "INT-014",
+      "ingredient_a_id": "ING-CHOLECALCIFEROL",
+      "ingredient_b_id": "ING-BUDESONIDE",
+      "severity": "INFO",
+      "mechanism": "Monitoring note rather than adverse pharmacokinetic clash: prolonged corticosteroid use can affect calcium/vitamin D homeostasis.",
+      "explanation": "Inhaled corticosteroids such as budesonide are not acutely blocked by cholecalciferol, but long-term corticosteroid exposure warrants periodic discussion of vitamin D and bone health monitoring with a clinician.",
+      "evidence_level": "supportive_reference",
+      "source_id": "SRC-NHS-A2Z-REF",
+      "reference_citation": "NHS Medicines A to Z Budesonide inhalers & Vitamin D reference guidance (informational monitoring note)."
+    },
+    {
+      "interaction_id": "INT-015",
+      "ingredient_a_id": "ING-AZITHROMYCIN",
+      "ingredient_b_id": "ING-WARFARIN",
+      "severity": "MODERATE",
+      "mechanism": "Macrolide antibiotics may potentiate warfarin anticoagulation and elevate INR.",
+      "explanation": "Cases of increased anticoagulation (elevated INR) have been reported when azithromycin is co-administered with warfarin; monitoring guidance is noted in prescribing labels.",
+      "evidence_level": "established_label",
+      "source_id": "SRC-DAILYMED-REF",
+      "reference_citation": "FDA DailyMed Azithromycin and Warfarin prescribing labels."
+    }
+  ]
+}

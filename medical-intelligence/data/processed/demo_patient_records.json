@@ -1,0 +1,178 @@
+{
+  "metadata": {
+    "dataset_id": "veyra_demo_patient_v1",
+    "version": "1.0.0",
+    "synthetic": true,
+    "notice": "SYNTHETIC DEMO DATA ONLY. Not a real patient record. Mirrors the demo scenario in the VEYRA frontend for repeatable local demos and tests."
+  },
+  "patient": {
+    "patient_id": "demo-patient-001",
+    "full_name": "Aarav Kulkarni",
+    "healthpass_id": "VEYRA-DEMO-0001"
+  },
+  "allergies": [
+    {
+      "allergy_id": "alg_001",
+      "substance": "Penicillin",
+      "severity": "HIGH",
+      "verification_status": "verified",
+      "reaction": "Historical rash (synthetic demo entry)",
+      "source_record_id": "rec_profile_001",
+      "source_document_title": "Verified Patient Allergy Profile"
+    },
+    {
+      "allergy_id": "alg_002",
+      "substance": "Unknown herbal supplement",
+      "severity": "UNKNOWN",
+      "verification_status": "uncertain",
+      "reaction": "Self-reported mild itching (unconfirmed)",
+      "source_record_id": "rec_profile_001",
+      "source_document_title": "Verified Patient Allergy Profile"
+    }
+  ],
+  "records": [
+    {
+      "id": "rec_101",
+      "patient_id": "demo-patient-001",
+      "document_id": "doc_101",
+      "document_title": "Pulmonology Follow-up Prescription",
+      "record_type": "prescription",
+      "title": "Pulmonology Maintenance Plan",
+      "summary": "Budesonide + Formoterol inhaler and 15-day Montelukast course verified.",
+      "provider": "Dr. Ananya Deshmukh",
+      "hospital_or_clinic": "Sahyadri Multispeciality Clinic",
+      "record_date": "2026-11-28T10:00:00Z",
+      "is_patient_verified": true,
+      "verification_status": "verified",
+      "verified_at": "2026-11-28T11:30:00Z",
+      "clinical_data": {
+        "medications": [
+          {
+            "medicine_id": "MED-0015",
+            "medicine_name": "Foracort 200",
+            "strength": "200 mcg / 6 mcg",
+            "dosage_form": "inhaler",
+            "dosage": "1 inhalation",
+            "frequency": "Twice daily",
+            "duration": "30 days",
+            "status": "active",
+            "verification_status": "verified"
+          },
+          {
+            "medicine_id": "MED-0017",
+            "medicine_name": "Montair 10",
+            "strength": "10 mg",
+            "dosage_form": "tablet",
+            "dosage": "1 tablet",
+            "frequency": "Once at bedtime",
+            "duration": "15 days",
+            "status": "completed",
+            "verification_status": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rec_102",
+      "patient_id": "demo-patient-001",
+      "document_id": "doc_102",
+      "document_title": "Comprehensive Metabolic & Vitamin Panel",
+      "record_type": "lab_report",
+      "title": "Comprehensive Metabolic & Vitamin Panel",
+      "summary": "HbA1c 5.3 % and 25-Hydroxy Vitamin D 21.4 ng/mL.",
+      "provider": "SRL Diagnostics (Synthetic)",
+      "record_date": "2026-12-06T09:00:00Z",
+      "is_patient_verified": true,
+      "verification_status": "verified",
+      "verified_at": "2026-12-06T16:50:00Z",
+      "clinical_data": {
+        "labs": [
+          {
+            "test_name": "25-Hydroxy Vitamin D",
+            "result": "21.4",
+            "units": "ng/mL",
+            "reference_range": "30 - 100 ng/mL",
+            "verification_status": "verified"
+          },
+          {
+            "test_name": "HbA1c",
+            "result": "5.3",
+            "units": "%",
+            "reference_range": "4.0 - 5.6 %",
+            "verification_status": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rec_103",
+      "patient_id": "demo-patient-001",
+      "document_id": "doc_103",
+      "document_title": "General Clinic Follow-up Prescription",
+      "record_type": "prescription",
+      "title": "Internal Medicine Follow-up Prescription",
+      "summary": "Weekly Cholecalciferol and short-course antipyretic verified.",
+      "provider": "Dr. Rohan Mehta",
+      "hospital_or_clinic": "Deenanath Care Centre",
+      "record_date": "2026-12-08T11:15:00Z",
+      "is_patient_verified": true,
+      "verification_status": "verified",
+      "verified_at": "2026-12-08T12:00:00Z",
+      "clinical_data": {
+        "medications": [
+          {
+            "medicine_id": "MED-0021",
+            "medicine_name": "Uprise-D3 60K",
+            "strength": "60,000 IU",
+            "dosage_form": "capsule",
+            "dosage": "1 capsule",
+            "frequency": "Once weekly",
+            "duration": "8 weeks",
+            "status": "active",
+            "verification_status": "verified"
+          },
+          {
+            "medicine_id": "MED-0001",
+            "medicine_name": "Dolo 650",
+            "strength": "650 mg",
+            "dosage_form": "tablet",
+            "dosage": "1 tablet",
+            "frequency": "SOS (max 3/day)",
+            "duration": "3 days",
+            "status": "active",
+            "verification_status": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rec_104_unverified",
+      "patient_id": "demo-patient-001",
+      "document_id": "doc_104",
+      "document_title": "General Clinic Prescription (Pending Verification)",
+      "record_type": "prescription",
+      "title": "Unverified OCR Upload — Dec 15",
+      "summary": "OCR output pending human review. MUST NOT enter safety checks, timeline, or summary.",
+      "provider": "General Outpatient Clinic",
+      "record_date": "2026-12-15T14:10:00Z",
+      "is_patient_verified": false,
+      "verification_status": "pending_verification",
+      "clinical_data": {
+        "medications": [
+          {
+            "medicine_name": "Augmentin 625 Duo",
+            "strength": "500 mg / 125 mg",
+            "dosage_form": "tablet",
+            "verification_status": "pending"
+          },
+          {
+            "medicine_name": "Combiflam",
+            "strength": "400 mg / 325 mg",
+            "dosage_form": "tablet",
+            "verification_status": "pending"
+          }
+        ]
+      }
+    }
+  ]
+}

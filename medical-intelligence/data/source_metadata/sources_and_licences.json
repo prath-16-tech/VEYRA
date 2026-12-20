@@ -1,0 +1,72 @@
+{
+  "registry_version": "1.0.0",
+  "last_reviewed": "2026-12-20",
+  "sources": [
+    {
+      "source_id": "SRC-NLEM-2022",
+      "name": "National List of Essential Medicines (NLEM) 2022 — India",
+      "publisher": "Ministry of Health and Family Welfare, Government of India",
+      "url": "https://main.mohfw.gov.in/",
+      "version": "2022",
+      "retrieval_date": "2026-12-20",
+      "licence_status": "Public government reference document — verify specific redistribution terms before commercial/production bundling.",
+      "usage_in_prototype": "Generic essential-medicine names, reference strengths, dosage forms, and active ingredient identification.",
+      "limitations": "Generic list only; does not constitute an exhaustive Indian brand-name catalogue."
+    },
+    {
+      "source_id": "SRC-WHO-EML-2023",
+      "name": "WHO Model List of Essential Medicines (23rd List, 2023)",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines",
+      "version": "23rd List (2023)",
+      "retrieval_date": "2026-12-20",
+      "licence_status": "CC BY-NC-SA 3.0 IGO (check exact terms before commercial production redistribution).",
+      "usage_in_prototype": "International INN generic naming, ATC context, and selected respiratory/vitamin entries.",
+      "limitations": "Model generic list only; local regulatory approvals and brand formulations vary."
+    },
+    {
+      "source_id": "SRC-CDSCO-REF",
+      "name": "CDSCO Public Drug / FDC Reference Information",
+      "publisher": "Central Drugs Standard Control Organization, India",
+      "url": "https://cdsco.gov.in/",
+      "version": "Public reference snapshot (curated subset, 2024–2026)",
+      "retrieval_date": "2026-12-20",
+      "licence_status": "Public Indian regulatory reference — verify exact reuse permissions before bulk scraping or redistribution.",
+      "usage_in_prototype": "Curated subset of commonly prescribed Indian FDC compositions and reference strengths.",
+      "limitations": "Prototype includes only 36 curated catalogue entries; not live-synced with CDSCO or ABDM registries."
+    },
+    {
+      "source_id": "SRC-DAILYMED-REF",
+      "name": "NIH / NLM DailyMed Prescribing Information Labels",
+      "publisher": "U.S. National Library of Medicine (NLM) / FDA",
+      "url": "https://dailymed.nlm.nih.gov/",
+      "version": "Curated reference subset (reviewed 2026-12-20)",
+      "retrieval_date": "2026-12-20",
+      "licence_status": "U.S. Government public domain (FDA drug label text via DailyMed; cite source and version).",
+      "usage_in_prototype": "Well-established pairwise drug interactions, mechanism explanations, and drug-class allergy cross-check rules.",
+      "limitations": "Only 15 curated pairwise interactions are included for prototype demonstration. Absence of an entry means UNKNOWN, not safe."
+    },
+    {
+      "source_id": "SRC-NHS-A2Z-REF",
+      "name": "NHS Medicines A to Z (Contextual Reference)",
+      "publisher": "NHS England",
+      "url": "https://www.nhs.uk/medicines/",
+      "version": "Reference notes (reviewed 2026-12-20)",
+      "retrieval_date": "2026-12-20",
+      "licence_status": "Open Government Licence v3.0 / NHS website terms — check regional applicability and attribution requirements.",
+      "usage_in_prototype": "Plain-language monitoring context for selected entries (e.g., paracetamol-warfarin note, inhaled corticosteroid & vitamin D monitoring note).",
+      "limitations": "UK-focused patient guidance; regional brand availability and clinical protocols may differ in India."
+    },
+    {
+      "source_id": "SRC-DDINTER-2",
+      "name": "DDInter 2.0 (Evaluated Reference Source)",
+      "publisher": "Computational Biology & Drug Design Group",
+      "url": "https://ddinter2.scbdd.com/",
+      "version": "2.0",
+      "retrieval_date": "2026-12-20",
+      "licence_status": "Academic/research database — confirm licence/terms before bulk ingestion or commercial redistribution.",
+      "usage_in_prototype": "Evaluated as a candidate future interaction database. Raw bulk dataset is NOT bundled inside this repository.",
+      "limitations": "Requires formal licence verification and curation pipeline before production integration."
+    }
+  ]
+}
