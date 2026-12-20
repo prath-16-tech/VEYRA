@@ -1,0 +1,202 @@
+{
+  "rx_clear.png": {
+    "document_type": "prescription",
+    "prescriber": "Dr. Ananya Rao",
+    "clinic": "Sunrise Family Clinic",
+    "document_date": "2026-12-01",
+    "medications": [
+      {
+        "medicineName": "Paracetamol",
+        "strength": "500 mg",
+        "dosage": "1 tablet",
+        "frequency": "1-0-1",
+        "duration": "5 days"
+      },
+      {
+        "medicineName": "Amoxicillin",
+        "strength": "500 mg",
+        "dosage": "1 capsule",
+        "frequency": "TDS",
+        "duration": "7 days"
+      },
+      {
+        "medicineName": "Ambroxol",
+        "strength": "15 mg/5 mL",
+        "dosage": "5 mL",
+        "frequency": "BD",
+        "duration": "5 days"
+      },
+      {
+        "medicineName": "Pantoprazole",
+        "strength": "40 mg",
+        "dosage": null,
+        "frequency": "OD",
+        "duration": "14 days"
+      }
+    ]
+  },
+  "rx_rotated.jpg": {
+    "document_type": "prescription",
+    "prescriber": "Dr. Vikram Mehta",
+    "clinic": "Lotus Care Hospital",
+    "document_date": "2026-11-15",
+    "medications": [
+      {
+        "medicineName": "Azithromycin",
+        "strength": "500 mg",
+        "dosage": "1 tablet",
+        "frequency": "1-0-0",
+        "duration": "3 days"
+      },
+      {
+        "medicineName": "Cetirizine",
+        "strength": "10 mg",
+        "dosage": "1 tablet",
+        "frequency": "0-0-1",
+        "duration": "5 days"
+      },
+      {
+        "medicineName": "Dolo 650",
+        "strength": null,
+        "dosage": null,
+        "frequency": "SOS",
+        "duration": null
+      }
+    ]
+  },
+  "rx_blurred.jpg": {
+    "document_type": "prescription",
+    "prescriber": "Dr. Sana Iqbal",
+    "clinic": "Green Valley Clinic",
+    "document_date": "2026-12-08",
+    "medications": [
+      {
+        "medicineName": "Metformin",
+        "strength": "500 mg",
+        "dosage": "1 tablet",
+        "frequency": "1-0-1",
+        "duration": "30 days"
+      },
+      {
+        "medicineName": "Telmisartan",
+        "strength": "40 mg",
+        "dosage": "1 tablet",
+        "frequency": "1-0-0",
+        "duration": "30 days"
+      },
+      {
+        "medicineName": "Atorvastatin",
+        "strength": "10 mg",
+        "dosage": "1 tablet",
+        "frequency": "0-0-1",
+        "duration": "30 days"
+      }
+    ]
+  },
+  "lab_report.png": {
+    "document_type": "lab_report",
+    "lab_name": "CityCare Diagnostics Laboratory",
+    "document_date": "2026-12-05",
+    "labs": [
+      {
+        "testName": "HbA1c",
+        "result": "5.6",
+        "units": "%",
+        "referenceRange": "4.0-5.6",
+        "flag": null
+      },
+      {
+        "testName": "Fasting Blood Glucose",
+        "result": "92",
+        "units": "mg/dL",
+        "referenceRange": "70-100",
+        "flag": null
+      },
+      {
+        "testName": "TSH",
+        "result": "6.8",
+        "units": "uIU/mL",
+        "referenceRange": "0.4-4.0",
+        "flag": "H"
+      },
+      {
+        "testName": "Haemoglobin",
+        "result": "12.1",
+        "units": "g/dL",
+        "referenceRange": "13.0-17.0",
+        "flag": "L"
+      },
+      {
+        "testName": "Vitamin D (25-OH)",
+        "result": "18.2",
+        "units": "ng/mL",
+        "referenceRange": "30-100",
+        "flag": "L"
+      }
+    ]
+  },
+  "lab_report_text.pdf": {
+    "document_type": "lab_report",
+    "lab_name": "Metro Path Labs",
+    "document_date": "2026-12-10",
+    "labs": [
+      {
+        "testName": "Total Cholesterol",
+        "result": "212",
+        "units": "mg/dL",
+        "referenceRange": "< 200",
+        "flag": "H"
+      },
+      {
+        "testName": "LDL Cholesterol",
+        "result": "138",
+        "units": "mg/dL",
+        "referenceRange": "< 100",
+        "flag": "H"
+      },
+      {
+        "testName": "HDL Cholesterol",
+        "result": "45",
+        "units": "mg/dL",
+        "referenceRange": "> 40",
+        "flag": null
+      },
+      {
+        "testName": "Serum Creatinine",
+        "result": "0.9",
+        "units": "mg/dL",
+        "referenceRange": "0.7-1.3",
+        "flag": null
+      }
+    ]
+  },
+  "rx_scanned.pdf": {
+    "document_type": "prescription",
+    "prescriber": "Dr. Rahul Verma",
+    "clinic": "Shanti Clinic",
+    "document_date": "2026-11-20",
+    "medications": [
+      {
+        "medicineName": "Omeprazole",
+        "strength": "20 mg",
+        "dosage": "1 capsule",
+        "frequency": "1-0-0",
+        "duration": "14 days"
+      },
+      {
+        "medicineName": "Montelukast",
+        "strength": "10 mg",
+        "dosage": "1 tablet",
+        "frequency": "0-0-1",
+        "duration": "10 days"
+      },
+      {
+        "medicineName": "Cetirizine",
+        "strength": "5 mg/5 mL",
+        "dosage": "5 mL",
+        "frequency": "HS",
+        "duration": "5 days"
+      }
+    ]
+  }
+}
