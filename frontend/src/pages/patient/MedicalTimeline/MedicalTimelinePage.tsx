@@ -17,6 +17,7 @@ import { ErrorState } from '../../../components/common/ErrorState';
 import { EmptyState } from '../../../components/common/EmptyState';
 import { Card } from '../../../components/ui/Card';
 import { Badge } from '../../../components/ui/Badge';
+import { InsightExperiencePanel } from '../../../components/experience/InsightExperiencePanel';
 
 const TYPE_META: Record<
   TimelineEventType,
@@ -67,6 +68,8 @@ export function MedicalTimelinePage() {
         title="Medical Timeline"
         subtitle="A chronological record of your prescriptions, lab reports, consultations, and verified documents."
       />
+
+      <InsightExperiencePanel kind="timeline" />
 
       <div className="flex flex-wrap gap-2">
         {(

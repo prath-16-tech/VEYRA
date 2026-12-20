@@ -24,7 +24,7 @@ export function Sidebar({ portalLabel, items }: SidebarProps) {
   };
 
   return (
-    <aside className="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-0 bg-[#07152E] text-white border-r border-[#17325C]">
+    <aside className="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-0 z-50 bg-[#07152E] text-white border-r border-[#17325C]">
       {/* Brand */}
       <div className="px-6 h-20 flex items-center justify-between border-b border-white/10">
         <Link

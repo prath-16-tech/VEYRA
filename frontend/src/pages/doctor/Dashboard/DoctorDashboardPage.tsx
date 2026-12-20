@@ -23,6 +23,7 @@ import { ErrorState } from '../../../components/common/ErrorState';
 import { Card } from '../../../components/ui/Card';
 import { Badge } from '../../../components/ui/Badge';
 import { Button } from '../../../components/ui/Button';
+import { MedicalIntelligenceScene } from '../../../components/three/MedicalIntelligenceScene';
 
 export function DoctorDashboardPage() {
   const { user } = useAuth();
@@ -92,6 +93,8 @@ export function DoctorDashboardPage() {
           </>
         }
       />
+
+      <MedicalIntelligenceScene compact label="Interactive connected care visualization" />
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

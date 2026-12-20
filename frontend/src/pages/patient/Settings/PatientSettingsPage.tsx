@@ -20,6 +20,7 @@ import type {
 } from '../../../types';
 import { daysUntil, formatDate } from '../../../utils/formatters';
 import { PageHeader } from '../../../components/common/PageHeader';
+import { InsightExperiencePanel } from '../../../components/experience/InsightExperiencePanel';
 import { LoadingSpinner } from '../../../components/common/LoadingSpinner';
 import { ErrorState } from '../../../components/common/ErrorState';
 import { ConfirmDialog } from '../../../components/common/ConfirmDialog';
@@ -128,6 +129,8 @@ export function PatientSettingsPage() {
         title="Consent Management & Profile"
         subtitle="You control which doctors can view your records, which categories they see, and when access expires."
       />
+
+      <InsightExperiencePanel kind="settings" />
 
       {/* Patient Identity Summary */}
       <Card variant="ice" className="grid grid-cols-1 sm:grid-cols-3 gap-4">

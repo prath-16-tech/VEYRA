@@ -4,6 +4,7 @@ import { safetyService } from '../../../services/safetyService';
 import type { MedicineSafetyAlert } from '../../../types';
 import { formatDate } from '../../../utils/formatters';
 import { PageHeader } from '../../../components/common/PageHeader';
+import { DoctorExperiencePanel } from '../../../components/experience/DoctorExperiencePanel';
 import { LoadingSpinner } from '../../../components/common/LoadingSpinner';
 import { ErrorState } from '../../../components/common/ErrorState';
 import { Card } from '../../../components/ui/Card';
@@ -43,6 +44,8 @@ export function DoctorSafetyPage() {
         title="Medicine Safety Alerts"
         subtitle="Evidence-backed alerts across consented patient records."
       />
+
+      <DoctorExperiencePanel mode="safety" />
 
       <div className="space-y-4">
         {alerts.map((al) => (

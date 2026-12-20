@@ -11,6 +11,7 @@ import { doctorService } from '../../../services/doctorService';
 import type { ConsentedPatient, PatientRecordBundle } from '../../../types';
 import { formatDate } from '../../../utils/formatters';
 import { PageHeader } from '../../../components/common/PageHeader';
+import { DoctorExperiencePanel } from '../../../components/experience/DoctorExperiencePanel';
 import { LoadingSpinner } from '../../../components/common/LoadingSpinner';
 import { ErrorState } from '../../../components/common/ErrorState';
 import { Card } from '../../../components/ui/Card';
@@ -97,6 +98,8 @@ export function DoctorPatientRecordsPage() {
           </select>
         }
       />
+
+      <DoctorExperiencePanel mode="records" />
 
       <Card variant="navy" className="flex flex-wrap items-center justify-between gap-4">
         <div>

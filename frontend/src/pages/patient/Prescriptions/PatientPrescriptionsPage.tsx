@@ -4,6 +4,7 @@ import { prescriptionService } from '../../../services/prescriptionService';
 import type { PrescriptionRecord } from '../../../types';
 import { formatDate } from '../../../utils/formatters';
 import { PageHeader } from '../../../components/common/PageHeader';
+import { InsightExperiencePanel } from '../../../components/experience/InsightExperiencePanel';
 import { LoadingSpinner } from '../../../components/common/LoadingSpinner';
 import { ErrorState } from '../../../components/common/ErrorState';
 import { EmptyState } from '../../../components/common/EmptyState';
@@ -58,6 +59,8 @@ export function PatientPrescriptionsPage() {
         title="My Prescriptions"
         subtitle="Verified medication history with prescribing clinician, dosage, duration, and source document attribution."
       />
+
+      <InsightExperiencePanel kind="prescriptions" />
 
       <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
         <div className="w-full sm:max-w-xs">

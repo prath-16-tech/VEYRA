@@ -9,6 +9,7 @@ import { prescriptionService } from '../../../services/prescriptionService';
 import type { ConsentedPatient, PrescriptionRecord } from '../../../types';
 import { formatDate } from '../../../utils/formatters';
 import { PageHeader } from '../../../components/common/PageHeader';
+import { DoctorExperiencePanel } from '../../../components/experience/DoctorExperiencePanel';
 import { LoadingSpinner } from '../../../components/common/LoadingSpinner';
 import { Card } from '../../../components/ui/Card';
 import { Input } from '../../../components/ui/Input';
@@ -88,6 +89,8 @@ export function DoctorPrescriptionsPage() {
         title="Draft & Submit Prescriptions"
         subtitle="Draft structured prescriptions for consented patients. The backend validates and persists final records."
       />
+
+      <DoctorExperiencePanel mode="prescriptions" />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <Card className="lg:col-span-6 space-y-5">

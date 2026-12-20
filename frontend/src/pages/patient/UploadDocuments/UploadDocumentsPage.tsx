@@ -25,6 +25,7 @@ import { Badge } from '../../../components/ui/Badge';
 import { Button } from '../../../components/ui/Button';
 import { Input } from '../../../components/ui/Input';
 import { FileUpload } from '../../../components/ui/FileUpload';
+import { InsightExperiencePanel } from '../../../components/experience/InsightExperiencePanel';
 
 const DOC_TYPES: DocumentType[] = [
   'Prescription',
@@ -197,6 +198,8 @@ export function UploadDocumentsPage() {
         title="Upload & Verify Medical Records"
         subtitle="Upload PDFs or images, then confirm, edit, or reject OCR extractions. Records remain pending until a human verifies them."
       />
+
+      <InsightExperiencePanel kind="documents" />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Upload Form */}

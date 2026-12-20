@@ -5,6 +5,7 @@ import { doctorService } from '../../../services/doctorService';
 import type { ConsentedPatient, ConsultationNote } from '../../../types';
 import { formatDate } from '../../../utils/formatters';
 import { PageHeader } from '../../../components/common/PageHeader';
+import { DoctorExperiencePanel } from '../../../components/experience/DoctorExperiencePanel';
 import { LoadingSpinner } from '../../../components/common/LoadingSpinner';
 import { ErrorState } from '../../../components/common/ErrorState';
 import { Card } from '../../../components/ui/Card';
@@ -81,6 +82,8 @@ export function DoctorConsultationsPage() {
         title="Consultations"
         subtitle="Consultation history with attributed patient records and clinical notes."
       />
+
+      <DoctorExperiencePanel mode="consultations" />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <Card className="lg:col-span-5 space-y-4">

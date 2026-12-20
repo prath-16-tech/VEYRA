@@ -2,6 +2,7 @@ import { BadgeCheck, Building2, Mail, Stethoscope } from 'lucide-react';
 import { useAuth } from '../../../context/AuthContext';
 import type { DoctorUser } from '../../../types';
 import { PageHeader } from '../../../components/common/PageHeader';
+import { DoctorExperiencePanel } from '../../../components/experience/DoctorExperiencePanel';
 import { Card } from '../../../components/ui/Card';
 import { Badge } from '../../../components/ui/Badge';
 
@@ -16,6 +17,8 @@ export function DoctorSettingsPage() {
         title="Profile & Verification"
         subtitle="Your medical registration details and backend verification status."
       />
+
+      <DoctorExperiencePanel mode="settings" />
 
       <Card variant="elevated" className="max-w-2xl space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#EDF3FA]">

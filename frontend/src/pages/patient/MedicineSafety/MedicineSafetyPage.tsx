@@ -9,6 +9,7 @@ import { ErrorState } from '../../../components/common/ErrorState';
 import { EmptyState } from '../../../components/common/EmptyState';
 import { Card } from '../../../components/ui/Card';
 import { Badge } from '../../../components/ui/Badge';
+import { InsightExperiencePanel } from '../../../components/experience/InsightExperiencePanel';
 
 export function MedicineSafetyPage() {
   const [alerts, setAlerts] = useState<MedicineSafetyAlert[]>([]);
@@ -51,6 +52,8 @@ export function MedicineSafetyPage() {
         title="Medicine Safety"
         subtitle="Alerts surfaced by the backend safety service for duplicate active ingredients, documented interactions, and allergy cross-checks."
       />
+
+      <InsightExperiencePanel kind="safety" />
 
       <div className="p-4 rounded-2xl bg-[#EEF5FF] border border-[#CFE1F7] flex items-start gap-3 text-xs text-[#1D3E6E]">
         <Info size={16} className="text-[#2879E8] shrink-0 mt-0.5" />

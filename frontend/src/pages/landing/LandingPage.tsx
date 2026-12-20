@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { Navbar } from '../../components/layout/Navbar';
 import { Footer } from '../../components/layout/Footer';
+import { MedicalIntelligenceScene } from '../../components/three/MedicalIntelligenceScene';
 import { useSmoothScroll } from '../../hooks/useSmoothScroll';
 import './LandingPage.css';
 
@@ -202,96 +203,8 @@ export function LandingPage() {
               </div>
             </div>
 
-            {/* Hero Interactive Visual Card */}
             <div className="lg:col-span-5 hero-card-animate">
-              <div className="relative mx-auto max-w-md rounded-3xl bg-white/95 text-[#0F2544] p-6 sm:p-7 border border-[#D4E6FA] shadow-[0_32px_80px_rgba(4,12,28,0.45)] animate-veyra-float veyra-scan-line">
-                <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[1.4px] text-[#6B84A3]">
-                  <span>VEYRA HEALTH OVERVIEW</span>
-                  <span className="inline-flex items-center gap-1.5 text-emerald-600">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    CONSENT ACTIVE
-                  </span>
-                </div>
-
-                <div className="mt-5 flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#E6F1FF] to-[#CCE3FF] text-[#1559C5] flex items-center justify-center shrink-0">
-                    <HeartPulse size={28} />
-                  </div>
-                  <div>
-                    <h2 className="text-lg font-bold text-[#07152E]">
-                      Unified Care Context
-                    </h2>
-                    <p className="text-xs text-[#5C718C] mt-0.5">
-                      Prescriptions, labs &amp; safety checks in sync
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-6 divide-y divide-[#EDF3FA]">
-                  <Link
-                    to="/login?role=PATIENT"
-                    className="py-3.5 flex items-center gap-3.5 group"
-                  >
-                    <div className="w-10 h-10 rounded-xl bg-[#EDF5FF] text-[#2879E8] flex items-center justify-center shrink-0">
-                      <FileText size={18} />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-bold text-[#07152E]">
-                        Verified Medical Records
-                      </p>
-                      <p className="text-xs text-[#6B84A3]">
-                        Human-reviewed OCR &amp; structured timeline
-                      </p>
-                    </div>
-                    <ArrowRight
-                      size={16}
-                      className="text-[#8FA4BD] group-hover:text-[#2879E8] group-hover:translate-x-1 transition-all"
-                    />
-                  </Link>
-
-                  <Link
-                    to="/login?role=PATIENT"
-                    className="py-3.5 flex items-center gap-3.5 group"
-                  >
-                    <div className="w-10 h-10 rounded-xl bg-[#EDF5FF] text-[#2879E8] flex items-center justify-center shrink-0">
-                      <ShieldCheck size={18} />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-bold text-[#07152E]">
-                        Medicine Safety Checks
-                      </p>
-                      <p className="text-xs text-[#6B84A3]">
-                        Evidence-backed duplicate &amp; allergy alerts
-                      </p>
-                    </div>
-                    <ArrowRight
-                      size={16}
-                      className="text-[#8FA4BD] group-hover:text-[#2879E8] group-hover:translate-x-1 transition-all"
-                    />
-                  </Link>
-
-                  <Link
-                    to="/login?role=DOCTOR"
-                    className="py-3.5 flex items-center gap-3.5 group"
-                  >
-                    <div className="w-10 h-10 rounded-xl bg-[#EDF5FF] text-[#2879E8] flex items-center justify-center shrink-0">
-                      <Stethoscope size={18} />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-bold text-[#07152E]">
-                        Doctor Collaboration
-                      </p>
-                      <p className="text-xs text-[#6B84A3]">
-                        Only consented categories, never automatic
-                      </p>
-                    </div>
-                    <ArrowRight
-                      size={16}
-                      className="text-[#8FA4BD] group-hover:text-[#2879E8] group-hover:translate-x-1 transition-all"
-                    />
-                  </Link>
-                </div>
-              </div>
+              <MedicalIntelligenceScene />
             </div>
           </div>
         </section>

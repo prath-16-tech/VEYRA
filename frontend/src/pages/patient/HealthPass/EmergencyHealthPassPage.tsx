@@ -15,6 +15,7 @@ import { PageHeader } from '../../../components/common/PageHeader';
 import { Card } from '../../../components/ui/Card';
 import { Badge } from '../../../components/ui/Badge';
 import { Button } from '../../../components/ui/Button';
+import { InsightExperiencePanel } from '../../../components/experience/InsightExperiencePanel';
 
 export function EmergencyHealthPassPage() {
   const { user } = useAuth();
@@ -42,6 +43,8 @@ export function EmergencyHealthPassPage() {
           </Button>
         }
       />
+
+      <InsightExperiencePanel kind="healthpass" />
 
       {!explicitConsentEnabled ? (
         <Card className="p-8 sm:p-10 text-center space-y-4">

@@ -8,6 +8,7 @@ import { LoadingSpinner } from '../../../components/common/LoadingSpinner';
 import { ErrorState } from '../../../components/common/ErrorState';
 import { Card } from '../../../components/ui/Card';
 import { Badge } from '../../../components/ui/Badge';
+import { InsightExperiencePanel } from '../../../components/experience/InsightExperiencePanel';
 
 export function HealthSummaryPage() {
   const [summary, setSummary] = useState<AIHealthSummary | null>(null);
@@ -80,6 +81,8 @@ export function HealthSummaryPage() {
           </div>
         }
       />
+
+      <InsightExperiencePanel kind="summary" />
 
       <Card variant="navy" className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">

@@ -5,6 +5,7 @@ import { doctorService } from '../../../services/doctorService';
 import type { ConsentedPatient } from '../../../types';
 import { daysUntil, formatDate } from '../../../utils/formatters';
 import { PageHeader } from '../../../components/common/PageHeader';
+import { DoctorExperiencePanel } from '../../../components/experience/DoctorExperiencePanel';
 import { LoadingSpinner } from '../../../components/common/LoadingSpinner';
 import { ErrorState } from '../../../components/common/ErrorState';
 import { EmptyState } from '../../../components/common/EmptyState';
@@ -56,6 +57,8 @@ export function DoctorPatientsPage() {
         title="My Patients"
         subtitle="Only patients who have explicitly granted you active, time-bound consent appear here."
       />
+
+      <DoctorExperiencePanel mode="patients" />
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="w-full sm:max-w-sm">

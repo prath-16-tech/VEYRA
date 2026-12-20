@@ -121,3 +121,18 @@ h1, h2, h3, h4, .font-display {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* VEYRA 2.2 — cohesive motion language across the entire product */
+@keyframes veyraRiseIn { from { opacity: 0; transform: translate3d(0, 16px, 0) scale(.99); } to { opacity: 1; transform: translate3d(0,0,0) scale(1); } }
+@keyframes veyraGlow { 0%,100% { box-shadow: 0 0 0 rgba(40,121,232,0); } 50% { box-shadow: 0 12px 34px rgba(40,121,232,.13); } }
+@keyframes veyraOrbit { from { transform: rotateX(66deg) rotateZ(0deg); } to { transform: rotateX(66deg) rotateZ(360deg); } }
+@keyframes veyraOrbitReverse { from { transform: rotateX(66deg) rotateZ(360deg); } to { transform: rotateX(66deg) rotateZ(0deg); } }
+.veyra-page-enter { animation: veyraRiseIn .55s cubic-bezier(.2,.75,.25,1) both; }
+.veyra-card-motion { animation: veyraRiseIn .6s cubic-bezier(.2,.75,.25,1) both; transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
+.veyra-card-motion:hover { transform: translateY(-4px); box-shadow: 0 18px 42px rgba(10,34,72,.12); }
+.doctor-orbit { transform: rotateX(66deg) rotateZ(0deg); animation: veyraOrbit 28s linear infinite; }
+.doctor-orbit-reverse { animation-name: veyraOrbitReverse; animation-duration: 34s; }
+.doctor-experience { isolation: isolate; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid rgba(40,121,232,.5); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .veyra-page-enter, .veyra-card-motion, .doctor-orbit, .doctor-orbit-reverse { animation: none !important; transition: none !important; } }

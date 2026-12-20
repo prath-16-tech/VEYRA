@@ -32,7 +32,7 @@ export function PatientLayout() {
     <div className="min-h-screen bg-[#F4F8FF] text-[#0F2544]">
       <Sidebar portalLabel="Patient" items={PATIENT_NAV_ITEMS} />
       <MobileNavigation portalLabel="Patient" items={PATIENT_NAV_ITEMS} />
-      <main className="lg:pl-72 min-h-screen">
+      <main className="veyra-page-enter relative z-0 lg:pl-72 min-h-screen">
         <div className="max-w-6xl mx-auto px-4 sm:px-8 py-6 sm:py-8 pb-24">
           <Outlet />
         </div>
