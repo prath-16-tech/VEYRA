@@ -8,3 +8,43 @@ dist/
 .DS_Store
 *.log
 .vscode/
+
+# ---- Python (all services) ----
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---- Uploaded medical documents (never commit patient files) ----
+storage/uploads/
+backend/storage/uploads/
+
+# ---- OCR model weights, caches and outputs ----
+.paddleocr/
+.paddlex/
+ocr-engine/.models/
+ocr-engine/models/
+ocr-engine/outputs/
+*.pdparams
+*.pdiparams
+*.pdiparams.info
+*.pdmodel
+*.pdopt
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.h5
+*.tflite
+
+# ---- IDE / OS ----
+.idea/
+Thumbs.db
