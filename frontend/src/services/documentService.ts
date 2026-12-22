@@ -1,4 +1,5 @@
 import { apiClient, USE_MOCK_API } from './apiClient';
+import { parseMedicines, readPdfLines } from './pdfExtract';
 import type {
   DocumentType,
   MedicalDocument,
@@ -160,7 +161,12 @@ export const documentService = {
       params.onProgress?.(step);
     }
 
-    const isLab = params.documentType === 'Lab report';
+    // Demo mode reads real text from digital PDFs. It never invents results.
+    const isPdf = params.file.name.toLowerCase().endsWith('.pdf');
+    const medications =
+      isPdf && params.documentType !== 'Lab report'
+        ? parseMedicines(await readPdfLines(params.file).catch(() => []))
+        : [];
     const previewUrl = params.file.type.startsWith('image/')
       ? URL.createObjectURL(params.file)
       : undefined;
@@ -176,56 +182,11 @@ export const documentService = {
       mimeType: params.file.type || 'application/pdf',
       previewUrl,
       verificationStatus: 'PENDING_REVIEW',
-      ocrSummary:
-        'OCR extraction complete (Demo). Review and confirm every field before saving to your verified record.',
-      extractedMedications: isLab
-        ? []
-        : [
-            {
-              id: `med_${Date.now()}_1`,
-              medicineName: 'Cholecalciferol (Vitamin D3)',
-              strength: '60,000 IU',
-              dosage: '1 sachet',
-              frequency: 'Once weekly',
-              duration: '8 weeks',
-              confidence: 0.94,
-              status: 'pending',
-            },
-            {
-              id: `med_${Date.now()}_2`,
-              medicineName: 'Cetirizine',
-              strength: '10 mg (?)',
-              dosage: '1 tablet',
-              frequency: 'Once nightly',
-              duration: '7 days',
-              confidence: 0.68,
-              uncertain: true,
-              status: 'pending',
-            },
-          ],
-      extractedLabs: isLab
-        ? [
-            {
-              id: `lab_${Date.now()}_1`,
-              testName: 'Fasting Blood Glucose',
-              result: '92',
-              units: 'mg/dL',
-              referenceRange: '70 - 99 mg/dL',
-              confidence: 0.95,
-              status: 'pending',
-            },
-            {
-              id: `lab_${Date.now()}_2`,
-              testName: 'Serum Ferritin',
-              result: '38 (?)',
-              units: 'ng/mL',
-              referenceRange: '30 - 400 ng/mL',
-              confidence: 0.66,
-              uncertain: true,
-              status: 'pending',
-            },
-          ]
-        : [],
+      ocrSummary: medications.length
+        ? `Read ${medications.length} medicines from the PDF text. Check every field against the document before confirming.`
+        : 'No medicines could be read. This demo reads typed prescription PDFs only, not scans, photos or lab reports.',
+      extractedMedications: medications,
+      extractedLabs: [],
     };
 
     mockDocumentsStore = [newDoc, ...mockDocumentsStore];
