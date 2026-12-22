@@ -6,9 +6,12 @@ const API_BASE_URL =
 export const USE_MOCK_API =
   import.meta.env.VITE_USE_MOCK_API !== 'false';
 
+// Real backend for login, signup and documents. Other pages stay on demo data.
+export const USE_REAL_CORE = import.meta.env.VITE_REAL_CORE === 'true';
+
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 15000,
+  timeout: 90000,
   headers: {
     'Content-Type': 'application/json',
   },

@@ -1,4 +1,6 @@
 import { apiClient, USE_MOCK_API } from './apiClient';
+import { USE_REAL_CORE } from './apiClient';
+import * as real from './realApi';
 import { parseMedicines, readPdfLines } from './pdfExtract';
 import type {
   DocumentType,
@@ -119,6 +121,7 @@ let mockDocumentsStore = [...INITIAL_DOCUMENTS];
 
 export const documentService = {
   async listDocuments(): Promise<MedicalDocument[]> {
+    if (USE_REAL_CORE) return real.listDocuments();
     if (!USE_MOCK_API) {
       const { data } = await apiClient.get<MedicalDocument[]>('/documents');
       return data;
@@ -134,6 +137,7 @@ export const documentService = {
     title?: string;
     onProgress?: (pct: number) => void;
   }): Promise<MedicalDocument> {
+    if (USE_REAL_CORE) return real.uploadDocument(params.file, params.documentType);
     if (!USE_MOCK_API) {
       const formData = new FormData();
       formData.append('file', params.file);
@@ -201,6 +205,7 @@ export const documentService = {
       verificationStatus: VerificationStatus;
     }
   ): Promise<MedicalDocument> {
+    if (USE_REAL_CORE) return real.verifyDocument(documentId, payload);
     if (!USE_MOCK_API) {
       const { data } = await apiClient.put<MedicalDocument>(
         `/documents/${documentId}/verify`,

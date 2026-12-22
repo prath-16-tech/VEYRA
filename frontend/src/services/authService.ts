@@ -1,4 +1,6 @@
 import { apiClient, USE_MOCK_API } from './apiClient';
+import { USE_REAL_CORE } from './apiClient';
+import * as real from './realApi';
 import type {
   AuthSession,
   DoctorUser,
@@ -46,6 +48,7 @@ function delay(ms = 450) {
 
 export const authService = {
   async login(payload: LoginPayload): Promise<AuthSession> {
+    if (USE_REAL_CORE) return real.login(payload);
     if (!USE_MOCK_API) {
       const { data } = await apiClient.post<AuthSession>('/auth/login', payload);
       return data;
@@ -76,6 +79,7 @@ export const authService = {
   },
 
   async register(payload: RegisterPayload): Promise<AuthSession> {
+    if (USE_REAL_CORE) return real.register(payload);
     if (!USE_MOCK_API) {
       const { data } = await apiClient.post<AuthSession>('/auth/register', payload);
       return data;
