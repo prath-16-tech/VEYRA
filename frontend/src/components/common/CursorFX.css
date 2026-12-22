@@ -2,3 +2,19 @@
 .doctor-experience,.insight-experience{background:linear-gradient(120deg,#06205c,#0b46c4 50%,#1673ff,#0a2f8a)!important;background-size:250% 250%!important;animation:veyraFlow 12s ease-in-out infinite alternate}
 @keyframes veyraFlow{from{background-position:0 50%}to{background-position:100% 50%}}
 @media(prefers-reduced-motion:reduce){.doctor-experience,.insight-experience{animation:none}}
+
+/* One color combination per page */
+.insight-experience.insight-documents{background-image:linear-gradient(120deg,#042f4b,#0369a1 50%,#0ea5e9,#042f4b)!important}
+.insight-experience.insight-prescriptions{background-image:linear-gradient(120deg,#2e1065,#6d28d9 50%,#a855f7,#2e1065)!important}
+.insight-experience.insight-timeline{background-image:linear-gradient(120deg,#022c22,#047857 50%,#0d9488,#022c22)!important}
+.insight-experience.insight-safety{background-image:linear-gradient(120deg,#431407,#c2410c 50%,#e11d48,#431407)!important}
+.insight-experience.insight-summary{background-image:linear-gradient(120deg,#1e1b4b,#4338ca 50%,#c026d3,#1e1b4b)!important}
+.insight-experience.insight-healthpass{background-image:linear-gradient(120deg,#4c0519,#be123c 50%,#f43f5e,#4c0519)!important}
+.insight-experience.insight-settings{background-image:linear-gradient(120deg,#0f172a,#1d4ed8 50%,#0891b2,#0f172a)!important}
+.doctor-experience.doctor-mode-overview{background-image:linear-gradient(120deg,#042f4b,#0369a1 50%,#0ea5e9,#042f4b)!important}
+.doctor-experience.doctor-mode-patients{background-image:linear-gradient(120deg,#022c22,#047857 50%,#0d9488,#022c22)!important}
+.doctor-experience.doctor-mode-records{background-image:linear-gradient(120deg,#0f172a,#1d4ed8 50%,#0891b2,#0f172a)!important}
+.doctor-experience.doctor-mode-consultations{background-image:linear-gradient(120deg,#1e1b4b,#4338ca 50%,#c026d3,#1e1b4b)!important}
+.doctor-experience.doctor-mode-prescriptions{background-image:linear-gradient(120deg,#2e1065,#6d28d9 50%,#a855f7,#2e1065)!important}
+.doctor-experience.doctor-mode-safety{background-image:linear-gradient(120deg,#431407,#c2410c 50%,#e11d48,#431407)!important}
+.doctor-experience.doctor-mode-settings{background-image:linear-gradient(120deg,#4c0519,#be123c 50%,#f43f5e,#4c0519)!important}
