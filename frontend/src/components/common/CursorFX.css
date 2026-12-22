@@ -18,3 +18,24 @@
 .doctor-experience.doctor-mode-prescriptions{background-image:linear-gradient(120deg,#2e1065,#6d28d9 50%,#a855f7,#2e1065)!important}
 .doctor-experience.doctor-mode-safety{background-image:linear-gradient(120deg,#431407,#c2410c 50%,#e11d48,#431407)!important}
 .doctor-experience.doctor-mode-settings{background-image:linear-gradient(120deg,#4c0519,#be123c 50%,#f43f5e,#4c0519)!important}
+
+/* Page background, sidebar and accents follow the page color */
+body:has(.insight-documents){--page-dark:#042f4b;--page-mid:#0369a1;--page-bright:#0ea5e9;--page-tint:#e0f2fe}
+body:has(.insight-prescriptions){--page-dark:#2e1065;--page-mid:#6d28d9;--page-bright:#a855f7;--page-tint:#f3e8ff}
+body:has(.insight-timeline){--page-dark:#022c22;--page-mid:#047857;--page-bright:#0d9488;--page-tint:#d9f7ea}
+body:has(.insight-safety){--page-dark:#431407;--page-mid:#c2410c;--page-bright:#e11d48;--page-tint:#ffeadb}
+body:has(.insight-summary){--page-dark:#1e1b4b;--page-mid:#4338ca;--page-bright:#c026d3;--page-tint:#e8e7ff}
+body:has(.insight-healthpass){--page-dark:#4c0519;--page-mid:#be123c;--page-bright:#f43f5e;--page-tint:#ffe4e8}
+body:has(.insight-settings){--page-dark:#0f172a;--page-mid:#1d4ed8;--page-bright:#0891b2;--page-tint:#dff1f8}
+body:has(.doctor-mode-overview){--page-dark:#042f4b;--page-mid:#0369a1;--page-bright:#0ea5e9;--page-tint:#e0f2fe}
+body:has(.doctor-mode-patients){--page-dark:#022c22;--page-mid:#047857;--page-bright:#0d9488;--page-tint:#d9f7ea}
+body:has(.doctor-mode-records){--page-dark:#0f172a;--page-mid:#1d4ed8;--page-bright:#0891b2;--page-tint:#dff1f8}
+body:has(.doctor-mode-consultations){--page-dark:#1e1b4b;--page-mid:#4338ca;--page-bright:#c026d3;--page-tint:#e8e7ff}
+body:has(.doctor-mode-prescriptions){--page-dark:#2e1065;--page-mid:#6d28d9;--page-bright:#a855f7;--page-tint:#f3e8ff}
+body:has(.doctor-mode-safety){--page-dark:#431407;--page-mid:#c2410c;--page-bright:#e11d48;--page-tint:#ffeadb}
+body:has(.doctor-mode-settings){--page-dark:#4c0519;--page-mid:#be123c;--page-bright:#f43f5e;--page-tint:#ffe4e8}
+body:has(.insight-experience,.doctor-experience) main{background:linear-gradient(180deg,var(--page-tint),#fff 130%)}
+body:has(.insight-experience,.doctor-experience) aside{background:var(--page-dark)}
+body:has(.insight-experience,.doctor-experience) aside a[aria-current="page"]{background:linear-gradient(90deg,var(--page-mid),var(--page-bright))}
+body:has(.insight-experience,.doctor-experience) main p.uppercase{color:var(--page-mid)}
+body:has(.insight-experience,.doctor-experience) main button.bg-\[\#07152E\]{background:var(--page-mid)}
