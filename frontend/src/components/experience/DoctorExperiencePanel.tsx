@@ -1,3 +1,4 @@
+import { Object3D } from './Object3D';
 import { useState } from 'react';
 import './DoctorExperiencePanel.css';
 import { Activity, ClipboardCheck, FileSearch, LockKeyhole, Network, ShieldCheck, Stethoscope, Users, type LucideIcon } from 'lucide-react';
@@ -13,21 +14,14 @@ const CONTENT: Record<Mode, { eyebrow: string; title: string; description: strin
   settings: { eyebrow: 'CLINICIAN PROFILE & TRUST', title: 'Professional identity, clearly presented.', description: 'Keep professional details and verification status easy to review.', icon: ShieldCheck, nodes: [{ label: 'Identity', detail: 'Review your clinician profile and contact details.', icon: Stethoscope }, { label: 'Credentials', detail: 'Check registration and verification information.', icon: ClipboardCheck }, { label: 'Trust', detail: 'Understand the status shown to the platform.', icon: LockKeyhole }], note: 'Profile details come from your account' },
 };
 export function DoctorExperiencePanel({ mode }: { mode: Mode }) {
-  const data = CONTENT[mode]; const [active, setActive] = useState(0); const Center = data.icon; const selected = data.nodes[active]; const Selected = selected.icon;
+  const data = CONTENT[mode]; const [active, setActive] = useState(0); const selected = data.nodes[active]; const Selected = selected.icon;
   return <section className={`doctor-experience doctor-mode-${mode} relative isolate overflow-hidden rounded-[26px] border border-[#1C4774] bg-[#061A35] p-5 text-white shadow-[0_22px_65px_rgba(9,37,75,.13)] sm:p-6`}>
     <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-[#1676D2]/20 blur-3xl"/><div className="pointer-events-none absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-[#31C5E8]/10 blur-3xl"/>
     <div className="relative grid gap-6 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
       <div className="space-y-3"><div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 text-[10px] font-bold tracking-[.2em] text-cyan-200"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-300"/>{data.eyebrow}</div><h2 className="max-w-lg text-2xl font-bold tracking-tight sm:text-3xl">{data.title}</h2><p className="max-w-lg text-sm leading-6 text-blue-100/70">{data.description}</p><div className="flex items-center gap-2 pt-1 text-xs font-semibold text-cyan-200"><ShieldCheck size={15}/>{data.note}</div></div>
       <div className={`doctor-visual doctor-visual-${mode} relative mx-auto flex min-h-[220px] w-full max-w-[460px] items-center justify-center`}>
         <div className="doctor-visual-grid"/>
-        {mode==='overview' && <div className="clinical-pulse"><i/><i/><i/><i/></div>}
-        {mode==='patients' && <div className="patient-constellation"><i/><i/><i/><i/><i/></div>}
-        {mode==='records' && <div className="record-stack"><i/><i/><i/></div>}
-        {mode==='consultations' && <div className="consult-wave"><i/><i/><i/><i/><i/></div>}
-        {mode==='prescriptions' && <div className="rx-sheet"><b>Rx</b><i/><i/><i/><span>•••</span></div>}
-        {mode==='safety' && <div className="clinical-radar"><i/><i/><i/></div>}
-        {mode==='settings' && <div className="credential-seal"><ShieldCheck size={44}/><b>VERIFIED</b></div>}
-        <div className="doctor-visual-core"><Center size={27}/><span>VEYRA</span></div>
+        <Object3D kind={mode} />
         {data.nodes.map((node,i)=>{const Icon=node.icon;const pos=['top-2 left-2','top-2 right-2','bottom-2 left-1/2 -translate-x-1/2'];return <button key={node.label} type="button" onClick={()=>setActive(i)} className={`doctor-visual-tag absolute z-20 ${pos[i]} ${active===i?'is-active':''}`}><Icon size={13}/>{node.label}</button>})}
       </div>
     </div><div className="relative mt-2 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[.07] p-3 backdrop-blur-sm"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-300/10 text-cyan-200"><Selected size={18}/></div><div className="min-w-0"><p className="text-xs font-bold">{selected.label}</p><p className="mt-0.5 text-xs leading-5 text-blue-100/65">{selected.detail}</p></div></div>

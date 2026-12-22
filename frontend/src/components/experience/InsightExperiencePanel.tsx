@@ -1,3 +1,4 @@
+import { Object3D } from './Object3D';
 import './InsightExperiencePanel.css';
 import { useState } from 'react';
 import { Activity, CheckCircle2, Clock3 as ClockIcon, FileSearch, Fingerprint, LockKeyhole as LockKeyIcon, Network, Pill, ShieldCheck, Sparkles, type LucideIcon } from 'lucide-react';
@@ -17,7 +18,6 @@ const CONFIG: Record<PanelKind, { eyebrow: string; title: string; description: s
 export function InsightExperiencePanel({ kind }: { kind: PanelKind }) {
   const config = CONFIG[kind];
   const [active] = useState(0);
-  const Center = config.center;
   const selected = config.nodes[active];
   const SelectedIcon = selected.icon;
 
@@ -33,14 +33,7 @@ export function InsightExperiencePanel({ kind }: { kind: PanelKind }) {
         </div>
         <div className={`insight-visual insight-visual-${kind} relative mx-auto flex min-h-[250px] w-full max-w-[440px] items-center justify-center`}>
           <div className="visual-grid" />
-          {kind === 'documents' && <><div className="doc-sheet"><span/><span/><span/><span/></div><div className="scan-beam"/></>}
-          {kind === 'timeline' && <div className="timeline-track"><i/><i/><i/><i/><i/></div>}
-          {kind === 'safety' && <><div className="safety-radar"/><div className="safety-links"><i/><i/><i/><i/></div></>}
-          {kind === 'summary' && <div className="summary-bars"><i/><i/><i/><i/><i/><i/></div>}
-          {kind === 'healthpass' && <><div className="pass-ring"/><div className="pass-card"><Fingerprint size={38}/><b>HEALTH PASS</b><small>EMERGENCY PROFILE</small><span>•••• •••• ••••</span></div></>}
-          {kind === 'prescriptions' && <div className="dose-clock"><div className="dose-hand"/><span>08:00</span><span>13:00</span><span>20:00</span></div>}
-          {kind === 'settings' && <div className="permission-stack"><i/><i/><i/><i/></div>}
-          {kind !== 'healthpass' && <div className="visual-core"><Center size={30}/><span>VEYRA</span></div>}
+        <Object3D kind={kind} />
           <div className="visual-node visual-node-a">{config.nodes[0].label}</div><div className="visual-node visual-node-b">{config.nodes[1].label}</div><div className="visual-node visual-node-c">{config.nodes[2].label}</div>
         </div>
       </div>
