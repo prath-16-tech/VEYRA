@@ -18,6 +18,7 @@ const shield = () => [
 const sheets = () => [-0.45, 0, 0.45].flatMap((z) => [box(0.6, 0.85, 0, z), ...[-0.4, -0.1, 0.2].map((y): P[] => [[-0.35, y, z], [0.35, y, z]])]);
 
 const SHAPES: Record<string, () => P[][]> = {
+  atom: () => [0, 1, 2].map((i) => ring(1, (x, y): P => [x, y * 0.35 * Math.cos(i * 2.1) - x * 0.3 * Math.sin(i * 2.1), y * 0.9])).concat([ring(0.18, (x, y): P => [x, y, 0]), ring(0.18, (x, y): P => [0, x, y])]),
   documents: sheets,
   records: sheets,
   timeline: () => {
