@@ -48,3 +48,13 @@ ocr-engine/outputs/
 # ---- IDE / OS ----
 .idea/
 Thumbs.db
+
+# Integrated backend uploads
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/test_uploads/
+
+# Local Python environments and patient uploads
+**/.venv/
+**/uploads/*
+!**/uploads/.gitkeep

@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "dataset_id": "veyra_lab_reference_v1",
+    "version": "1.0.0",
+    "last_updated": "2026-12-20",
+    "scope": "prototype_curated",
+    "description": "Neutral, non-diagnostic factual explanations of common laboratory test names in English and Hindi. Values and reference ranges are ALWAYS preserved verbatim from the verified source report."
+  },
+  "labs": {
+    "hba1c": {
+      "aliases": ["hba1c", "hemoglobin a1c", "haemoglobin a1c", "glycated hemoglobin", "a1c"],
+      "display_name": "HbA1c",
+      "en": "Measures average blood glucose levels over approximately the past 2 to 3 months. Refer to the reference range printed on your laboratory report.",
+      "hi": "यह पिछले लगभग 2 से 3 महीनों के औसत ब्लड ग्लूकोज़ स्तर को मापता है। कृपया अपनी लैब रिपोर्ट पर दी गई संदर्भ सीमा देखें।"
+    },
+    "25-hydroxy vitamin d": {
+      "aliases": ["25-hydroxy vitamin d", "25-oh vitamin d", "vitamin d", "vitamin d3", "25(oh)d", "vit d total"],
+      "display_name": "25-Hydroxy Vitamin D",
+      "en": "Measures stored Vitamin D in the blood. Interpret strictly alongside the reference range printed on the laboratory report and your clinician's guidance.",
+      "hi": "यह रक्त में संग्रहीत विटामिन D के स्तर को मापता है। इसकी व्याख्या केवल लैब रिपोर्ट की संदर्भ सीमा और अपने चिकित्सक के परामर्श के साथ करें।"
+    },
+    "fasting blood glucose": {
+      "aliases": ["fasting blood glucose", "fasting blood sugar", "fbs", "fpg", "fasting plasma glucose"],
+      "display_name": "Fasting Blood Glucose",
+      "en": "Measures blood glucose after an overnight fast. Interpret against the laboratory's printed reference range.",
+      "hi": "यह रात भर के उपवास के बाद रक्त शर्करा के स्तर को मापता है। लैब रिपोर्ट की संदर्भ सीमा के अनुसार देखें।"
+    },
+    "tsh": {
+      "aliases": ["tsh", "thyroid stimulating hormone"],
+      "display_name": "TSH",
+      "en": "Measures thyroid-stimulating hormone levels, commonly used to monitor thyroid function. Always compare with the report's reference range.",
+      "hi": "यह थायरॉइड-स्टिमुलेटिंग हार्मोन को मापता है, जिसका उपयोग थायरॉइड कार्य की निगरानी में किया जाता है।"
+    },
+    "serum ferritin": {
+      "aliases": ["serum ferritin", "ferritin"],
+      "display_name": "Serum Ferritin",
+      "en": "Reflects the body's stored iron level. Review with your laboratory's printed reference range and clinician.",
+      "hi": "यह शरीर में संग्रहीत आयरन के स्तर को दर्शाता है। कृपया लैब रिपोर्ट की संदर्भ सीमा और चिकित्सक से परामर्श लें।"
+    },
+    "ldl cholesterol": {
+      "aliases": ["ldl", "ldl cholesterol", "ldl-c"],
+      "display_name": "LDL Cholesterol",
+      "en": "Reports low-density lipoprotein cholesterol measured in the lipid panel. Interpret using your laboratory's reference range.",
+      "hi": "यह लिपिड पैनल में लो-डेंसिटी लिपोप्रोटीन कोलेस्ट्रॉल को दर्शाता है। अपनी लैब की संदर्भ सीमा के अनुसार समझें।"
+    }
+  }
+}

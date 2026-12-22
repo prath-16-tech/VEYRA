@@ -1,0 +1,299 @@
+{
+  "metadata": {
+    "dataset_id": "veyra_ingredients_v1",
+    "version": "1.0.0",
+    "last_updated": "2026-12-20",
+    "scope": "prototype_curated",
+    "description": "Normalised active ingredient registry with consistent canonical identifiers, pharmacological classes, and documented synonyms."
+  },
+  "ingredients": [
+    {
+      "ingredient_id": "ING-PARACETAMOL",
+      "canonical_name": "Paracetamol",
+      "international_synonyms": ["acetaminophen", "apap", "p-acetamidophenol"],
+      "atc_code": "N02BE01",
+      "pharmacological_class": "Anilide analgesic / antipyretic",
+      "drug_classes": ["analgesic", "antipyretic", "acetaminophen_derivative"],
+      "source_id": "SRC-NLEM-2022"
+    },
+    {
+      "ingredient_id": "ING-CAFFEINE",
+      "canonical_name": "Caffeine",
+      "international_synonyms": ["caffeine anhydrous", "trimethylxanthine"],
+      "atc_code": "N06BC01",
+      "pharmacological_class": "Xanthine stimulant (analgesic adjuvant)",
+      "drug_classes": ["xanthine", "cns_stimulant"],
+      "source_id": "SRC-WHO-EML-2023"
+    },
+    {
+      "ingredient_id": "ING-IBUPROFEN",
+      "canonical_name": "Ibuprofen",
+      "international_synonyms": ["ibuprofen lysine", "racemic ibuprofen"],
+      "atc_code": "M01AE01",
+      "pharmacological_class": "Propionic acid NSAID",
+      "drug_classes": ["nsaid", "analgesic", "anti_inflammatory"],
+      "source_id": "SRC-NLEM-2022"
+    },
+    {
+      "ingredient_id": "ING-ASPIRIN",
+      "canonical_name": "Aspirin",
+      "international_synonyms": ["acetylsalicylic acid", "asa"],
+      "atc_code": "B01AC06",
+      "pharmacological_class": "Salicylate NSAID / antiplatelet",
+      "drug_classes": ["nsaid", "salicylate", "antiplatelet"],
+      "source_id": "SRC-NLEM-2022"
+    },
+    {
+      "ingredient_id": "ING-DICLOFENAC",
+      "canonical_name": "Diclofenac",
+      "international_synonyms": ["diclofenac sodium", "diclofenac potassium"],
+      "atc_code": "M01AB05",
+      "pharmacological_class": "Acetic acid NSAID",
+      "drug_classes": ["nsaid", "analgesic", "anti_inflammatory"],
+      "source_id": "SRC-NLEM-2022"
+    },
+    {
+      "ingredient_id": "ING-AMOXICILLIN",
+      "canonical_name": "Amoxicillin",
+      "international_synonyms": ["amoxycillin", "amoxicillin trihydrate"],
+      "atc_code": "J01CA04",
+      "pharmacological_class": "Aminopenicillin antibiotic",
+      "drug_classes": ["penicillin", "beta_lactam", "antibiotic"],
+      "source_id": "SRC-NLEM-2022"
+    },
+    {
+      "ingredient_id": "ING-CLAVULANIC-ACID",
+      "canonical_name": "Clavulanic Acid",
+      "international_synonyms": ["clavulanate", "potassium clavulanate"],
+      "atc_code": "J01CR02",
+      "pharmacological_class": "Beta-lactamase inhibitor",
+      "drug_classes": ["beta_lactamase_inhibitor", "beta_lactam"],
+      "source_id": "SRC-NLEM-2022"
+    },
+    {
+      "ingredient_id": "ING-AZITHROMYCIN",
+      "canonical_name": "Azithromycin",
+      "international_synonyms": ["azithromycin dihydrate"],
+      "atc_code": "J01FA10",
+      "pharmacological_class": "Macrolide antibiotic",
+      "drug_classes": ["macrolide", "antibiotic"],
+      "source_id": "SRC-NLEM-2022"
+    },
+    {
+      "ingredient_id": "ING-CLARITHROMYCIN",
+      "canonical_name": "Clarithromycin",
+      "international_synonyms": ["clarithromycin"],
+      "atc_code": "J01FA09",
+      "pharmacological_class": "Macrolide antibiotic",
+      "drug_classes": ["macrolide", "antibiotic", "cyp3a4_inhibitor"],
+      "source_id": "SRC-WHO-EML-2023"
+    },
+    {
+      "ingredient_id": "ING-CEFIXIME",
+      "canonical_name": "Cefixime",
+      "international_synonyms": ["cefixime trihydrate"],
+      "atc_code": "J01DD08",
+      "pharmacological_class": "Third-generation cephalosporin antibiotic",
+      "drug_classes": ["cephalosporin", "beta_lactam", "antibiotic"],
+      "source_id": "SRC-NLEM-2022"
+    },
+    {
+      "ingredient_id": "ING-SULFAMETHOXAZOLE",
+      "canonical_name": "Sulfamethoxazole",
+      "international_synonyms": ["sulphamethoxazole", "smx"],
+      "atc_code": "J01EC01",
+      "pharmacological_class": "Sulfonamide antibiotic",
+      "drug_classes": ["sulfonamide", "sulfa_antibiotic", "antibiotic"],
+      "source_id": "SRC-NLEM-2022"
+    },
+    {
+      "ingredient_id": "ING-TRIMETHOPRIM",
+      "canonical_name": "Trimethoprim",
+      "international_synonyms": ["tmp"],
+      "atc_code": "J01EA01",
+      "pharmacological_class": "Dihydrofolate reductase inhibitor",
+      "drug_classes": ["antibiotic"],
+      "source_id": "SRC-NLEM-2022"
+    },
+    {
+      "ingredient_id": "ING-BUDESONIDE",
+      "canonical_name": "Budesonide",
+      "international_synonyms": ["budesonide micronised"],
+      "atc_code": "R03BA02",
+      "pharmacological_class": "Inhaled corticosteroid",
+      "drug_classes": ["corticosteroid", "ics"],
+      "source_id": "SRC-NLEM-2022"
+    },
+    {
+      "ingredient_id": "ING-FORMOTEROL",
+      "canonical_name": "Formoterol",
+      "international_synonyms": ["formoterol fumarate", "eformoterol"],
+      "atc_code": "R03AC13",
+      "pharmacological_class": "Long-acting beta-2 agonist (LABA)",
+      "drug_classes": ["laba", "bronchodilator"],
+      "source_id": "SRC-WHO-EML-2023"
+    },
+    {
+      "ingredient_id": "ING-MONTELUKAST",
+      "canonical_name": "Montelukast",
+      "international_synonyms": ["montelukast sodium"],
+      "atc_code": "R03DC03",
+      "pharmacological_class": "Leukotriene receptor antagonist",
+      "drug_classes": ["ltra", "respiratory_agent"],
+      "source_id": "SRC-CDSCO-REF"
+    },
+    {
+      "ingredient_id": "ING-LEVOCETIRIZINE",
+      "canonical_name": "Levocetirizine",
+      "international_synonyms": ["levocetirizine dihydrochloride"],
+      "atc_code": "R06AE09",
+      "pharmacological_class": "Second-generation antihistamine",
+      "drug_classes": ["antihistamine", "h1_blocker"],
+      "source_id": "SRC-CDSCO-REF"
+    },
+    {
+      "ingredient_id": "ING-CETIRIZINE",
+      "canonical_name": "Cetirizine",
+      "international_synonyms": ["cetirizine hydrochloride", "cetirizine hcl"],
+      "atc_code": "R06AE07",
+      "pharmacological_class": "Second-generation antihistamine",
+      "drug_classes": ["antihistamine", "h1_blocker"],
+      "source_id": "SRC-NLEM-2022"
+    },
+    {
+      "ingredient_id": "ING-FEXOFENADINE",
+      "canonical_name": "Fexofenadine",
+      "international_synonyms": ["fexofenadine hydrochloride"],
+      "atc_code": "R06AX26",
+      "pharmacological_class": "Second-generation antihistamine",
+      "drug_classes": ["antihistamine", "h1_blocker"],
+      "source_id": "SRC-CDSCO-REF"
+    },
+    {
+      "ingredient_id": "ING-PHENYLEPHRINE",
+      "canonical_name": "Phenylephrine",
+      "international_synonyms": ["phenylephrine hydrochloride"],
+      "atc_code": "R01BA03",
+      "pharmacological_class": "Alpha-1 adrenergic nasal decongestant",
+      "drug_classes": ["decongestant", "sympathomimetic"],
+      "source_id": "SRC-CDSCO-REF"
+    },
+    {
+      "ingredient_id": "ING-CHLORPHENIRAMINE",
+      "canonical_name": "Chlorpheniramine",
+      "international_synonyms": ["chlorpheniramine maleate", "cpm", "chlorphenamine"],
+      "atc_code": "R06AB04",
+      "pharmacological_class": "First-generation antihistamine",
+      "drug_classes": ["antihistamine", "h1_blocker"],
+      "source_id": "SRC-WHO-EML-2023"
+    },
+    {
+      "ingredient_id": "ING-CHOLECALCIFEROL",
+      "canonical_name": "Cholecalciferol",
+      "international_synonyms": ["vitamin d3", "colecalciferol", "vit d3"],
+      "atc_code": "A11CC05",
+      "pharmacological_class": "Vitamin D analogue / fat-soluble vitamin",
+      "drug_classes": ["vitamin", "vitamin_d"],
+      "source_id": "SRC-NLEM-2022"
+    },
+    {
+      "ingredient_id": "ING-CALCIUM-CARBONATE",
+      "canonical_name": "Calcium Carbonate",
+      "international_synonyms": ["calcium", "elemental calcium"],
+      "atc_code": "A12AA04",
+      "pharmacological_class": "Mineral supplement",
+      "drug_classes": ["mineral_supplement", "calcium_salt"],
+      "source_id": "SRC-NLEM-2022"
+    },
+    {
+      "ingredient_id": "ING-METFORMIN",
+      "canonical_name": "Metformin",
+      "international_synonyms": ["metformin hydrochloride", "metformin hcl"],
+      "atc_code": "A10BA02",
+      "pharmacological_class": "Biguanide antihyperglycemic",
+      "drug_classes": ["biguanide", "antidiabetic"],
+      "source_id": "SRC-NLEM-2022"
+    },
+    {
+      "ingredient_id": "ING-WARFARIN",
+      "canonical_name": "Warfarin",
+      "international_synonyms": ["warfarin sodium"],
+      "atc_code": "B01AA03",
+      "pharmacological_class": "Vitamin K antagonist anticoagulant",
+      "drug_classes": ["anticoagulant", "vitamin_k_antagonist"],
+      "source_id": "SRC-NLEM-2022"
+    },
+    {
+      "ingredient_id": "ING-CLOPIDOGREL",
+      "canonical_name": "Clopidogrel",
+      "international_synonyms": ["clopidogrel bisulfate", "clopidogrel bisulphate"],
+      "atc_code": "B01AC04",
+      "pharmacological_class": "P2Y12 platelet inhibitor",
+      "drug_classes": ["antiplatelet"],
+      "source_id": "SRC-NLEM-2022"
+    },
+    {
+      "ingredient_id": "ING-OMEPRAZOLE",
+      "canonical_name": "Omeprazole",
+      "international_synonyms": ["omeprazole magnesium"],
+      "atc_code": "A02BC01",
+      "pharmacological_class": "Proton pump inhibitor (PPI)",
+      "drug_classes": ["ppi", "cyp2c19_inhibitor"],
+      "source_id": "SRC-NLEM-2022"
+    },
+    {
+      "ingredient_id": "ING-PANTOPRAZOLE",
+      "canonical_name": "Pantoprazole",
+      "international_synonyms": ["pantoprazole sodium"],
+      "atc_code": "A02BC02",
+      "pharmacological_class": "Proton pump inhibitor (PPI)",
+      "drug_classes": ["ppi"],
+      "source_id": "SRC-NLEM-2022"
+    },
+    {
+      "ingredient_id": "ING-ATORVASTATIN",
+      "canonical_name": "Atorvastatin",
+      "international_synonyms": ["atorvastatin calcium"],
+      "atc_code": "C10AA05",
+      "pharmacological_class": "HMG-CoA reductase inhibitor (statin)",
+      "drug_classes": ["statin", "lipid_lowering"],
+      "source_id": "SRC-NLEM-2022"
+    },
+    {
+      "ingredient_id": "ING-AMLODIPINE",
+      "canonical_name": "Amlodipine",
+      "international_synonyms": ["amlodipine besylate", "amlodipine besilate"],
+      "atc_code": "C08CA01",
+      "pharmacological_class": "Dihydropyridine calcium channel blocker",
+      "drug_classes": ["ccb", "antihypertensive"],
+      "source_id": "SRC-NLEM-2022"
+    },
+    {
+      "ingredient_id": "ING-TELMISARTAN",
+      "canonical_name": "Telmisartan",
+      "international_synonyms": ["telmisartan"],
+      "atc_code": "C09CA07",
+      "pharmacological_class": "Angiotensin II receptor blocker (ARB)",
+      "drug_classes": ["arb", "antihypertensive"],
+      "source_id": "SRC-NLEM-2022"
+    },
+    {
+      "ingredient_id": "ING-LEVOTHYROXINE",
+      "canonical_name": "Levothyroxine",
+      "international_synonyms": ["levothyroxine sodium", "l-thyroxine", "t4"],
+      "atc_code": "H03AA01",
+      "pharmacological_class": "Synthetic thyroid hormone",
+      "drug_classes": ["thyroid_hormone"],
+      "source_id": "SRC-NLEM-2022"
+    },
+    {
+      "ingredient_id": "ING-METHOTREXATE",
+      "canonical_name": "Methotrexate",
+      "international_synonyms": ["mtx", "methotrexate sodium"],
+      "atc_code": "L04AX03",
+      "pharmacological_class": "Antimetabolite / DMARD",
+      "drug_classes": ["antimetabolite", "dmard", "immunosuppressant"],
+      "source_id": "SRC-NLEM-2022"
+    }
+  ]
+}

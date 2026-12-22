@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import './DoctorExperiencePanel.css';
-import { Activity, ArrowUpRight, ClipboardCheck, FileSearch, LockKeyhole, Network, ShieldCheck, Stethoscope, Users, type LucideIcon } from 'lucide-react';
+import { Activity, ClipboardCheck, FileSearch, LockKeyhole, Network, ShieldCheck, Stethoscope, Users, type LucideIcon } from 'lucide-react';
 
 type Mode = 'overview' | 'patients' | 'records' | 'consultations' | 'prescriptions' | 'safety' | 'settings';
 const CONTENT: Record<Mode, { eyebrow: string; title: string; description: string; icon: LucideIcon; nodes: { label: string; detail: string; icon: LucideIcon }[]; note: string }> = {

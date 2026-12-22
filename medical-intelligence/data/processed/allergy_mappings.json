@@ -1,0 +1,88 @@
+{
+  "metadata": {
+    "dataset_id": "veyra_allergy_mappings_v1",
+    "version": "1.0.0",
+    "last_updated": "2026-12-20",
+    "scope": "prototype_curated",
+    "description": "Documented mapping from common patient-reported allergy terms and drug classes to canonical ingredient identifiers and cross-reactivity caveats."
+  },
+  "mappings": [
+    {
+      "mapping_id": "ALG-PENICILLIN",
+      "allergy_terms": ["penicillin", "penicillins", "benzylpenicillin", "amoxicillin", "amoxycillin", "ampicillin"],
+      "direct_ingredient_ids": ["ING-AMOXICILLIN"],
+      "direct_drug_classes": ["penicillin"],
+      "cross_reactive_classes": ["cephalosporin"],
+      "severity_default": "HIGH",
+      "explanation": "Penicillin hypersensitivity directly flags penicillin-class antibiotics such as amoxicillin. Beta-lactam cross-reactivity with cephalosporins varies by side chain and warrants clinician review.",
+      "source_id": "SRC-DAILYMED-REF",
+      "reference_citation": "FDA DailyMed Amoxicillin label (Contraindications / Cross-hypersensitivity)."
+    },
+    {
+      "mapping_id": "ALG-BETA-LACTAM",
+      "allergy_terms": ["beta-lactam", "beta lactam", "betalactam"],
+      "direct_ingredient_ids": ["ING-AMOXICILLIN", "ING-CLAVULANIC-ACID", "ING-CEFIXIME"],
+      "direct_drug_classes": ["beta_lactam", "penicillin", "cephalosporin"],
+      "cross_reactive_classes": [],
+      "severity_default": "HIGH",
+      "explanation": "Reported beta-lactam hypersensitivity flags medicines containing penicillin, cephalosporin, or beta-lactamase inhibitor components.",
+      "source_id": "SRC-DAILYMED-REF",
+      "reference_citation": "FDA DailyMed Beta-lactam antibiotic labelling."
+    },
+    {
+      "mapping_id": "ALG-NSAID",
+      "allergy_terms": ["nsaid", "nsaids", "ibuprofen", "aspirin", "salicylate", "diclofenac", "non-steroidal anti-inflammatory"],
+      "direct_ingredient_ids": ["ING-IBUPROFEN", "ING-ASPIRIN", "ING-DICLOFENAC"],
+      "direct_drug_classes": ["nsaid", "salicylate"],
+      "cross_reactive_classes": [],
+      "severity_default": "HIGH",
+      "explanation": "NSAID or aspirin hypersensitivity is documented with potential class-wide reactions across non-steroidal anti-inflammatory drugs.",
+      "source_id": "SRC-DAILYMED-REF",
+      "reference_citation": "FDA DailyMed NSAID class Warnings & Precautions."
+    },
+    {
+      "mapping_id": "ALG-SULFA",
+      "allergy_terms": ["sulfa", "sulpha", "sulfonamide", "sulfonamides", "sulfamethoxazole", "bactrim", "septran"],
+      "direct_ingredient_ids": ["ING-SULFAMETHOXAZOLE"],
+      "direct_drug_classes": ["sulfonamide", "sulfa_antibiotic"],
+      "cross_reactive_classes": [],
+      "severity_default": "HIGH",
+      "explanation": "Sulfonamide antibiotic allergy flags medicines containing sulfamethoxazole. Note that non-antibiotic sulfonamides differ structurally and require clinician verification.",
+      "source_id": "SRC-DAILYMED-REF",
+      "reference_citation": "FDA DailyMed Sulfamethoxazole-Trimethoprim label."
+    },
+    {
+      "mapping_id": "ALG-MACROLIDE",
+      "allergy_terms": ["macrolide", "macrolides", "azithromycin", "clarithromycin", "erythromycin"],
+      "direct_ingredient_ids": ["ING-AZITHROMYCIN", "ING-CLARITHROMYCIN"],
+      "direct_drug_classes": ["macrolide"],
+      "cross_reactive_classes": [],
+      "severity_default": "HIGH",
+      "explanation": "Reported macrolide allergy flags macrolide antibiotics such as azithromycin and clarithromycin.",
+      "source_id": "SRC-DAILYMED-REF",
+      "reference_citation": "FDA DailyMed Azithromycin & Clarithromycin labels."
+    },
+    {
+      "mapping_id": "ALG-PARACETAMOL",
+      "allergy_terms": ["paracetamol", "acetaminophen", "dolo", "crocin", "tylenol"],
+      "direct_ingredient_ids": ["ING-PARACETAMOL"],
+      "direct_drug_classes": ["acetaminophen_derivative"],
+      "cross_reactive_classes": [],
+      "severity_default": "HIGH",
+      "explanation": "Reported paracetamol/acetaminophen allergy directly flags single-ingredient and combination products containing paracetamol.",
+      "source_id": "SRC-DAILYMED-REF",
+      "reference_citation": "FDA DailyMed Acetaminophen label (Contraindications)."
+    },
+    {
+      "mapping_id": "ALG-CEPHALOSPORIN",
+      "allergy_terms": ["cephalosporin", "cephalosporins", "cefixime"],
+      "direct_ingredient_ids": ["ING-CEFIXIME"],
+      "direct_drug_classes": ["cephalosporin"],
+      "cross_reactive_classes": ["penicillin"],
+      "severity_default": "HIGH",
+      "explanation": "Cephalosporin allergy directly flags cephalosporin antibiotics such as cefixime. Possible beta-lactam cross-reactivity with penicillins requires clinician review.",
+      "source_id": "SRC-DAILYMED-REF",
+      "reference_citation": "FDA DailyMed Cefixime label (Warnings)."
+    }
+  ]
+}

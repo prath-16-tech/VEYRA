@@ -1,6 +1,6 @@
 import './InsightExperiencePanel.css';
 import { useState } from 'react';
-import { Activity, ArrowUpRight, CheckCircle2, Clock3 as ClockIcon, FileSearch, Fingerprint, LockKeyhole as LockKeyIcon, Network, Pill, ShieldCheck, Sparkles, type LucideIcon } from 'lucide-react';
+import { Activity, CheckCircle2, Clock3 as ClockIcon, FileSearch, Fingerprint, LockKeyhole as LockKeyIcon, Network, Pill, ShieldCheck, Sparkles, type LucideIcon } from 'lucide-react';
 
 type PanelKind = 'documents' | 'timeline' | 'safety' | 'summary' | 'healthpass' | 'prescriptions' | 'settings';
 
@@ -16,7 +16,7 @@ const CONFIG: Record<PanelKind, { eyebrow: string; title: string; description: s
 
 export function InsightExperiencePanel({ kind }: { kind: PanelKind }) {
   const config = CONFIG[kind];
-  const [active, setActive] = useState(0);
+  const [active] = useState(0);
   const Center = config.center;
   const selected = config.nodes[active];
   const SelectedIcon = selected.icon;

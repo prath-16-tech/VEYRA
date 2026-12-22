@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   Clock,
   FileCheck2,
-  FileText,
   HeartPulse,
   Lock,
   ScanLine,
