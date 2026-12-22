@@ -1,0 +1,4 @@
+.veyra-cursor{position:fixed;inset:0;pointer-events:none;z-index:9999}
+.doctor-experience,.insight-experience{background:linear-gradient(120deg,#06205c,#0b46c4 50%,#1673ff,#0a2f8a)!important;background-size:250% 250%!important;animation:veyraFlow 12s ease-in-out infinite alternate}
+@keyframes veyraFlow{from{background-position:0 50%}to{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){.doctor-experience,.insight-experience{animation:none}}

@@ -1,5 +1,6 @@
 import { AppRoutes } from './routes/AppRoutes';
 import { VeyraAIChatbot } from './components/common/VeyraAIChatbot';
+import { CursorFX } from './components/common/CursorFX';
 import { PWAInstallBanner } from './components/common/PWAInstallBanner';
 
 function App() {
@@ -8,6 +9,7 @@ function App() {
       <AppRoutes />
       <VeyraAIChatbot />
       <PWAInstallBanner />
+      <CursorFX />
     </>
   );
 }
