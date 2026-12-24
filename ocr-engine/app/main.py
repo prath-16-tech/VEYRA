@@ -18,6 +18,7 @@ from typing import Optional
 
 from fastapi import FastAPI, File, Form, UploadFile, status
 from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
 from app.extraction.engine import OCREngineError, get_engine
@@ -47,6 +48,13 @@ app = FastAPI(
         "Every extracted item is returned with status 'pending': a person must verify it."
     ),
     lifespan=lifespan,
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type"],
 )
 
 

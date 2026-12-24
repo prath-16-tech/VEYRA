@@ -1,7 +1,8 @@
 import { apiClient, USE_MOCK_API } from './apiClient';
 import type { DoctorPrescriptionDraft, PrescriptionRecord } from '../types';
+import { currentDemoUserId, readDemoValue, writeDemoValue } from './demoStore';
 
-let mockPrescriptions: PrescriptionRecord[] = [
+let mockPrescriptions: PrescriptionRecord[] = readDemoValue('prescriptions', [
   {
     id: 'rx_201',
     medicineName: 'Budesonide + Formoterol',
@@ -47,7 +48,7 @@ let mockPrescriptions: PrescriptionRecord[] = [
     sourceDocumentId: 'doc_102',
     sourceDocumentTitle: 'Comprehensive Metabolic & Vitamin Panel',
   },
-];
+]);
 
 export const prescriptionService = {
   async listPatientPrescriptions(): Promise<PrescriptionRecord[]> {
@@ -58,7 +59,8 @@ export const prescriptionService = {
       return data;
     }
     await new Promise((r) => setTimeout(r, 280));
-    return [...mockPrescriptions];
+    const userId = currentDemoUserId();
+    return mockPrescriptions.filter((row) => (row.patientId ?? 'pat_01') === userId);
   },
 
   async createDoctorPrescription(
@@ -75,6 +77,8 @@ export const prescriptionService = {
     await new Promise((r) => setTimeout(r, 450));
     const created: PrescriptionRecord = {
       id: `rx_${Date.now()}`,
+      patientId: draft.patientId,
+      doctorId: currentDemoUserId() ?? undefined,
       medicineName: draft.medicine,
       strength: draft.strength,
       prescribingDoctor: doctorName,
@@ -86,6 +90,16 @@ export const prescriptionService = {
       status: 'Active',
     };
     mockPrescriptions = [created, ...mockPrescriptions];
+    writeDemoValue('prescriptions', mockPrescriptions);
     return created;
+  },
+
+  async listDoctorPrescriptions(): Promise<PrescriptionRecord[]> {
+    if (!USE_MOCK_API) {
+      const { data } = await apiClient.get<PrescriptionRecord[]>('/doctor/prescriptions');
+      return data;
+    }
+    const userId = currentDemoUserId();
+    return mockPrescriptions.filter((row) => (row.doctorId ?? (row.prescribingDoctor.includes('Rohan') ? 'doc_02' : 'doc_01')) === userId);
   },
 };

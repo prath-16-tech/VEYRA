@@ -16,7 +16,7 @@ export interface ConsentedPatient {
   consentExpiresAt: string;
   grantedCategories: ConsentCategory[];
   lastVisitDate: string;
-  activeAlertsCount: number;
+  activeAlertsCount: number | null;
   conditions: string[];
 }
 
@@ -26,10 +26,12 @@ export interface PatientRecordBundle {
   documents: MedicalDocument[];
   timeline: TimelineEvent[];
   safetyAlerts: MedicineSafetyAlert[];
+  safetyAccessGranted?: boolean;
 }
 
 export interface ConsultationNote {
   id: string;
+  doctorId?: string;
   patientId: string;
   patientName: string;
   doctorName: string;

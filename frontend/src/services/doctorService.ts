@@ -4,6 +4,7 @@ import type {
   ConsultationNote,
   PatientRecordBundle,
 } from '../types';
+import { currentDemoUserId, readDemoValue, writeDemoValue } from './demoStore';
 
 const MOCK_CONSENTED_PATIENTS: ConsentedPatient[] = [
   {
@@ -58,7 +59,7 @@ const MOCK_CONSENTED_PATIENTS: ConsentedPatient[] = [
   },
 ];
 
-let MOCK_CONSULTATIONS: ConsultationNote[] = [
+let MOCK_CONSULTATIONS: ConsultationNote[] = readDemoValue('consultations', [
   {
     id: 'cons_01',
     patientId: 'pat_01',
@@ -86,31 +87,65 @@ let MOCK_CONSULTATIONS: ConsultationNote[] = [
     attributedRecordTitles: ['Q4 Cardiology Lipid Panel'],
     followUpDate: '2027-01-12',
   },
-];
+]);
 
 export const doctorService = {
+  async updateMyProfile(payload: { specialization?: string; hospital_affiliation?: string; phone?: string }): Promise<void> {
+    if (!USE_MOCK_API) { await apiClient.put('/doctors/me', payload); return; }
+    writeDemoValue(`profile:${currentDemoUserId() ?? 'doc_01'}`, payload);
+  },
   async listConsentedPatients(): Promise<ConsentedPatient[]> {
     if (!USE_MOCK_API) {
       const { data } = await apiClient.get<ConsentedPatient[]>(
-        '/doctor/patients'
+        '/doctors/patients'
       );
       return data;
     }
     await new Promise((r) => setTimeout(r, 300));
-    return [...MOCK_CONSENTED_PATIENTS];
+    const doctorId = currentDemoUserId();
+    const grants = readDemoValue<Array<{ doctorId: string; id: string; patientId?: string; expiresAt: string; status: string }>>('consents', []);
+    const activePatientIds = new Set<string>(grants.filter((grant) => grant.doctorId === doctorId && grant.status === 'ACTIVE' && new Date(grant.expiresAt).getTime() > Date.now()).map((grant) => grant.patientId ?? (grant.id === 'con_03' ? 'pat_03' : 'pat_01')));
+    return MOCK_CONSENTED_PATIENTS.filter((patient) => activePatientIds.has(patient.id));
   },
 
   async getPatientRecords(patientId: string): Promise<PatientRecordBundle> {
     if (!USE_MOCK_API) {
-      const { data } = await apiClient.get<PatientRecordBundle>(
-        `/doctor/patients/${patientId}/records`
-      );
-      return data;
+      const [patients, response, doctorRx] = await Promise.all([
+        this.listConsentedPatients(), apiClient.get<any[]>(`/doctors/patients/${patientId}/records`),
+        apiClient.get<any[]>(`/doctors/patients/${patientId}/prescriptions`),
+      ]);
+      const patient = patients.find((item) => item.id === patientId);
+      if (!patient) throw new Error('Patient is no longer in your active consent directory.');
+      const records = response.data;
+      const prescriptions = [...records.flatMap((record) => (record.clinical_data?.medications ?? []).map((med: any, index: number) => ({
+        id: `${record.id}-${index}`, medicineName: med.medicineName ?? med.medicine_name ?? '', strength: med.strength ?? '',
+        prescribingDoctor: record.provider ?? '', date: record.record_date.slice(0, 10), dosage: med.dosage ?? '',
+        frequency: med.frequency ?? '', duration: med.duration ?? '', instructions: med.instructions,
+        status: 'Active' as const, sourceDocumentId: record.document_id, sourceDocumentTitle: record.title,
+      }))), ...doctorRx.data];
+      const documents = records.map((record) => ({
+        id: record.id, title: record.title, documentType: record.record_type, documentDate: record.record_date.slice(0, 10),
+        uploadedAt: record.created_at, fileName: record.title, fileSizeKb: 0, mimeType: 'application/octet-stream',
+        verificationStatus: 'VERIFIED' as const, extractedMedications: [],
+        extractedLabs: (record.clinical_data?.labs ?? []).map((lab: any, index: number) => ({
+          id: `${record.id}-lab-${index}`, testName: lab.testName ?? lab.test_name ?? '', result: String(lab.result ?? ''),
+          units: lab.units ?? '', referenceRange: lab.referenceRange ?? lab.reference_range, confidence: 1, status: 'confirmed' as const,
+        })),
+      }));
+      const safetyAccessGranted = patient.grantedCategories.includes('Medicine Safety Alerts');
+      let safetyAlerts: PatientRecordBundle['safetyAlerts'] = [];
+      if (safetyAccessGranted) {
+        const { data } = await apiClient.get<PatientRecordBundle['safetyAlerts']>(`/doctors/patients/${patientId}/safety`);
+        safetyAlerts = data;
+      }
+      const timeline = records.map((record) => ({ id: record.id, type: record.record_type === 'lab_report' ? 'LAB_REPORT' as const : 'VERIFIED_RECORD' as const,
+        title: record.title, subtitle: record.summary ?? '', date: record.record_date.slice(0, 10), verified: true,
+        sourceDocumentId: record.document_id ?? undefined, tags: ['Verified'] }));
+      return { patient, prescriptions, documents, timeline, safetyAlerts, safetyAccessGranted };
     }
     await new Promise((r) => setTimeout(r, 350));
-    const patient =
-      MOCK_CONSENTED_PATIENTS.find((p) => p.id === patientId) ??
-      MOCK_CONSENTED_PATIENTS[0];
+    const patient = MOCK_CONSENTED_PATIENTS.find((p) => p.id === patientId);
+    if (!patient || !(await this.listConsentedPatients()).some((item) => item.id === patientId)) throw new Error('Patient access is unavailable because active demo consent is missing or expired.');
 
     return {
       patient,
@@ -166,7 +201,7 @@ export const doctorService = {
         },
       ],
       safetyAlerts:
-        patient.activeAlertsCount > 0
+      (patient.activeAlertsCount ?? 0) > 0
           ? [
               {
                 id: 'dsa_1',
@@ -193,6 +228,16 @@ export const doctorService = {
       return data;
     }
     await new Promise((r) => setTimeout(r, 250));
+    const userId = currentDemoUserId();
+    if (userId?.startsWith('pat_')) return MOCK_CONSULTATIONS.filter((note) => note.patientId === userId);
+    return MOCK_CONSULTATIONS.filter((note) => (note.doctorId ?? 'doc_01') === userId);
+  },
+
+  async listPatientConsultations(): Promise<ConsultationNote[]> {
+    if (!USE_MOCK_API) {
+      const { data } = await apiClient.get<ConsultationNote[]>('/consultations');
+      return data;
+    }
     return [...MOCK_CONSULTATIONS];
   },
 
@@ -207,11 +252,14 @@ export const doctorService = {
       return data;
     }
     await new Promise((r) => setTimeout(r, 350));
+    if (!(await this.listConsentedPatients()).some((patient) => patient.id === note.patientId)) throw new Error('Active patient consent is required before logging a consultation.');
     const created: ConsultationNote = {
       ...note,
+      doctorId: currentDemoUserId() ?? undefined,
       id: `cons_${Date.now()}`,
     };
     MOCK_CONSULTATIONS = [created, ...MOCK_CONSULTATIONS];
+    writeDemoValue('consultations', MOCK_CONSULTATIONS);
     return created;
   },
 };

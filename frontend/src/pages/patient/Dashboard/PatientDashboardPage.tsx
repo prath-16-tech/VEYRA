@@ -16,8 +16,11 @@ import { documentService } from '../../../services/documentService';
 import { prescriptionService } from '../../../services/prescriptionService';
 import { safetyService } from '../../../services/safetyService';
 import { summaryService } from '../../../services/summaryService';
+import { doctorService } from '../../../services/doctorService';
+import { USE_MOCK_API } from '../../../services/apiClient';
 import type {
   AIHealthSummary,
+  ConsultationNote,
   MedicalDocument,
   MedicineSafetyAlert,
   PrescriptionRecord,
@@ -37,23 +40,30 @@ export function PatientDashboardPage() {
   const [error, setError] = useState<string | null>(null);
   const [documents, setDocuments] = useState<MedicalDocument[]>([]);
   const [prescriptions, setPrescriptions] = useState<PrescriptionRecord[]>([]);
+  const [recentConsultations, setRecentConsultations] = useState<ConsultationNote[]>([]);
   const [alerts, setAlerts] = useState<MedicineSafetyAlert[]>([]);
   const [summary, setSummary] = useState<AIHealthSummary | null>(null);
+  const [nextFollowUp, setNextFollowUp] = useState<{ date: string; doctor: string } | null>(null);
 
   const loadData = async () => {
     setLoading(true);
     setError(null);
     try {
-      const [docs, rxs, safety, sum] = await Promise.all([
+      const [docs, rxs, safety, sum, consultationList] = await Promise.all([
         documentService.listDocuments(),
         prescriptionService.listPatientPrescriptions(),
         safetyService.listSafetyAlerts(),
         summaryService.getHealthSummary(),
+        doctorService.listPatientConsultations(),
       ]);
       setDocuments(docs);
       setPrescriptions(rxs);
+      setRecentConsultations(consultationList);
       setAlerts(safety);
       setSummary(sum);
+      const upcoming = consultationList.filter((item) => item.followUpDate && item.followUpDate >= new Date().toISOString().slice(0, 10)).sort((a, b) => String(a.followUpDate).localeCompare(String(b.followUpDate)))[0];
+      if (upcoming?.followUpDate) setNextFollowUp({ date: upcoming.followUpDate, doctor: upcoming.doctorName });
+      else setNextFollowUp(null);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : 'Unable to load dashboard.'
@@ -143,10 +153,10 @@ export function PatientDashboardPage() {
           <div className="w-12 h-12 rounded-2xl bg-white/10 text-[#63C9F5] flex items-center justify-center shrink-0">
             <CalendarClock size={22} />
           </div>
-          <div>
+            <div>
             <p className="text-xs font-semibold text-[#A8C4E6]">Next Follow-up</p>
-            <p className="text-base font-bold text-white">10 Jan 2027</p>
-            <p className="text-[11px] text-[#63C9F5]">Dr. Ananya Deshmukh</p>
+              <p className="text-base font-bold text-white">{nextFollowUp ? formatDate(nextFollowUp.date) : 'No follow-up scheduled'}</p>
+              <p className="text-[11px] text-[#63C9F5]">{nextFollowUp?.doctor ?? (USE_MOCK_API ? 'DEMO synthetic schedule' : 'Your clinician may add one')}</p>
           </div>
         </Card>
       </div>
@@ -335,6 +345,24 @@ export function PatientDashboardPage() {
           </Button>
         </Link>
       </Card>
+
+      {recentConsultations.length > 0 && (
+        <Card className="space-y-4">
+          <h2 className="text-base font-bold text-[#07152E]">Recent Consultations</h2>
+          <div className="space-y-3">
+            {recentConsultations.slice(0, 3).map((consultation) => (
+              <div key={consultation.id} className="p-3.5 rounded-xl bg-[#F7FAFF] border border-[#E1ECF8]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-sm font-bold text-[#07152E]">{consultation.chiefComplaint}</p>
+                  <span className="text-xs text-[#6B84A3]">{formatDate(consultation.date)}</span>
+                </div>
+                <p className="text-xs text-[#2879E8] mt-1">{consultation.doctorName}</p>
+                <p className="text-sm text-[#4A6280] mt-2">{consultation.notes}</p>
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
     </div>
   );
 }

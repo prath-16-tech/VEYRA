@@ -1,5 +1,6 @@
 import { apiClient, USE_MOCK_API } from './apiClient';
 import type { AIHealthSummary } from '../types';
+import { analyzeDemoPatient } from './demoIntelligenceService';
 
 const MOCK_SUMMARY: AIHealthSummary = {
   generatedAt: '2026-12-16T08:45:00Z',
@@ -79,6 +80,7 @@ const MOCK_SUMMARY: AIHealthSummary = {
   disclaimer:
     'This summary is generated strictly from verified records for informational clarity. It is not a medical diagnosis or prescription.',
 };
+void MOCK_SUMMARY;
 
 export const summaryService = {
   async getHealthSummary(): Promise<AIHealthSummary> {
@@ -86,7 +88,6 @@ export const summaryService = {
       const { data } = await apiClient.get<AIHealthSummary>('/summary');
       return data;
     }
-    await new Promise((r) => setTimeout(r, 400));
-    return MOCK_SUMMARY;
+    return (await analyzeDemoPatient()).summary;
   },
 };

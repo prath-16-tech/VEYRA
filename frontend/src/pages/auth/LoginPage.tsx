@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -12,6 +12,7 @@ import {
   Stethoscope,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { setAppMode, USE_MOCK_API } from '../../services/apiClient';
 import type { UserRole } from '../../types';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
@@ -32,6 +33,13 @@ export function LoginPage() {
   const [serverError, setServerError] = useState<string | null>(null);
   const { login, demoLogin, isLoading } = useAuth();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const pendingRole = sessionStorage.getItem('veyra_demo_login_role') as UserRole | null;
+    if (!pendingRole) return;
+    sessionStorage.removeItem('veyra_demo_login_role');
+    void demoLogin(pendingRole).then((user) => navigateByRole(user.role));
+  }, []);
 
   const {
     register,
@@ -61,6 +69,12 @@ export function LoginPage() {
   };
 
   const handleDemo = async (demoRole: UserRole) => {
+    if (!USE_MOCK_API) {
+      sessionStorage.setItem('veyra_demo_login_role', demoRole);
+      setAppMode('demo');
+      window.location.reload();
+      return;
+    }
     setServerError(null);
     try {
       const user = await demoLogin(demoRole);
@@ -106,7 +120,7 @@ export function LoginPage() {
 
         <div className="relative flex items-center gap-2 text-xs text-[#9BB6D9]">
           <ShieldCheck size={16} className="text-[#63C9F5]" />
-          <span>Mock authentication active until backend endpoints connect.</span>
+            <span>Healthcare prototype • {USE_MOCK_API ? 'DEMO MODE • Synthetic data' : 'REAL MODE • PostgreSQL-backed'}</span>
         </div>
       </div>
 
@@ -248,6 +262,9 @@ export function LoginPage() {
               Create an account
             </Link>
           </p>
+          <button type="button" className="block mx-auto text-xs font-semibold text-[#2879E8] hover:underline" onClick={() => { setAppMode(USE_MOCK_API ? 'real' : 'demo'); window.location.reload(); }}>
+            Switch to {USE_MOCK_API ? 'Real' : 'Demo'} Mode
+          </button>
         </div>
       </div>
     </div>

@@ -1,5 +1,7 @@
 from app.models.audit_log import AuditLog
+from app.models.emergency_token import EmergencyAccessToken
 from app.models.consent import Consent, ConsentStatus
+from app.models.consultation import Consultation, DoctorPrescription
 from app.models.doctor import DoctorProfile
 from app.models.document import DocumentStatus, MedicalDocument
 from app.models.medical_record import MedicalRecord
@@ -20,5 +22,8 @@ __all__ = [
     "MedicalRecord",
     "Consent",
     "ConsentStatus",
+    "Consultation",
+    "DoctorPrescription",
+    "EmergencyAccessToken",
     "AuditLog",
 ]

@@ -58,3 +58,8 @@
     animation: none !important;
   }
 }
+
+/* Electric blue hero with drifting light */
+.veyra-hero-bg{background:radial-gradient(circle at 80% 20%,rgba(125,211,252,.55),transparent 40%),linear-gradient(120deg,#06205c,#0b46c4 50%,#1673ff,#0a2f8a);background-size:100% 100%,250% 250%;animation:veyraHeroDrift 14s ease-in-out infinite alternate}
+@keyframes veyraHeroDrift{from{background-position:0 0,0% 50%}to{background-position:0 0,100% 50%}}
+@media(prefers-reduced-motion:reduce){.veyra-hero-bg{animation:none}}

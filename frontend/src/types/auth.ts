@@ -68,5 +68,6 @@ export type RegisterPayload = PatientRegisterPayload | DoctorRegisterPayload;
 export interface AuthSession {
   user: AuthUser;
   accessToken: string;
+  refreshToken?: string;
   isMockSession: boolean;
 }

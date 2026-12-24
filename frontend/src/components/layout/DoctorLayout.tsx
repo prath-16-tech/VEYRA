@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { Sidebar, type NavItem } from './Sidebar';
 import { MobileNavigation } from './MobileNavigation';
+import { USE_MOCK_API } from '../../services/apiClient';
 
 const DOCTOR_NAV_ITEMS: NavItem[] = [
   { to: '/doctor/dashboard', label: 'Overview', icon: LayoutDashboard },
@@ -27,6 +28,7 @@ export function DoctorLayout() {
       <Sidebar portalLabel="Doctor" items={DOCTOR_NAV_ITEMS} />
       <MobileNavigation portalLabel="Doctor" items={DOCTOR_NAV_ITEMS} />
       <main className="veyra-page-enter relative z-0 lg:pl-72 min-h-screen">
+        {USE_MOCK_API && <div className="mb-2 mx-4 mt-3 rounded-lg bg-amber-100 border border-amber-300 px-3 py-1.5 text-center text-[11px] font-extrabold tracking-widest text-amber-900">DEMO • SYNTHETIC PATIENT DATA • HEALTHCARE PROTOTYPE</div>}
         <div className="max-w-6xl mx-auto px-4 sm:px-8 py-6 sm:py-8 pb-24">
           <Outlet />
         </div>

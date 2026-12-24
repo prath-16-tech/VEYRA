@@ -15,7 +15,7 @@ import type {
   UserRole,
 } from '../types';
 import { authService } from '../services/authService';
-import { setApiAccessToken } from '../services/apiClient';
+import { setApiAccessToken, setApiRefreshToken, USE_MOCK_API } from '../services/apiClient';
 
 interface AuthContextValue {
   user: AuthUser | null;
@@ -39,6 +39,7 @@ function readStoredSession(): AuthSession | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as AuthSession;
     if (!parsed?.user || !parsed?.accessToken) return null;
+    if (!USE_MOCK_API && parsed.isMockSession) return null;
     return parsed;
   } catch {
     return null;
@@ -52,8 +53,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
+    if (!session || session.isMockSession) return;
+    let active = true;
+    setIsLoading(true);
+    authService.restoreSession(session)
+      .then((restored) => { if (active) setSession(restored); })
+      .catch(() => { if (active) setSession(null); })
+      .finally(() => { if (active) setIsLoading(false); });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
     if (session?.accessToken) {
       setApiAccessToken(session.accessToken);
+      setApiRefreshToken(session.refreshToken ?? null);
       try {
         sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
       } catch {
@@ -61,6 +74,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     } else {
       setApiAccessToken(null);
+      setApiRefreshToken(null);
       try {
         sessionStorage.removeItem(SESSION_STORAGE_KEY);
       } catch {
@@ -68,6 +82,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     }
   }, [session]);
+
+  useEffect(() => {
+    const onRefresh = (event: Event) => {
+      const tokens = (event as CustomEvent<{ access_token: string; refresh_token: string }>).detail;
+      setSession((current) => current ? { ...current, accessToken: tokens.access_token, refreshToken: tokens.refresh_token } : current);
+    };
+    const onExpired = () => setSession(null);
+    window.addEventListener('veyra:tokens-refreshed', onRefresh);
+    window.addEventListener('veyra:session-expired', onExpired);
+    return () => {
+      window.removeEventListener('veyra:tokens-refreshed', onRefresh);
+      window.removeEventListener('veyra:session-expired', onExpired);
+    };
+  }, []);
 
   const login = useCallback(async (payload: LoginPayload) => {
     setIsLoading(true);
@@ -103,8 +131,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const logout = useCallback(() => {
+    void authService.logout(session);
     setSession(null);
-  }, []);
+  }, [session]);
 
   const updateUserProfile = useCallback((partial: Partial<AuthUser>) => {
     setSession((prev) => {

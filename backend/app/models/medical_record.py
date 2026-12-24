@@ -23,7 +23,7 @@ class MedicalRecord(Base, TimestampMixin):
     summary: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     clinical_data: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False, default=dict)
     record_date: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, index=True)
-    is_patient_verified: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    is_patient_verified: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     verified_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 
     patient = relationship("PatientProfile", back_populates="medical_records")

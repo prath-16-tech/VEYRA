@@ -26,6 +26,7 @@ import { Button } from '../../../components/ui/Button';
 import { Input } from '../../../components/ui/Input';
 import { FileUpload } from '../../../components/ui/FileUpload';
 import { InsightExperiencePanel } from '../../../components/experience/InsightExperiencePanel';
+import { manualRecordService } from '../../../services/manualRecordService';
 
 const DOC_TYPES: DocumentType[] = [
   'Prescription',
@@ -59,6 +60,11 @@ export function UploadDocumentsPage() {
   const [editingMedId, setEditingMedId] = useState<string | null>(null);
   const [editingLabId, setEditingLabId] = useState<string | null>(null);
   const [isSavingReview, setIsSavingReview] = useState(false);
+  const [reviewError, setReviewError] = useState<string | null>(null);
+  const [manualTitle, setManualTitle] = useState('');
+  const [manualDetails, setManualDetails] = useState('');
+  const [manualNotice, setManualNotice] = useState('');
+  const [manualSaving, setManualSaving] = useState(false);
 
   const loadDocuments = async () => {
     setLoading(true);
@@ -172,6 +178,11 @@ export function UploadDocumentsPage() {
     decision: 'VERIFIED' | 'REJECTED'
   ) => {
     if (!activeDoc) return;
+    setReviewError(null);
+    if (decision === 'VERIFIED' && [...medDrafts, ...labDrafts].some((item) => item.status === 'pending')) {
+      setReviewError('Confirm, edit, or reject every extracted field before saving the verified record.');
+      return;
+    }
     setIsSavingReview(true);
     try {
       const updated = await documentService.verifyDocumentOcr(activeDoc.id, {
@@ -183,6 +194,8 @@ export function UploadDocumentsPage() {
         prev.map((d) => (d.id === updated.id ? updated : d))
       );
       selectDocumentForReview(updated);
+    } catch (err) {
+      setReviewError(err instanceof Error ? err.message : 'Unable to save your review.');
     } finally {
       setIsSavingReview(false);
     }
@@ -200,6 +213,22 @@ export function UploadDocumentsPage() {
       />
 
       <InsightExperiencePanel kind="documents" />
+
+      <Card className="space-y-4">
+        <div><h2 className="text-base font-bold text-[#07152E]">Add a Medical History Entry</h2><p className="text-xs text-[#6B84A3]">Patient-entered information is attributed to you and is not presented as clinician-validated.</p></div>
+        <form className="grid grid-cols-1 md:grid-cols-3 gap-3" onSubmit={async (event) => {
+          event.preventDefault(); setManualSaving(true); setManualNotice('');
+          try { await manualRecordService.create({ record_type: 'patient_note', title: manualTitle.trim(), summary: manualDetails.trim(), clinical_data: { patient_note: manualDetails.trim() }, record_date: new Date().toISOString() }); setManualNotice('Patient-entered record saved. This is not clinical validation.'); setManualTitle(''); setManualDetails(''); }
+          catch (err) { setManualNotice(err instanceof Error ? err.message : 'Unable to save this entry.'); }
+          finally { setManualSaving(false); }
+        }}>
+          <Input label="Entry title" value={manualTitle} onChange={(e) => setManualTitle(e.target.value)} required minLength={2} placeholder="e.g. Seasonal allergy history" />
+          <div className="md:col-span-2"><label className="block text-xs font-semibold uppercase tracking-wider text-[#334E6F] mb-1.5">Details</label><textarea className="w-full min-h-11 p-3 rounded-xl border border-[#D3E1F2] bg-white text-sm" value={manualDetails} onChange={(e) => setManualDetails(e.target.value)} required minLength={2} /></div>
+          <div className="md:col-span-3 flex items-center gap-3"><Button type="submit" isLoading={manualSaving}>Save Patient-Entered Record</Button>{manualNotice && <span role="status" className="text-xs text-[#1559C5]">{manualNotice}</span>}</div>
+        </form>
+      </Card>
+
+      {reviewError && <Card className="border-red-200 bg-red-50 text-sm text-red-800" role="alert">{reviewError}</Card>}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Upload Form */}

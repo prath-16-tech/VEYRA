@@ -7,6 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 APP_ROOT = Path(__file__).resolve().parent.parent  # .../ocr-engine
@@ -24,6 +25,7 @@ class Settings(BaseSettings):
     # "paddle" = PaddleOCR (primary). "fake" = returns no text; only for running
     # the API without PaddleOCR installed (text PDFs still work through their text layer).
     engine: Literal["paddle", "fake"] = "paddle"
+    environment: Literal["development", "test", "production"] = "development"
     lang: str = "en"
     # Load the OCR model at startup instead of on the first request.
     preload: bool = False
@@ -70,6 +72,12 @@ class Settings(BaseSettings):
     medicine_matcher: Literal["local", "medical_intelligence"] = "local"
     medical_intelligence_url: str = "http://localhost:8002"
     medical_intelligence_timeout: float = 3.0
+
+    @model_validator(mode="after")
+    def forbid_fake_engine_in_production(self):
+        if self.environment == "production" and self.engine != "paddle":
+            raise ValueError("Production OCR must use the PaddleOCR engine.")
+        return self
 
     @property
     def max_upload_bytes(self) -> int:

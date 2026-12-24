@@ -16,11 +16,35 @@ import { Card } from '../../../components/ui/Card';
 import { Badge } from '../../../components/ui/Badge';
 import { Button } from '../../../components/ui/Button';
 import { InsightExperiencePanel } from '../../../components/experience/InsightExperiencePanel';
+import { healthPassService, type EmergencyPassSession } from '../../../services/healthPassService';
+import { USE_MOCK_API } from '../../../services/apiClient';
 
 export function EmergencyHealthPassPage() {
   const { user } = useAuth();
   const patient = user as PatientUser | null;
   const [explicitConsentEnabled, setExplicitConsentEnabled] = useState(false);
+  const [passSession, setPassSession] = useState<EmergencyPassSession | null>(null);
+  const [passError, setPassError] = useState<string | null>(null);
+  const [passBusy, setPassBusy] = useState(false);
+
+  const toggleEmergencyDisplay = async () => {
+    setPassError(null);
+    setPassBusy(true);
+    try {
+      if (explicitConsentEnabled) {
+        if (!USE_MOCK_API && passSession) await healthPassService.revoke(passSession.tokenId);
+        setExplicitConsentEnabled(false);
+        setPassSession(null);
+      } else {
+        if (!USE_MOCK_API) setPassSession(await healthPassService.create());
+        setExplicitConsentEnabled(true);
+      }
+    } catch (error) {
+      setPassError(error instanceof Error ? error.message : 'Emergency access could not be enabled.');
+    } finally {
+      setPassBusy(false);
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -32,7 +56,8 @@ export function EmergencyHealthPassPage() {
           <Button
             variant={explicitConsentEnabled ? 'outline' : 'primary'}
             size="sm"
-            onClick={() => setExplicitConsentEnabled((v) => !v)}
+            onClick={() => void toggleEmergencyDisplay()}
+            isLoading={passBusy}
             leftIcon={
               explicitConsentEnabled ? <EyeOff size={15} /> : <Eye size={15} />
             }
@@ -45,6 +70,8 @@ export function EmergencyHealthPassPage() {
       />
 
       <InsightExperiencePanel kind="healthpass" />
+
+      {passError && <Card className="border-red-200 bg-red-50 text-sm text-red-800" role="alert">{passError}</Card>}
 
       {!explicitConsentEnabled ? (
         <Card className="p-8 sm:p-10 text-center space-y-4">
@@ -82,13 +109,13 @@ export function EmergencyHealthPassPage() {
               <div>
                 <p className="text-xs text-[#9BB6D9]">Patient Name</p>
                 <p className="text-lg font-bold text-white">
-                  {patient?.fullName ?? '—'}
+                  {String(passSession?.data.full_name ?? patient?.fullName ?? '—')}
                 </p>
               </div>
               <div>
                 <p className="text-xs text-[#9BB6D9]">Date of Birth</p>
                 <p className="text-base font-semibold text-white">
-                  {patient?.dateOfBirth ? formatDate(patient.dateOfBirth) : '—'}
+                  {String(passSession?.data.date_of_birth ?? (patient?.dateOfBirth ? formatDate(patient.dateOfBirth) : '—'))}
                 </p>
               </div>
             </div>
@@ -100,7 +127,7 @@ export function EmergencyHealthPassPage() {
                   Blood Group
                 </div>
                 <p className="text-2xl font-extrabold text-white mt-1">
-                  {patient?.bloodGroup ?? 'Not provided'}
+                  {String(passSession?.data.blood_group ?? patient?.bloodGroup ?? 'Not provided')}
                 </p>
               </div>
 
@@ -110,11 +137,10 @@ export function EmergencyHealthPassPage() {
                   Emergency Contact
                 </div>
                 <p className="text-sm font-bold text-white mt-1">
-                  {patient?.emergencyContact?.name ?? 'Not set'} (
-                  {patient?.emergencyContact?.relation ?? 'Contact'})
+                  {String((passSession?.data.emergency_contact as { name?: string } | undefined)?.name ?? patient?.emergencyContact?.name ?? 'Not set')} (Contact)
                 </p>
                 <p className="text-xs text-[#BFD4EE]">
-                  {patient?.emergencyContact?.phone ?? patient?.contactNumber ?? '—'}
+                  {String((passSession?.data.emergency_contact as { phone?: string } | undefined)?.phone ?? patient?.contactNumber ?? '—')}
                 </p>
               </div>
             </div>
@@ -127,7 +153,7 @@ export function EmergencyHealthPassPage() {
                 Documented Allergies
               </h3>
               <div className="mt-3 flex flex-wrap gap-2">
-                {(patient?.allergies?.length ? patient.allergies : ['None documented']).map(
+                {((passSession?.data.allergies as string[] | undefined) ?? patient?.allergies ?? ['None documented']).map(
                   (allergy) => (
                     <Badge key={allergy} tone="red">
                       {allergy}
@@ -142,10 +168,7 @@ export function EmergencyHealthPassPage() {
                 Documented Conditions
               </h3>
               <div className="mt-3 flex flex-wrap gap-2">
-                {(patient?.chronicConditions?.length
-                  ? patient.chronicConditions
-                  : ['None documented']
-                ).map((cond) => (
+                {((passSession?.data.medical_conditions as string[] | undefined) ?? patient?.chronicConditions ?? ['None documented']).map((cond) => (
                   <Badge key={cond} tone="blue">
                     {cond}
                   </Badge>
@@ -153,6 +176,13 @@ export function EmergencyHealthPassPage() {
               </div>
             </div>
           </Card>
+          {passSession && (
+            <Card className="lg:col-span-12 space-y-2">
+              <h3 className="text-sm font-bold text-[#07152E]">Emergency QR payload</h3>
+              <p className="text-xs text-[#5C718C]">Opaque token only; no patient details are included. Expires {formatDate(passSession.expiresAt)}.</p>
+              <code className="block break-all text-xs">{passSession.qrPayload}</code>
+            </Card>
+          )}
         </div>
       )}
     </div>

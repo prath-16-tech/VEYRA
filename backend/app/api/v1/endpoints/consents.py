@@ -7,8 +7,18 @@ from app.db.database import get_db
 from app.models.patient import PatientProfile
 from app.schemas.consent import ConsentCreateRequest, ConsentResponse
 from app.services import consent_service
+from app.models.user import User
+from app.models.consent import ConsentStatus
+from app.models.doctor import DoctorProfile
 
 router = APIRouter(prefix="/consents", tags=["Consents"])
+
+
+@router.get("/doctors")
+def list_verified_doctors(patient: PatientProfile = Depends(require_patient), db: Session = Depends(get_db)):
+    rows = db.query(DoctorProfile).filter(DoctorProfile.is_verified.is_(True)).all()
+    return [{"id": str(d.id), "name": d.user.full_name, "speciality": d.specialization,
+             "hospital": d.hospital_affiliation or ""} for d in rows]
 
 
 @router.post("", response_model=ConsentResponse, status_code=status.HTTP_201_CREATED)

@@ -1,5 +1,6 @@
 import { apiClient, USE_MOCK_API } from './apiClient';
 import type { MedicineSafetyAlert } from '../types';
+import { analyzeDemoPatient } from './demoIntelligenceService';
 
 const MOCK_SAFETY_ALERTS: MedicineSafetyAlert[] = [
   {
@@ -39,6 +40,7 @@ const MOCK_SAFETY_ALERTS: MedicineSafetyAlert[] = [
     detectedAt: '2026-12-08T09:30:00Z',
   },
 ];
+void MOCK_SAFETY_ALERTS;
 
 export const safetyService = {
   async listSafetyAlerts(): Promise<MedicineSafetyAlert[]> {
@@ -48,7 +50,6 @@ export const safetyService = {
       );
       return data;
     }
-    await new Promise((r) => setTimeout(r, 300));
-    return [...MOCK_SAFETY_ALERTS];
+    return (await analyzeDemoPatient()).safetyAlerts;
   },
 };

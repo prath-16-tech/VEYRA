@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 from typing import Any, Optional
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class MedicalRecordResponse(BaseModel):
@@ -19,3 +19,11 @@ class MedicalRecordResponse(BaseModel):
     updated_at: datetime
 
     model_config = {"from_attributes": True}
+
+
+class ManualRecordCreate(BaseModel):
+    record_type: str = Field(min_length=2, max_length=64)
+    title: str = Field(min_length=2, max_length=255)
+    summary: Optional[str] = None
+    clinical_data: dict[str, Any] = Field(default_factory=dict)
+    record_date: Optional[datetime] = None

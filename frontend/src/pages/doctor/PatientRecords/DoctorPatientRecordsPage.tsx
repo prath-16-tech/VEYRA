@@ -198,7 +198,9 @@ export function DoctorPatientRecordsPage() {
             <ShieldAlert size={16} className="text-amber-600" />
             Medicine Safety Alerts
           </h3>
-          {bundle.safetyAlerts.length === 0 ? (
+          {!bundle.safetyAccessGranted ? (
+            <p className="text-xs text-[#5C718C]">Safety analysis is outside the patient&apos;s consent scope.</p>
+          ) : bundle.safetyAlerts.length === 0 ? (
             <p className="text-xs text-[#5C718C]">
               No active safety alerts for this patient.
             </p>

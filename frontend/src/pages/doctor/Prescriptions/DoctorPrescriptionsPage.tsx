@@ -51,7 +51,7 @@ export function DoctorPrescriptionsPage() {
       try {
         const [patList, rxList] = await Promise.all([
           doctorService.listConsentedPatients(),
-          prescriptionService.listPatientPrescriptions(),
+          prescriptionService.listDoctorPrescriptions(),
         ]);
         setPatients(patList);
         setRecentRx(rxList);

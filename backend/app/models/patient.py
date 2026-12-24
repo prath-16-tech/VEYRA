@@ -1,7 +1,7 @@
 import uuid
 from datetime import date
 from typing import Optional
-from sqlalchemy import Date, ForeignKey, String, Text
+from sqlalchemy import Date, ForeignKey, JSON, String, Text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -23,6 +23,8 @@ class PatientProfile(Base, TimestampMixin):
     address: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     emergency_contact_name: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     emergency_contact_phone: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
+    allergies: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    chronic_conditions: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
 
     user = relationship("User", back_populates="patient_profile")
     documents = relationship("MedicalDocument", back_populates="patient", cascade="all, delete-orphan")

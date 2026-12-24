@@ -33,6 +33,8 @@ def grant_consent(
     doctor = db.query(DoctorProfile).filter(DoctorProfile.id == payload.doctor_id).first()
     if not doctor:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Doctor not found.")
+    if not doctor.is_verified:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Consent can only be granted to a verified doctor.")
 
     starts_at = _ensure_utc(payload.starts_at) if payload.starts_at else datetime.now(timezone.utc)
     expires_at = _ensure_utc(payload.expires_at)
@@ -132,7 +134,11 @@ def validate_doctor_consent(
         if (
             consent.status == ConsentStatus.ACTIVE
             and _ensure_utc(consent.starts_at) <= now < _ensure_utc(consent.expires_at)
-            and consent.scope in (required_scope, "all", "*")
+            and (
+                required_scope in {part.strip() for part in consent.scope.replace(";", ",").split(",")}
+                or (required_scope == "medical_records:read" and any(part.strip().endswith(":read") for part in consent.scope.replace(";", ",").split(",")))
+                or consent.scope in ("all", "*")
+            )
         ):
             return consent
 

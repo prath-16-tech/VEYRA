@@ -1,5 +1,6 @@
 import { apiClient, USE_MOCK_API } from './apiClient';
 import type { TimelineEvent } from '../types';
+import { currentDemoUserId, readDemoValue, writeDemoValue } from './demoStore';
 
 const MOCK_TIMELINE: TimelineEvent[] = [
   {
@@ -48,12 +49,23 @@ const MOCK_TIMELINE: TimelineEvent[] = [
 ];
 
 export const patientService = {
+  async updateProfile(payload: { phone?: string; blood_group?: string; allergies?: string[]; chronic_conditions?: string[] }): Promise<void> {
+    if (!USE_MOCK_API) { await apiClient.put('/patients/me', payload); return; }
+    const key = `profile:${currentDemoUserId() ?? 'pat_01'}`;
+    writeDemoValue(key, payload);
+  },
   async getTimeline(): Promise<TimelineEvent[]> {
     if (!USE_MOCK_API) {
-      const { data } = await apiClient.get<TimelineEvent[]>('/patient/timeline');
+      const { data } = await apiClient.get<TimelineEvent[]>('/timeline');
       return data;
     }
     await new Promise((r) => setTimeout(r, 250));
-    return [...MOCK_TIMELINE];
+    const userId = currentDemoUserId();
+    const manual = readDemoValue<Array<{ id: string; title: string; summary: string; record_date: string }>>(`manual-records:${userId ?? 'pat_01'}`, []);
+    const manualEvents: TimelineEvent[] = manual.map((record) => ({ id: record.id, type: 'VERIFIED_RECORD', title: record.title,
+      subtitle: record.summary, date: record.record_date.slice(0, 10), provider: 'Patient-entered', verified: true,
+      tags: ['Patient Entered', 'Patient Confirmed', 'Not Clinically Validated'] }));
+    const seeded = userId === 'pat_01' ? MOCK_TIMELINE : [];
+    return [...manualEvents, ...seeded];
   },
 };

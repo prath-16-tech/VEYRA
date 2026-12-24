@@ -8,6 +8,7 @@ from app.models.user import User
 from app.schemas.auth import (
     DoctorRegisterRequest,
     LoginRequest,
+    LogoutRequest,
     PatientRegisterRequest,
     RefreshTokenRequest,
     TokenResponse,
@@ -40,12 +41,15 @@ def refresh_token(payload: RefreshTokenRequest, db: Session = Depends(get_db)):
 
 @router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
 def logout(
+    payload: LogoutRequest | None = None,
     credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
     if credentials:
         auth_service.logout_token(db, credentials.credentials, current_user)
+    if payload and payload.refresh_token:
+        auth_service.logout_token(db, payload.refresh_token, current_user)
 
 
 @router.get("/me", response_model=UserResponse)

@@ -4,10 +4,12 @@ import type {
   ConsentCategory,
   ConsentGrant,
 } from '../types';
+import { currentDemoUserId, readDemoValue, writeDemoValue } from './demoStore';
 
-let mockGrants: ConsentGrant[] = [
+let mockGrants: ConsentGrant[] = readDemoValue('consents', [
   {
     id: 'con_01',
+    patientId: 'pat_01',
     doctorId: 'doc_01',
     doctorName: 'Dr. Ananya Deshmukh',
     doctorSpeciality: 'Internal Medicine',
@@ -24,6 +26,7 @@ let mockGrants: ConsentGrant[] = [
   },
   {
     id: 'con_02',
+    patientId: 'pat_02',
     doctorId: 'doc_02',
     doctorName: 'Dr. Rohan Mehta',
     doctorSpeciality: 'Pulmonology',
@@ -33,9 +36,14 @@ let mockGrants: ConsentGrant[] = [
     expiresAt: '2026-12-10T23:59:59Z',
     status: 'EXPIRED',
   },
-];
+  {
+    id: 'con_03', patientId: 'pat_03', doctorId: 'doc_01', doctorName: 'Dr. Ananya Deshmukh', doctorSpeciality: 'Internal Medicine',
+    hospitalOrClinic: 'Sahyadri Multispeciality Clinic, Pune', categories: ['Prescriptions', 'Lab Reports', 'Medical Timeline', 'Medicine Safety Alerts'],
+    grantedAt: '2026-12-11T10:00:00Z', expiresAt: '2027-02-01T23:59:59Z', status: 'ACTIVE',
+  },
+]);
 
-let mockAuditLog: ConsentAuditEntry[] = [
+let mockAuditLog: ConsentAuditEntry[] = readDemoValue('consent-audit', [
   {
     id: 'aud_01',
     action: 'ACCESSED',
@@ -57,7 +65,7 @@ let mockAuditLog: ConsentAuditEntry[] = [
     timestamp: '2026-12-10T23:59:59Z',
     details: '30-day temporary access automatically expired.',
   },
-];
+]);
 
 export const AVAILABLE_DOCTORS = [
   {
@@ -81,21 +89,46 @@ export const AVAILABLE_DOCTORS = [
 ];
 
 export const consentService = {
+  async listDoctors(): Promise<typeof AVAILABLE_DOCTORS> {
+    if (!USE_MOCK_API) {
+      const { data } = await apiClient.get<Array<{ id: string; name: string; speciality: string; hospital: string }>>('/consents/doctors');
+      return data;
+    }
+    return AVAILABLE_DOCTORS;
+  },
+
   async listGrants(): Promise<{
     grants: ConsentGrant[];
     auditLog: ConsentAuditEntry[];
   }> {
     if (!USE_MOCK_API) {
-      const { data } = await apiClient.get<{
-        grants: ConsentGrant[];
-        auditLog: ConsentAuditEntry[];
-      }>('/consent');
-      return data;
+      const [consents, doctors, audits] = await Promise.all([
+        apiClient.get<any[]>('/consents'), apiClient.get<any[]>('/consents/doctors'), apiClient.get<any[]>('/audit-logs'),
+      ]);
+      const grants = consents.data.map((c) => {
+        const doctor = doctors.data.find((d) => d.id === c.doctor_id);
+        const scopes = String(c.scope).split(',');
+        const categories: ConsentCategory[] = [];
+        if (scopes.includes('prescriptions:read')) categories.push('Prescriptions');
+        if (scopes.includes('lab_reports:read')) categories.push('Lab Reports');
+        if (scopes.includes('medical_timeline:read')) categories.push('Medical Timeline');
+        if (scopes.includes('safety:read')) categories.push('Medicine Safety Alerts');
+        if (scopes.includes('summary:read')) categories.push('AI Health Summary');
+        return { id: c.id, doctorId: c.doctor_id, doctorName: doctor?.name ?? 'Verified doctor',
+          doctorSpeciality: doctor?.speciality ?? '', hospitalOrClinic: doctor?.hospital ?? '', categories,
+          grantedAt: c.created_at, expiresAt: c.expires_at, status: c.status.toUpperCase() } as ConsentGrant;
+      });
+      const auditLog = audits.data.filter((a) => String(a.action).startsWith('consent.')).map((a) => ({
+        id: a.id, action: String(a.action).endsWith('revoke') ? 'REVOKED' : 'GRANTED',
+        doctorName: 'Doctor access', timestamp: a.created_at, details: a.action,
+      })) as ConsentAuditEntry[];
+      return { grants, auditLog };
     }
     await new Promise((r) => setTimeout(r, 250));
+    const patientId = currentDemoUserId();
     return {
-      grants: [...mockGrants],
-      auditLog: [...mockAuditLog],
+      grants: mockGrants.filter((grant) => !grant.patientId || grant.patientId === patientId),
+      auditLog: mockAuditLog,
     };
   },
 
@@ -105,8 +138,19 @@ export const consentService = {
     durationDays: number;
   }): Promise<ConsentGrant> {
     if (!USE_MOCK_API) {
-      const { data } = await apiClient.post<ConsentGrant>('/consent/grant', params);
-      return data;
+      const scopeNames: Record<ConsentCategory, string> = {
+        Prescriptions: 'prescriptions:read', 'Lab Reports': 'lab_reports:read',
+        'Medical Timeline': 'medical_timeline:read', 'Medicine Safety Alerts': 'safety:read', 'AI Health Summary': 'summary:read',
+      };
+      const expiresAt = new Date(Date.now() + params.durationDays * 86400000).toISOString();
+      const { data } = await apiClient.post<any>('/consents', {
+        doctor_id: params.doctorId, scope: params.categories.map((c) => scopeNames[c]).join(','), expires_at: expiresAt,
+      });
+      const { data: doctors } = await apiClient.get<any[]>('/consents/doctors');
+      const doc = doctors.find((d) => d.id === params.doctorId);
+      return { id: data.id, doctorId: data.doctor_id, doctorName: doc?.name ?? 'Verified doctor',
+        doctorSpeciality: doc?.speciality ?? '', hospitalOrClinic: doc?.hospital ?? '', categories: params.categories,
+        grantedAt: data.created_at, expiresAt: data.expires_at, status: data.status.toUpperCase() };
     }
     await new Promise((r) => setTimeout(r, 350));
     const doc =
@@ -119,6 +163,7 @@ export const consentService = {
 
     const newGrant: ConsentGrant = {
       id: `con_${Date.now()}`,
+      patientId: currentDemoUserId() ?? undefined,
       doctorId: doc.id,
       doctorName: doc.name,
       doctorSpeciality: doc.speciality,
@@ -130,6 +175,7 @@ export const consentService = {
     };
 
     mockGrants = [newGrant, ...mockGrants];
+    writeDemoValue('consents', mockGrants);
     mockAuditLog = [
       {
         id: `aud_${Date.now()}`,
@@ -140,12 +186,13 @@ export const consentService = {
       },
       ...mockAuditLog,
     ];
+    writeDemoValue('consent-audit', mockAuditLog);
     return newGrant;
   },
 
   async revokeAccess(grantId: string): Promise<void> {
     if (!USE_MOCK_API) {
-      await apiClient.post(`/consent/${grantId}/revoke`);
+      await apiClient.post(`/consents/${grantId}/revoke`);
       return;
     }
     await new Promise((r) => setTimeout(r, 300));
@@ -153,6 +200,7 @@ export const consentService = {
     mockGrants = mockGrants.map((g) =>
       g.id === grantId ? { ...g, status: 'REVOKED' } : g
     );
+    writeDemoValue('consents', mockGrants);
     if (target) {
       mockAuditLog = [
         {
@@ -164,6 +212,7 @@ export const consentService = {
         },
         ...mockAuditLog,
       ];
+      writeDemoValue('consent-audit', mockAuditLog);
     }
   },
 };

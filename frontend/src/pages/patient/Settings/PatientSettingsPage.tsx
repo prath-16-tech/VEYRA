@@ -8,6 +8,7 @@ import {
   UserX,
 } from 'lucide-react';
 import { useAuth } from '../../../context/AuthContext';
+import { patientService } from '../../../services/patientService';
 import {
   AVAILABLE_DOCTORS,
   consentService,
@@ -27,6 +28,7 @@ import { ConfirmDialog } from '../../../components/common/ConfirmDialog';
 import { Card } from '../../../components/ui/Card';
 import { Badge } from '../../../components/ui/Badge';
 import { Button } from '../../../components/ui/Button';
+import { Input } from '../../../components/ui/Input';
 
 const ALL_CATEGORIES: ConsentCategory[] = [
   'Prescriptions',
@@ -37,18 +39,22 @@ const ALL_CATEGORIES: ConsentCategory[] = [
 ];
 
 export function PatientSettingsPage() {
-  const { user } = useAuth();
+  const { user, updateUserProfile } = useAuth();
   const patient = user as PatientUser | null;
+  const [phone, setPhone] = useState(patient?.contactNumber ?? '');
+  const [bloodGroup, setBloodGroup] = useState(patient?.bloodGroup ?? '');
+  const [allergies, setAllergies] = useState((patient?.allergies ?? []).join(', '));
+  const [conditions, setConditions] = useState((patient?.chronicConditions ?? []).join(', '));
+  const [profileNotice, setProfileNotice] = useState('');
 
   const [grants, setGrants] = useState<ConsentGrant[]>([]);
   const [auditLog, setAuditLog] = useState<ConsentAuditEntry[]>([]);
+  const [doctors, setDoctors] = useState<typeof AVAILABLE_DOCTORS>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   // Grant form state
-  const [selectedDoctorId, setSelectedDoctorId] = useState(
-    AVAILABLE_DOCTORS[0].id
-  );
+  const [selectedDoctorId, setSelectedDoctorId] = useState('');
   const [selectedCategories, setSelectedCategories] = useState<
     ConsentCategory[]
   >(['Prescriptions', 'Lab Reports']);
@@ -67,6 +73,9 @@ export function PatientSettingsPage() {
       const data = await consentService.listGrants();
       setGrants(data.grants);
       setAuditLog(data.auditLog);
+      const doctorList = await consentService.listDoctors();
+      setDoctors(doctorList);
+      setSelectedDoctorId((current) => current || doctorList[0]?.id || '');
     } catch (err) {
       setError(
         err instanceof Error ? err.message : 'Unable to load consent settings.'
@@ -154,6 +163,24 @@ export function PatientSettingsPage() {
         </div>
       </Card>
 
+      <Card className="space-y-4">
+        <div><h2 className="text-base font-bold text-[#07152E]">Patient Profile</h2><p className="text-xs text-[#6B84A3]">Patient-supplied profile information is not a clinical assessment.</p></div>
+        <form className="grid grid-cols-1 sm:grid-cols-2 gap-3" onSubmit={async (event) => {
+          event.preventDefault(); setProfileNotice('');
+          try {
+            await patientService.updateProfile({ phone, blood_group: bloodGroup, allergies: allergies.split(',').map((v) => v.trim()).filter(Boolean), chronic_conditions: conditions.split(',').map((v) => v.trim()).filter(Boolean) });
+            updateUserProfile({ contactNumber: phone, bloodGroup, allergies: allergies.split(',').map((v) => v.trim()).filter(Boolean), chronicConditions: conditions.split(',').map((v) => v.trim()).filter(Boolean) } as Partial<PatientUser>);
+            setProfileNotice('Profile saved. Medical information remains patient-reported.');
+          } catch (err) { setProfileNotice(err instanceof Error ? err.message : 'Unable to save profile.'); }
+        }}>
+          <Input label="Phone" value={phone} onChange={(e) => setPhone(e.target.value)} />
+          <Input label="Blood group" value={bloodGroup} onChange={(e) => setBloodGroup(e.target.value)} placeholder="e.g. O+" />
+          <Input label="Allergies (comma separated)" value={allergies} onChange={(e) => setAllergies(e.target.value)} />
+          <Input label="Conditions (comma separated)" value={conditions} onChange={(e) => setConditions(e.target.value)} />
+          <div className="sm:col-span-2 flex items-center gap-3"><Button type="submit">Save Profile</Button>{profileNotice && <span role="status" className="text-xs text-[#1559C5]">{profileNotice}</span>}</div>
+        </form>
+      </Card>
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Grant New Access */}
         <Card className="lg:col-span-5 space-y-5">
@@ -181,7 +208,7 @@ export function PatientSettingsPage() {
                 onChange={(e) => setSelectedDoctorId(e.target.value)}
                 className="w-full h-11 px-3.5 rounded-xl border border-[#D3E1F2] bg-white text-sm text-[#0F2544] focus:outline-none focus:border-[#2879E8]"
               >
-                {AVAILABLE_DOCTORS.map((doc) => (
+                {doctors.map((doc) => (
                   <option key={doc.id} value={doc.id}>
                     {doc.name} — {doc.speciality}
                   </option>
@@ -245,7 +272,7 @@ export function PatientSettingsPage() {
               type="submit"
               className="w-full"
               isLoading={isGranting}
-              disabled={selectedCategories.length === 0}
+              disabled={selectedCategories.length === 0 || !selectedDoctorId}
               leftIcon={<ShieldCheck size={16} />}
             >
               Grant Consented Access

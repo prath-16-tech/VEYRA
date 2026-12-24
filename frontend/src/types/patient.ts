@@ -44,10 +44,14 @@ export interface MedicalDocument {
   ocrSummary?: string;
   extractedMedications: OCRExtractedMedication[];
   extractedLabs: OCRExtractedLab[];
+  rawText?: string;
+  extractionProvenance?: string;
 }
 
 export interface PrescriptionRecord {
   id: string;
+  patientId?: string;
+  doctorId?: string;
   medicineName: string;
   strength: string;
   prescribingDoctor: string;
@@ -133,6 +137,7 @@ export type ConsentCategory =
 
 export interface ConsentGrant {
   id: string;
+  patientId?: string;
   doctorId: string;
   doctorName: string;
   doctorSpeciality: string;

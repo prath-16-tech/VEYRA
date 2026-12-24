@@ -1,8 +1,10 @@
 import uuid
+import hashlib
 from pathlib import Path
 from fastapi import HTTPException, UploadFile, status
 from sqlalchemy.orm import Session
 
+from app.core.config import get_settings
 from app.models.document import DocumentStatus, MedicalDocument
 from app.models.patient import PatientProfile
 from app.services.audit_service import record_audit_event
@@ -15,8 +17,25 @@ async def upload_document(
     file: UploadFile,
     document_type: str = "general",
 ) -> MedicalDocument:
-    content = await file.read()
+    chunks: list[bytes] = []
+    total = 0
+    limit = get_settings().max_upload_size_bytes
+    while True:
+        chunk = await file.read(min(1024 * 1024, limit + 1 - total))
+        if not chunk:
+            break
+        chunks.append(chunk)
+        total += len(chunk)
+        if total > limit:
+            raise HTTPException(status_code=413, detail="Uploaded file exceeds the configured size limit.")
+    content = b"".join(chunks)
     original_name, ext = validate_upload_file(file, content)
+    digest = hashlib.sha256(content).hexdigest()
+    existing = db.query(MedicalDocument).filter(
+        MedicalDocument.patient_id == patient.id, MedicalDocument.content_sha256 == digest
+    ).first()
+    if existing:
+        return existing
     stored_filename = f"{uuid.uuid4()}{ext}"
     target_path = build_safe_storage_path(patient.id, stored_filename)
     target_path.write_bytes(content)
@@ -28,11 +47,17 @@ async def upload_document(
         storage_path=str(target_path),
         mime_type=(file.content_type or "application/octet-stream").lower(),
         file_size_bytes=len(content),
+        content_sha256=digest,
         status=DocumentStatus.UPLOADED,
         document_type=document_type,
     )
-    db.add(doc)
-    db.commit()
+    try:
+        db.add(doc)
+        db.commit()
+    except Exception:
+        db.rollback()
+        target_path.unlink(missing_ok=True)
+        raise
     db.refresh(doc)
 
     record_audit_event(

@@ -26,7 +26,14 @@ class OCRExtraction(Base, TimestampMixin):
         UUID(as_uuid=True), ForeignKey("medical_documents.id", ondelete="CASCADE"), unique=True, nullable=False, index=True
     )
     status: Mapped[OCRStatus] = mapped_column(
-        Enum(OCRStatus, name="ocr_status"), default=OCRStatus.PENDING, nullable=False, index=True
+        Enum(
+            OCRStatus,
+            name="ocr_status",
+            values_callable=lambda statuses: [status.value for status in statuses],
+        ),
+        default=OCRStatus.PENDING,
+        nullable=False,
+        index=True,
     )
     raw_text: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     structured_fields: Mapped[Optional[dict[str, Any]]] = mapped_column(JSON, nullable=True)

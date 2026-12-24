@@ -61,9 +61,10 @@ export function DoctorDashboardPage() {
   if (error) return <ErrorState message={error} onRetry={loadData} />;
 
   const totalAlerts = patients.reduce(
-    (sum, p) => sum + p.activeAlertsCount,
+    (sum, p) => sum + (p.activeAlertsCount ?? 0),
     0
   );
+  const alertCountsKnown = patients.every((p) => p.activeAlertsCount !== null);
 
   return (
     <div className="space-y-7">
@@ -136,7 +137,7 @@ export function DoctorDashboardPage() {
             <p className="text-xs font-semibold text-[#6B84A3]">
               Active Safety Flags
             </p>
-            <p className="text-2xl font-bold text-[#07152E]">{totalAlerts}</p>
+            <p className="text-2xl font-bold text-[#07152E]">{alertCountsKnown ? totalAlerts : '—'}</p>
             <p className="text-[11px] text-amber-700">Across consented list</p>
           </div>
         </Card>

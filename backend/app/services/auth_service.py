@@ -1,4 +1,5 @@
 import secrets
+import uuid
 from datetime import datetime, timezone
 from fastapi import HTTPException, status
 from jose import JWTError
@@ -156,8 +157,19 @@ def refresh_access_token(db: Session, refresh_token: str) -> TokenResponse:
     if not sub or not role:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid refresh token payload.")
 
-    new_access = create_access_token(subject=sub, role=role)
-    new_refresh = create_refresh_token(subject=sub, role=role)
+    try:
+        user_id = uuid.UUID(sub)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid refresh token subject.") from exc
+    user = db.query(User).filter(User.id == user_id, User.is_active.is_(True)).first()
+    if not user or user.role.value != role:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Refresh token user is unavailable.")
+    if jti and payload.get("exp"):
+        db.add(RevokedToken(jti=jti, expires_at=datetime.fromtimestamp(payload["exp"], tz=timezone.utc)))
+        db.commit()
+
+    new_access = create_access_token(subject=str(user.id), role=user.role.value)
+    new_refresh = create_refresh_token(subject=str(user.id), role=user.role.value)
     return TokenResponse(access_token=new_access, refresh_token=new_refresh)
 
 

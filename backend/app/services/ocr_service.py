@@ -19,6 +19,8 @@ def process_document_ocr(
     document_id: uuid.UUID,
 ) -> OCRExtraction:
     doc = get_patient_document(db, patient, document_id)
+    if doc.status == DocumentStatus.VERIFIED:
+        raise HTTPException(status_code=400, detail="Verified documents cannot be reprocessed.")
     extraction = db.query(OCRExtraction).filter(OCRExtraction.document_id == doc.id).first()
     if not extraction:
         extraction = OCRExtraction(document_id=doc.id, status=OCRStatus.PROCESSING)
@@ -80,6 +82,8 @@ def review_ocr_extraction(
     payload: OCRReviewRequest,
 ) -> OCRExtraction:
     extraction = get_ocr_extraction(db, patient, document_id)
+    if extraction.status not in (OCRStatus.COMPLETED, OCRStatus.REVIEWED):
+        raise HTTPException(status_code=400, detail="A completed OCR extraction is required before review.")
     if extraction.status == OCRStatus.VERIFIED:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Verified extraction cannot be edited.")
 
@@ -108,10 +112,13 @@ def verify_ocr_and_create_record(
 ) -> MedicalRecord:
     doc = get_patient_document(db, patient, document_id)
     extraction = get_ocr_extraction(db, patient, document_id)
-    if extraction.status not in (OCRStatus.COMPLETED, OCRStatus.REVIEWED):
+    existing = db.query(MedicalRecord).filter(MedicalRecord.document_id == doc.id).first()
+    if existing:
+        return existing
+    if extraction.status != OCRStatus.REVIEWED:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="OCR extraction must be completed or reviewed before verification.",
+            detail="Patient review is required before verification.",
         )
 
     now = datetime.now(timezone.utc)
@@ -121,6 +128,18 @@ def verify_ocr_and_create_record(
         or extraction.structured_fields
         or {}
     )
+    if not isinstance(clinical_data, dict):
+        raise HTTPException(status_code=400, detail="Reviewed clinical data must be an object.")
+    # A patient may explicitly reject uncertain entries. Rejected and still-pending
+    # entries are never copied into the verified record used by clinical analysis.
+    for key in ("medications", "labs"):
+        items = clinical_data.get(key, [])
+        if not isinstance(items, list):
+            raise HTTPException(status_code=400, detail=f"{key} must be a list.")
+        pending = [item for item in items if isinstance(item, dict) and str(item.get("status", "pending")).lower() == "pending"]
+        if pending:
+            raise HTTPException(status_code=400, detail="Review or reject every extracted item before confirming.")
+        clinical_data[key] = [item for item in items if not isinstance(item, dict) or str(item.get("status", "")).lower() != "rejected"]
 
     extraction.status = OCRStatus.VERIFIED
     extraction.verified_at = now

@@ -24,6 +24,10 @@ TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engin
 @pytest.fixture(scope="session", autouse=True)
 def setup_test_environment():
     settings = get_settings()
+    # Unit/API tests use deterministic adapters and never depend on local service
+    # URLs or secrets from a developer's .env file.
+    settings.OCR_USE_MOCK = True
+    settings.MEDICAL_INTELLIGENCE_USE_MOCK = True
     settings.UPLOAD_DIR = "test_uploads"
     os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
     Base.metadata.create_all(bind=engine)

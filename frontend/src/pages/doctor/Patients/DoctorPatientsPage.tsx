@@ -125,7 +125,7 @@ export function DoctorPatientsPage() {
 
               <div className="pt-3 border-t border-[#EDF3FA] flex items-center justify-between">
                 <span className="text-xs font-semibold text-[#5C718C]">
-                  {pat.activeAlertsCount} safety flag(s)
+                  {pat.activeAlertsCount === null ? 'Not analyzed' : `${pat.activeAlertsCount} safety flag(s)`}
                 </span>
                 <Link
                   to={`/doctor/records?patient=${pat.id}`}

@@ -15,6 +15,8 @@ class PatientProfileResponse(BaseModel):
     address: Optional[str] = None
     emergency_contact_name: Optional[str] = None
     emergency_contact_phone: Optional[str] = None
+    allergies: list[str] = Field(default_factory=list)
+    chronic_conditions: list[str] = Field(default_factory=list)
     created_at: datetime
     updated_at: datetime
 
@@ -29,3 +31,5 @@ class PatientProfileUpdate(BaseModel):
     address: Optional[str] = Field(default=None, max_length=500)
     emergency_contact_name: Optional[str] = Field(default=None, max_length=255)
     emergency_contact_phone: Optional[str] = Field(default=None, max_length=32)
+    allergies: Optional[list[str]] = None
+    chronic_conditions: Optional[list[str]] = None

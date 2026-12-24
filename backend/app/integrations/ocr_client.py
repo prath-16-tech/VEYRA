@@ -24,7 +24,7 @@ class OCRClient:
         Send a document to the external OCR service or use the documented mock adapter
         when OCR_USE_MOCK=true or OCR_SERVICE_URL is not configured.
         """
-        if self.settings.OCR_USE_MOCK or not self.settings.OCR_SERVICE_URL:
+        if self.settings.OCR_USE_MOCK:
             return OCRResult(
                 raw_text=f"[MOCK OCR] Extracted text for {document_type} ({mime_type}).",
                 structured_fields={
@@ -35,6 +35,8 @@ class OCRClient:
                 confidence_score=0.0,
                 engine_version="mock-adapter-v1",
             )
+        if not self.settings.OCR_SERVICE_URL:
+            raise RuntimeError("OCR service URL is not configured.")
 
         with open(file_path, "rb") as f:
             files = {"file": (file_path, f, mime_type)}

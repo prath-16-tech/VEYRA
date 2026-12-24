@@ -6,6 +6,7 @@ import type {
   OCRExtractedMedication,
   VerificationStatus,
 } from '../types';
+import { currentDemoUserId, readDemoValue, saveDemoFile, writeDemoValue } from './demoStore';
 
 const INITIAL_DOCUMENTS: MedicalDocument[] = [
   {
@@ -114,16 +115,44 @@ const INITIAL_DOCUMENTS: MedicalDocument[] = [
   },
 ];
 
-let mockDocumentsStore = [...INITIAL_DOCUMENTS];
+function getDemoDocuments(): MedicalDocument[] {
+  const userId = currentDemoUserId() ?? 'pat_01';
+  return readDemoValue(`documents:${userId}`, userId === 'pat_01' ? [...INITIAL_DOCUMENTS] : []);
+}
+
+function backendDocumentType(value: DocumentType): string {
+  if (value === 'Lab report') return 'lab_report';
+  if (value === 'Prescription') return 'prescription';
+  return 'other';
+}
+
+async function mapBackendDocument(raw: any): Promise<MedicalDocument> {
+  let extraction: any = null;
+  try { extraction = (await apiClient.get(`/ocr/${raw.id}`)).data; }
+  catch (error: any) { if (error?.response?.status !== 404) throw error; }
+  const fields = extraction?.patient_corrected_fields ?? extraction?.structured_fields ?? {};
+  const meds = Array.isArray(fields.medications) ? fields.medications : [];
+  const labs = Array.isArray(fields.labs) ? fields.labs : [];
+  return {
+    id: raw.id, title: raw.original_filename.replace(/\.[^/.]+$/, ''),
+    documentType: raw.document_type === 'lab_report' ? 'Lab report' : raw.document_type === 'prescription' ? 'Prescription' : 'Other',
+    documentDate: raw.created_at.slice(0, 10), uploadedAt: raw.created_at, fileName: raw.original_filename,
+    fileSizeKb: Math.round(raw.file_size_bytes / 1024), mimeType: raw.mime_type,
+    verificationStatus: raw.status === 'verified' ? 'VERIFIED' : fields._decision === 'rejected' ? 'REJECTED' : 'PENDING_REVIEW',
+    ocrSummary: extraction?.error_message ?? (extraction ? `OCR ${extraction.status}; review each field before confirming.` : 'OCR has not been run.'),
+    extractedMedications: meds.map((m: any) => ({ ...m, id: String(m.id), medicineName: m.medicineName ?? '', strength: m.strength ?? '', dosage: m.dosage ?? '', frequency: m.frequency ?? '', duration: m.duration ?? '', confidence: m.confidence ?? 0, status: m.status ?? 'pending' })),
+    extractedLabs: labs.map((l: any) => ({ ...l, id: String(l.id), testName: l.testName ?? '', result: l.result ?? '', units: l.units ?? '', confidence: l.confidence ?? 0, status: l.status ?? 'pending' })),
+  };
+}
 
 export const documentService = {
   async listDocuments(): Promise<MedicalDocument[]> {
     if (!USE_MOCK_API) {
-      const { data } = await apiClient.get<MedicalDocument[]>('/documents');
-      return data;
+      const { data } = await apiClient.get<any[]>('/documents');
+      return Promise.all(data.map(mapBackendDocument));
     }
     await new Promise((r) => setTimeout(r, 300));
-    return [...mockDocumentsStore];
+    return [...getDemoDocuments()];
   },
 
   async uploadDocument(params: {
@@ -136,9 +165,7 @@ export const documentService = {
     if (!USE_MOCK_API) {
       const formData = new FormData();
       formData.append('file', params.file);
-      formData.append('document_type', params.documentType);
-      formData.append('document_date', params.documentDate);
-      if (params.title) formData.append('title', params.title);
+      formData.append('document_type', backendDocumentType(params.documentType));
 
       const { data } = await apiClient.post<MedicalDocument>(
         '/documents/upload',
@@ -152,19 +179,27 @@ export const documentService = {
           },
         }
       );
-      return data;
+      await apiClient.post(`/ocr/${data.id}/process`);
+      return mapBackendDocument(data);
     }
 
-    for (const step of [20, 48, 76, 100]) {
-      await new Promise((r) => setTimeout(r, 180));
-      params.onProgress?.(step);
+    params.onProgress?.(10);
+    const form = new FormData();
+    form.append('file', params.file);
+    form.append('document_type', backendDocumentType(params.documentType));
+    let ocrResponse: any;
+    try {
+      const ocrBase = import.meta.env.VITE_OCR_API_BASE_URL || 'http://localhost:8001';
+      const response = await fetch(`${ocrBase}/extract`, { method: 'POST', body: form });
+      ocrResponse = await response.json();
+      if (!response.ok || ocrResponse.extraction_status !== 'completed') {
+        throw new Error(ocrResponse.extracted_text || ocrResponse.detail || 'PaddleOCR could not read this document.');
+      }
+    } catch (error) {
+      throw new Error(`Genuine PaddleOCR failed: ${error instanceof Error ? error.message : 'OCR service unavailable.'}`);
     }
-
-    const isLab = params.documentType === 'Lab report';
-    const previewUrl = params.file.type.startsWith('image/')
-      ? URL.createObjectURL(params.file)
-      : undefined;
-
+    params.onProgress?.(75);
+    const structured = ocrResponse.structured_fields ?? ocrResponse.structured_data ?? {};
     const newDoc: MedicalDocument = {
       id: `doc_${Date.now()}`,
       title: params.title?.trim() || params.file.name.replace(/\.[^/.]+$/, ''),
@@ -174,61 +209,17 @@ export const documentService = {
       fileName: params.file.name,
       fileSizeKb: Math.max(12, Math.round(params.file.size / 1024)),
       mimeType: params.file.type || 'application/pdf',
-      previewUrl,
       verificationStatus: 'PENDING_REVIEW',
-      ocrSummary:
-        'OCR extraction complete (Demo). Review and confirm every field before saving to your verified record.',
-      extractedMedications: isLab
-        ? []
-        : [
-            {
-              id: `med_${Date.now()}_1`,
-              medicineName: 'Cholecalciferol (Vitamin D3)',
-              strength: '60,000 IU',
-              dosage: '1 sachet',
-              frequency: 'Once weekly',
-              duration: '8 weeks',
-              confidence: 0.94,
-              status: 'pending',
-            },
-            {
-              id: `med_${Date.now()}_2`,
-              medicineName: 'Cetirizine',
-              strength: '10 mg (?)',
-              dosage: '1 tablet',
-              frequency: 'Once nightly',
-              duration: '7 days',
-              confidence: 0.68,
-              uncertain: true,
-              status: 'pending',
-            },
-          ],
-      extractedLabs: isLab
-        ? [
-            {
-              id: `lab_${Date.now()}_1`,
-              testName: 'Fasting Blood Glucose',
-              result: '92',
-              units: 'mg/dL',
-              referenceRange: '70 - 99 mg/dL',
-              confidence: 0.95,
-              status: 'pending',
-            },
-            {
-              id: `lab_${Date.now()}_2`,
-              testName: 'Serum Ferritin',
-              result: '38 (?)',
-              units: 'ng/mL',
-              referenceRange: '30 - 400 ng/mL',
-              confidence: 0.66,
-              uncertain: true,
-              status: 'pending',
-            },
-          ]
-        : [],
+      ocrSummary: `${ocrResponse.engine_version ?? ocrResponse.engine ?? 'PaddleOCR'} processed the uploaded file. Review all uncertain fields before confirmation.`,
+      rawText: ocrResponse.raw_text ?? ocrResponse.extracted_text ?? '',
+      extractionProvenance: 'paddleocr',
+      extractedMedications: (structured.medications ?? []).map((m: any) => ({ ...m, id: String(m.id), medicineName: m.medicineName ?? '', strength: m.strength ?? '', dosage: m.dosage ?? '', frequency: m.frequency ?? '', duration: m.duration ?? '', confidence: Number(m.confidence ?? 0), status: 'pending' as const })),
+      extractedLabs: (structured.labs ?? []).map((l: any) => ({ ...l, id: String(l.id), testName: l.testName ?? '', result: l.result ?? '', units: l.units ?? '', confidence: Number(l.confidence ?? 0), status: 'pending' as const })),
     };
-
-    mockDocumentsStore = [newDoc, ...mockDocumentsStore];
+    await saveDemoFile(newDoc.id, params.file);
+    params.onProgress?.(95);
+    writeDemoValue(`documents:${currentDemoUserId() ?? 'pat_01'}`, [newDoc, ...getDemoDocuments()]);
+    params.onProgress?.(100);
     return newDoc;
   },
 
@@ -241,15 +232,22 @@ export const documentService = {
     }
   ): Promise<MedicalDocument> {
     if (!USE_MOCK_API) {
-      const { data } = await apiClient.put<MedicalDocument>(
-        `/documents/${documentId}/verify`,
-        payload
-      );
-      return data;
+      const corrected = { medications: payload.medications, labs: payload.labs,
+        _decision: payload.verificationStatus === 'REJECTED' ? 'rejected' : 'confirmed' };
+      if (payload.verificationStatus === 'REJECTED') {
+        await apiClient.put(`/ocr/${documentId}/review`, { corrected_fields: corrected });
+      } else {
+        await apiClient.put(`/ocr/${documentId}/review`, { corrected_fields: corrected });
+        await apiClient.post(`/ocr/${documentId}/verify`, {
+          title: documentId, record_type: payload.labs.length ? 'lab_report' : 'prescription', final_clinical_data: corrected,
+        });
+      }
+      const { data } = await apiClient.get(`/documents/${documentId}`);
+      return mapBackendDocument(data);
     }
 
     await new Promise((r) => setTimeout(r, 350));
-    mockDocumentsStore = mockDocumentsStore.map((doc) =>
+    const mockDocumentsStore = getDemoDocuments().map((doc) =>
       doc.id === documentId
         ? {
             ...doc,
@@ -259,6 +257,7 @@ export const documentService = {
           }
         : doc
     );
+    writeDemoValue(`documents:${currentDemoUserId() ?? 'pat_01'}`, mockDocumentsStore);
     const updated = mockDocumentsStore.find((d) => d.id === documentId);
     if (!updated) throw new Error('Document not found.');
     return updated;

@@ -28,7 +28,14 @@ class Consent(Base, TimestampMixin):
     scope: Mapped[str] = mapped_column(String(128), default="medical_records:read", nullable=False)
     purpose: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     status: Mapped[ConsentStatus] = mapped_column(
-        Enum(ConsentStatus, name="consent_status"), default=ConsentStatus.ACTIVE, nullable=False, index=True
+        Enum(
+            ConsentStatus,
+            name="consent_status",
+            values_callable=lambda statuses: [status.value for status in statuses],
+        ),
+        default=ConsentStatus.ACTIVE,
+        nullable=False,
+        index=True,
     )
     starts_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, index=True)
