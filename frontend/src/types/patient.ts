@@ -30,6 +30,13 @@ export interface OCRExtractedLab {
   status: 'pending' | 'confirmed' | 'edited' | 'rejected';
 }
 
+export interface OCRPatientDetails {
+  name: string;
+  patientId: string;
+  age: string;
+  gender: string;
+}
+
 export interface MedicalDocument {
   id: string;
   title: string;
@@ -46,6 +53,9 @@ export interface MedicalDocument {
   extractedLabs: OCRExtractedLab[];
   rawText?: string;
   extractionProvenance?: string;
+  patientDetails?: OCRPatientDetails;
+  parserFlags?: string[];
+  confidenceScore?: number;
 }
 
 export interface PrescriptionRecord {

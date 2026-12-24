@@ -231,6 +231,7 @@ def extract_sync(
     if doc_type == "prescription":
         rx = parse_prescription(lines, threshold, document_id)
         structured.prescriber, structured.clinic, structured.document_date = rx.prescriber, rx.clinic, rx.document_date
+        structured.patient_details = rx.patient_details
         structured.medications = rx.medications
         flags, confidences = rx.flags, rx.field_confidences
     elif doc_type == "lab_report":

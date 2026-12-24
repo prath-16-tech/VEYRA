@@ -417,6 +417,45 @@ def has_medication_signal(text: str) -> bool:
     return bool(ex.hits.get("strength") or ex.hits.get("pattern") or ex.abbreviations or ex.hits.get("duration"))
 
 
+def is_unlabelled_medication_row(text: str) -> bool:
+    """Recognise prescription table rows without a Tab/Cap prefix or list number.
+
+    Require a medicine-name prefix before at least one parsed clinical field.
+    Common patient/header/advice rows are excluded so arbitrary text is not
+    promoted to a medication record.
+    """
+    if START_RE.match(text) or NUMBERED_RE.match(text) or END_RE.match(text):
+        return False
+
+    if re.match(
+        r"^\s*(?:patient|age|gender|sex|date|dt\.?|symptoms?|diagnosis|"
+        r"clinical\s+notes?|instructions?|advice|follow[ -]?up|review|"
+        r"doctor|dr\.?|registration|signature|medicine|medicines|dosage|"
+        r"frequency|duration|quantity|route)\b",
+        text,
+        re.I,
+    ):
+        return False
+
+    extracted = extract_fields(text)
+    if not (
+        extracted.hits.get("strength")
+        or extracted.hits.get("pattern")
+        or extracted.abbreviations
+        or extracted.hits.get("duration")
+    ):
+        return False
+
+    field_starts = [hit.start for hit in extracted.hits.values()]
+    field_starts.extend(hit.start for hit in extracted.abbreviations)
+    field_starts.extend(hit.start for hit in extracted.instructions)
+    if not field_starts:
+        return False
+
+    name_prefix = text[: min(field_starts)].strip(" \t:.,;|-•")
+    return bool(re.search(r"[A-Za-z]{3,}", name_prefix))
+
+
 def is_continuation(text: str) -> bool:
     """A row holding only dose/frequency/duration/timing info for the medication above."""
     if START_RE.match(text) or END_RE.match(text) or NUMBERED_RE.match(text):
@@ -450,8 +489,10 @@ def segment_medications(rows: list[Row]) -> list[list[Row]]:
                 current = None
             in_rx = False
             continue
-        starts = bool(START_RE.match(text)) or (
-            in_rx and bool(NUMBERED_RE.match(text)) and has_medication_signal(text)
+        starts = (
+            bool(START_RE.match(text))
+            or (in_rx and bool(NUMBERED_RE.match(text)) and has_medication_signal(text))
+            or (in_rx and is_unlabelled_medication_row(text))
         )
         if starts:
             if current:
@@ -480,9 +521,110 @@ class PrescriptionParse:
     prescriber: NamedField
     clinic: NamedField
     document_date: DateField
+    patient_details: Optional[dict[str, NamedField]]
     medications: list[Medication]
     flags: list[str]
     field_confidences: list[float]
+
+
+
+_PATIENT_NAME_LABEL = re.compile(r"\b(?:patient\s+name|name\s+of\s+patient)\b", re.I)
+_PATIENT_ID_LABEL = re.compile(r"\b(?:patient\s*(?:id|no\.?|number)|uhid|mrn)\b", re.I)
+_PATIENT_AGE_LABEL = re.compile(r"\b(?:age\s*/?\s*gender|age\s+and\s+gender|age)\b", re.I)
+_PATIENT_AGE_GENDER = re.compile(
+    r"(?P<age>\d{1,3}\s*(?:years?|yrs?|y/o|yo))"
+    r"(?:\s*[/|,;-]\s*(?P<gender>male|female|other|non[- ]?binary|m|f))?",
+    re.I,
+)
+_PATIENT_DATE_TAIL = re.compile(
+    r"\s+(?:\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]{3,9}\.?[,]?\s+\d{2,4}|"
+    r"\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\d{4}-\d{1,2}-\d{1,2})\b.*$",
+    re.I,
+)
+_PATIENT_NONVALUES = re.compile(
+    r"^(?:date|doctor|dr\.?|registration(?:\s+no\.?)?|patient\s+id|age|gender|sex|name)\.?$",
+    re.I,
+)
+
+
+def _patient_named_field(row: Row, value: str, threshold: float) -> Optional[NamedField]:
+    value = re.sub(r"\s+", " ", value).strip(" :|,;.-\t")
+    if not value:
+        return None
+    start = row.text.find(value)
+    provenance = row.provenance(start, start + len(value)) if start >= 0 else row.all_provenance()
+    confidence = provenance.confidence
+    return NamedField(
+        name=value,
+        confidence=confidence,
+        uncertain=confidence is None or confidence < threshold,
+        source_box_ids=provenance.box_ids,
+    )
+
+
+def _next_patient_value_row(rows: list[Row], index: int) -> Optional[Row]:
+    page = rows[index].page
+    for row in rows[index + 1 :]:
+        if row.page != page:
+            return None
+        if row.text.strip():
+            return row
+    return None
+
+
+def find_patient_details(rows: list[Row], threshold: float = 0.75) -> Optional[dict[str, NamedField]]:
+    """Extract printed patient identity from labelled header rows, never account identity."""
+    details: dict[str, NamedField] = {}
+    for index, row in enumerate(rows):
+        name_label = _PATIENT_NAME_LABEL.search(row.text)
+        if name_label and "name" not in details:
+            same_row_value = row.text[name_label.end() :].strip(" :|,;.-\t")
+            source_row = row
+            value = same_row_value
+            if not value or _PATIENT_NONVALUES.fullmatch(value):
+                source_row = _next_patient_value_row(rows, index)
+                value = source_row.text if source_row else ""
+            value = _PATIENT_DATE_TAIL.sub("", value).strip()
+            value = re.split(r"\s+(?:patient\s+id|age\s*/?\s*gender|doctor|dr\.)\b", value, maxsplit=1, flags=re.I)[0]
+            if value and not _PATIENT_NONVALUES.fullmatch(value):
+                field_value = _patient_named_field(source_row, value, threshold) if source_row else None
+                if field_value:
+                    details["name"] = field_value
+
+        id_label = _PATIENT_ID_LABEL.search(row.text)
+        if id_label and "patient_id" not in details:
+            same_row_value = row.text[id_label.end() :].strip(" :|,;.-\t")
+            source_row = row
+            value_text = same_row_value
+            if not value_text or _PATIENT_NONVALUES.fullmatch(value_text):
+                source_row = _next_patient_value_row(rows, index)
+                value_text = source_row.text if source_row else ""
+            if source_row and value_text and not re.match(r"^(?:dr\.?|doctor)\b", value_text, re.I):
+                match = re.match(r"\s*(?P<id>[A-Za-z0-9][A-Za-z0-9._/-]{2,})", value_text)
+                if match:
+                    field_value = _patient_named_field(source_row, match.group("id"), threshold)
+                    if field_value:
+                        details["patient_id"] = field_value
+
+        age_label = _PATIENT_AGE_LABEL.search(row.text)
+        if age_label and "age" not in details:
+            same_row_value = row.text[age_label.end() :].strip(" :|,;.-\t")
+            source_row = row
+            value_text = same_row_value
+            if not value_text or _PATIENT_NONVALUES.fullmatch(value_text):
+                source_row = _next_patient_value_row(rows, index)
+                value_text = source_row.text if source_row else ""
+            match = _PATIENT_AGE_GENDER.search(value_text)
+            if match and source_row:
+                age_field = _patient_named_field(source_row, match.group("age"), threshold)
+                if age_field:
+                    details["age"] = age_field
+                if match.group("gender"):
+                    gender_field = _patient_named_field(source_row, match.group("gender"), threshold)
+                    if gender_field:
+                        details["gender"] = gender_field
+
+    return details or None
 
 
 def _field(row: Row, hit: Optional[Hit]) -> tuple[Optional[object], Provenance]:
@@ -670,6 +812,7 @@ def parse_prescription(
         uncertain=date_uncertain,
         source_box_ids=date_fv.box_ids,
     )
+    patient_details = find_patient_details(rows, threshold)
 
     medications: list[Medication] = []
     for i, group in enumerate(segment_medications(rows), start=1):
@@ -680,4 +823,4 @@ def parse_prescription(
     if not medications:
         flags.append("no medications found")
 
-    return PrescriptionParse(prescriber, clinic, document_date, medications, flags, confidences)
+    return PrescriptionParse(prescriber, clinic, document_date, patient_details, medications, flags, confidences)

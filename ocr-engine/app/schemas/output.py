@@ -91,6 +91,15 @@ class DateField(BaseModel):
     source_box_ids: list[int] = Field(default_factory=list)
 
 
+class PatientDetails(BaseModel):
+    """Identity details printed on a source document, not the signed-in account."""
+
+    name: Optional[NamedField] = None
+    patient_id: Optional[NamedField] = None
+    age: Optional[NamedField] = None
+    gender: Optional[NamedField] = None
+
+
 class Candidate(BaseModel):
     name: str
     ingredients: list[str] = Field(default_factory=list)
@@ -158,6 +167,7 @@ class StructuredData(BaseModel):
     prescriber: Optional[NamedField] = None
     clinic: Optional[NamedField] = None
     lab_name: Optional[NamedField] = None
+    patient_details: Optional[PatientDetails] = None
     document_date: Optional[DateField] = None
     medications: list[Medication] = Field(default_factory=list)
     labs: list[LabResult] = Field(default_factory=list)

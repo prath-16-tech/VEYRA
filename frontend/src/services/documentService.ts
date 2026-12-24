@@ -4,6 +4,7 @@ import type {
   MedicalDocument,
   OCRExtractedLab,
   OCRExtractedMedication,
+  OCRPatientDetails,
   VerificationStatus,
 } from '../types';
 import { currentDemoUserId, readDemoValue, saveDemoFile, writeDemoValue } from './demoStore';
@@ -126,22 +127,54 @@ function backendDocumentType(value: DocumentType): string {
   return 'other';
 }
 
+function mapPatientDetails(fields: any): OCRPatientDetails | undefined {
+  const patient = fields?.patient_details ?? fields?.patientDetails;
+  if (!patient) return undefined;
+  const read = (field: any): string => typeof field === 'string' ? field : field?.name ?? '';
+  const details: OCRPatientDetails = {
+    name: read(patient.name),
+    patientId: read(patient.patient_id ?? patient.patientId),
+    age: read(patient.age),
+    gender: read(patient.gender),
+  };
+  return Object.values(details).some(Boolean) ? details : undefined;
+}
+
 async function mapBackendDocument(raw: any): Promise<MedicalDocument> {
   let extraction: any = null;
   try { extraction = (await apiClient.get(`/ocr/${raw.id}`)).data; }
   catch (error: any) { if (error?.response?.status !== 404) throw error; }
-  const fields = extraction?.patient_corrected_fields ?? extraction?.structured_fields ?? {};
+  const fields = { ...(extraction?.structured_fields ?? {}), ...(extraction?.patient_corrected_fields ?? {}) };
   const meds = Array.isArray(fields.medications) ? fields.medications : [];
   const labs = Array.isArray(fields.labs) ? fields.labs : [];
+  const parserFlags = Array.isArray(extraction?.structured_fields?.flags)
+    ? extraction.structured_fields.flags.filter((flag: unknown): flag is string => typeof flag === 'string')
+    : [];
+  const extractionState = String(extraction?.status ?? 'not-run');
+  const engine = extraction?.ocr_engine_version ? ` via ${extraction.ocr_engine_version}` : '';
+  const ocrSummary = extraction?.error_message ?? (
+    extraction
+      ? extractionState === 'verified'
+        ? `OCR extraction completed${engine}; this document has already been human verified.`
+        : extractionState === 'failed'
+          ? `OCR failed${engine}. Check the original document and try another scan.`
+          : `OCR ${extractionState}${engine}; review the extracted fields before confirming.`
+      : 'OCR has not been run.'
+  );
   return {
     id: raw.id, title: raw.original_filename.replace(/\.[^/.]+$/, ''),
     documentType: raw.document_type === 'lab_report' ? 'Lab report' : raw.document_type === 'prescription' ? 'Prescription' : 'Other',
     documentDate: raw.created_at.slice(0, 10), uploadedAt: raw.created_at, fileName: raw.original_filename,
     fileSizeKb: Math.round(raw.file_size_bytes / 1024), mimeType: raw.mime_type,
     verificationStatus: raw.status === 'verified' ? 'VERIFIED' : fields._decision === 'rejected' ? 'REJECTED' : 'PENDING_REVIEW',
-    ocrSummary: extraction?.error_message ?? (extraction ? `OCR ${extraction.status}; review each field before confirming.` : 'OCR has not been run.'),
+    ocrSummary,
     extractedMedications: meds.map((m: any) => ({ ...m, id: String(m.id), medicineName: m.medicineName ?? '', strength: m.strength ?? '', dosage: m.dosage ?? '', frequency: m.frequency ?? '', duration: m.duration ?? '', confidence: m.confidence ?? 0, status: m.status ?? 'pending' })),
     extractedLabs: labs.map((l: any) => ({ ...l, id: String(l.id), testName: l.testName ?? '', result: l.result ?? '', units: l.units ?? '', confidence: l.confidence ?? 0, status: l.status ?? 'pending' })),
+    patientDetails: mapPatientDetails(fields),
+    rawText: extraction?.raw_text ?? undefined,
+    extractionProvenance: extraction?.ocr_engine_version ?? undefined,
+    parserFlags,
+    confidenceScore: extraction?.confidence_score ?? undefined,
   };
 }
 
@@ -215,6 +248,7 @@ export const documentService = {
       extractionProvenance: 'paddleocr',
       extractedMedications: (structured.medications ?? []).map((m: any) => ({ ...m, id: String(m.id), medicineName: m.medicineName ?? '', strength: m.strength ?? '', dosage: m.dosage ?? '', frequency: m.frequency ?? '', duration: m.duration ?? '', confidence: Number(m.confidence ?? 0), status: 'pending' as const })),
       extractedLabs: (structured.labs ?? []).map((l: any) => ({ ...l, id: String(l.id), testName: l.testName ?? '', result: l.result ?? '', units: l.units ?? '', confidence: Number(l.confidence ?? 0), status: 'pending' as const })),
+      patientDetails: mapPatientDetails(structured),
     };
     await saveDemoFile(newDoc.id, params.file);
     params.onProgress?.(95);

@@ -228,7 +228,7 @@ def test_full_prescription(prescription_lines):
     para = meds[0]
     assert (para.strength, para.dosage, para.frequency, para.route, para.duration) == (
         "500 mg", "1 tablet", "1-0-1", "oral", "5 days",
-    )  # fmt: skip
+    )
     assert para.instructions == "after food"
     assert para.uncertain is False
     assert para.candidates[0].name == "Paracetamol"
@@ -244,6 +244,40 @@ def test_medication_split_over_two_lines():
     assert meds["med-1"].frequency == "1-0-1"
     assert meds["med-1"].duration == "5 days"
     assert meds["med-2"].medicineName == "Omez"
+
+
+def test_unlabelled_prescription_table_rows_are_parsed():
+    result = parse_prescription(
+        make_lines([
+            "CITY CARE CLINIC",
+            "SAMPLE MEDICAL PRESCRIPTION - FICTIONAL TEST DATA",
+            "Patient: Aarav Sharma",
+            "Age / Gender: 24 years / Male",
+            "Date: 22 December 2026",
+            "Patient ID: DEMO-1024",
+            "Clinical Notes",
+            "Symptoms: Fever, sore throat and cough",
+            "Diagnosis: Viral upper respiratory tract infection (demo text)",
+            "Prescription",
+            "Medicine Dosage Frequency Duration",
+            "Paracetamol 500 mg 1 tablet Twice daily 3 days",
+            "Cetirizine 10 mg 1 tablet Once daily 5 days",
+            "Vitamin C 500 mg 1 tablet Once daily 5 days",
+            "Instructions: Take medicines after food.",
+            "Synthetic test content only; not medical advice.",
+            "Doctor: Dr. Neha Kulkarni",
+            "Registration: DEMO-MH-000123",
+        ])
+    )
+
+    meds = result.medications
+    assert [med.medicineName for med in meds] == ["Paracetamol", "Cetirizine", "Vitamin C"]
+    assert [(med.strength, med.dosage, med.frequency, med.duration) for med in meds] == [
+        ("500 mg", "1 tablet", "twice daily", "3 days"),
+        ("10 mg", "1 tablet", "once daily", "5 days"),
+        ("500 mg", "1 tablet", "once daily", "5 days"),
+    ]
+    assert all(med.status == "pending" for med in meds)
 
 
 def test_advice_lines_are_not_medications():
@@ -318,6 +352,27 @@ def test_date_formats():
         result = parse_prescription(make_lines([text, "Tab Paracetamol 500 mg 1-0-1 x 5 days"]))
         assert result.document_date.value == iso, text
 
+
+
+
+def test_patient_identity_fields_are_extracted_from_labelled_header():
+    lines = make_lines([
+        "CITY CARE CLINIC",
+        ["PATIENT NAME", "DATE"],
+        ["ROHAN SAMPLE", "24 December 2026"],
+        ["PATIENT ID", "DOctor"],
+        ["VEYRA-OCR-TEST-2048", "Dr.Ananya Demo"],
+        ["AGE /GENDER", "REGISTRATION NO."],
+        ["24 years / Male", "DEMO-TEST-0001"],
+        "Tab Paracetamol 500 mg 1 tab BD x 3 days",
+    ])
+    result = parse_prescription(lines)
+
+    assert result.patient_details is not None
+    assert result.patient_details["name"].name == "ROHAN SAMPLE"
+    assert result.patient_details["patient_id"].name == "VEYRA-OCR-TEST-2048"
+    assert result.patient_details["age"].name == "24 years"
+    assert result.patient_details["gender"].name.lower() == "male"
 
 def test_invalid_dates_are_ignored():
     result = parse_prescription(make_lines(["Date: 31/02/2026", "Tab Paracetamol 500 mg 1-0-1 x 5 days"]))

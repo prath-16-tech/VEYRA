@@ -250,7 +250,11 @@ export function UploadDocumentsPage() {
           <form onSubmit={handleUpload} className="space-y-4">
             <FileUpload
               selectedFile={selectedFile}
-              onFileSelect={setSelectedFile}
+              onFileSelect={(file) => {
+                setSelectedFile(file);
+                setUploadError(null);
+                setUploadSuccess(null);
+              }}
             />
 
             <div>
@@ -425,6 +429,54 @@ export function UploadDocumentsPage() {
                 <div className="p-3.5 rounded-xl bg-[#F4F8FF] border border-[#DCE7F5] text-xs text-[#2B486F] flex items-start gap-2">
                   <FileText size={15} className="text-[#2879E8] shrink-0 mt-0.5" />
                   <span>{activeDoc.ocrSummary}</span>
+                </div>
+              )}
+
+              {activeDoc.parserFlags && activeDoc.parserFlags.length > 0 && (
+                <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1" role="status">
+                  <p className="font-bold">OCR parser notes</p>
+                  <ul className="list-disc pl-4 space-y-1">
+                    {activeDoc.parserFlags.map((flag, index) => <li key={`${index}-${flag}`}>{flag}</li>)}
+                  </ul>
+                </div>
+              )}
+
+              {activeDoc.rawText?.trim() && (
+                <div className="rounded-xl border border-[#DCE7F5] bg-white p-4 space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#334E6F]">Extracted text from document</h3>
+                    <div className="flex items-center gap-2 text-[11px] text-[#6B84A3]">
+                      {activeDoc.extractionProvenance && <span>{activeDoc.extractionProvenance}</span>}
+                      {typeof activeDoc.confidenceScore === 'number' && <span>{Math.round(activeDoc.confidenceScore * 100)}% overall confidence</span>}
+                    </div>
+                  </div>
+                  <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-[#F8FBFF] border border-[#E6EFFA] p-3 text-xs leading-5 text-[#203A5D] font-sans">{activeDoc.rawText}</pre>
+                  <p className="text-[11px] text-[#6B84A3]">Compare every extracted value with the original document. OCR text is not a clinical validation.</p>
+                </div>
+              )}
+
+              {medDrafts.length === 0 && labDrafts.length === 0 && activeDoc.rawText?.trim() && (
+                <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900" role="status">
+                  The document text was read, but no structured medication or lab fields were identified. The original OCR text is shown above; do not treat this as a verified medication or lab list.
+                </div>
+              )}
+
+              {activeDoc.patientDetails && (
+                <div className="p-4 rounded-2xl border border-[#DCE7F5] bg-[#F8FBFF] space-y-3">
+                  <div>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#334E6F]">
+                      Patient Details Detected in Document
+                    </h3>
+                    <p className="text-xs text-[#6B84A3] mt-1">
+                      Extracted from the uploaded document. Compare with the source before verification; these details do not change your VEYRA profile.
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                    <div><span className="block text-[#6B84A3]">Patient Name</span><strong className="text-[#0F2544]">{activeDoc.patientDetails.name || '—'}</strong></div>
+                    <div><span className="block text-[#6B84A3]">Patient ID</span><strong className="text-[#0F2544]">{activeDoc.patientDetails.patientId || '—'}</strong></div>
+                    <div><span className="block text-[#6B84A3]">Age</span><strong className="text-[#0F2544]">{activeDoc.patientDetails.age || '—'}</strong></div>
+                    <div><span className="block text-[#6B84A3]">Gender</span><strong className="text-[#0F2544]">{activeDoc.patientDetails.gender || '—'}</strong></div>
+                  </div>
                 </div>
               )}
 
