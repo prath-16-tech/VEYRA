@@ -41,8 +41,4 @@ export default defineConfig({
       },
     }),
   ],
-
-  preview: {
-    allowedHosts: ['veyra-4.onrender.com'],
-  },
 });
