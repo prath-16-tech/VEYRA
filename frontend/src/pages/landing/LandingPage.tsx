@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   Activity,
   ArrowRight,
@@ -24,7 +23,6 @@ import { MedicalIntelligenceScene } from '../../components/three/MedicalIntellig
 import { useSmoothScroll } from '../../hooks/useSmoothScroll';
 import './LandingPage.css';
 
-gsap.registerPlugin(ScrollTrigger);
 
 const HOW_IT_WORKS_STEPS = [
   {
@@ -114,26 +112,24 @@ export function LandingPage() {
         delay: 0.2,
         ease: 'power3.out',
       });
-
-      gsap.utils.toArray<HTMLElement>('.reveal-section').forEach((section) => {
-        const items = section.querySelectorAll('.reveal-item');
-        if (items.length === 0) return;
-        gsap.from(items, {
-          y: 26,
-          opacity: 0,
-          duration: 0.7,
-          stagger: 0.09,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 82%',
-            once: true,
-          },
-        });
-      });
     }, rootRef);
 
-    return () => ctx.revert();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        observer.unobserve(target);
+        target.animate(
+          [{ opacity: 0, translate: '0 26px' }, { opacity: 1, translate: '0 0' }],
+          { duration: 700, easing: 'ease-out' }
+        );
+      });
+    });
+    rootRef.current?.querySelectorAll('.reveal-item').forEach((item) => observer.observe(item));
+
+    return () => {
+      observer.disconnect();
+      ctx.revert();
+    };
   }, []);
 
   return (
