@@ -5,7 +5,7 @@ import {
   Activity,
   ArrowRight,
   CheckCircle2,
-  Clock,
+
   FileCheck2,
   HeartPulse,
   Lock,
@@ -22,8 +22,9 @@ import { Footer } from '../../components/layout/Footer';
 import { MedicalIntelligenceScene } from '../../components/three/MedicalIntelligenceScene';
 import { useSmoothScroll } from '../../hooks/useSmoothScroll';
 import './LandingPage.css';
+import { HeroShowcase } from './HeroShowcase';
 import { Object3D } from '../../components/experience/Object3D';
-import { HeroDecor, Journey, ScrollProgress, RotatingWord, PortalSwitch, SectionGuide } from './LandingExtras';
+import { Journey, ScrollProgress, PortalSwitch, SectionGuide } from './LandingExtras';
 
 
 const HOW_IT_WORKS_STEPS = [
@@ -142,75 +143,15 @@ export function LandingPage() {
 
       <main className="flex-1">
         {/* 2. CINEMATIC HERO SECTION */}
-        <section className="relative overflow-hidden veyra-hero-bg text-white">
-          <HeroDecor />
-          <div className="absolute inset-0 veyra-grid-dark opacity-70 pointer-events-none" />
-          <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#2879E8]/25 blur-3xl veyra-orb-drift pointer-events-none" />
-          <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-[#55C8FF]/15 blur-3xl veyra-orb-drift-slow pointer-events-none" />
-
-          <div className="relative max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24 lg:py-28 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="hero-stagger inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/8 border border-[#55C8FF]/30 text-xs font-semibold text-[#A7DBFF] backdrop-blur-md">
-                <span className="w-2 h-2 rounded-full bg-[#55C8FF] shadow-[0_0_10px_#55C8FF]" />
-                AI-Assisted Connected Healthcare Platform
-              </div>
-
-              <h1 className="hero-stagger font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-white">
-                Your health,{' '}
-                <span className="bg-gradient-to-r from-[#63C9F5] via-[#9BE2FF] to-white bg-clip-text text-transparent">
-                  <RotatingWord />
-                </span>
-              </h1>
-
-              <p className="hero-stagger text-base sm:text-lg text-[#BDD1EA] max-w-xl leading-relaxed">
-                VEYRA connects scattered medical documents, human-verified health information,
-                evidence-backed medicine safety, and consent-controlled patient-doctor collaboration.
-              </p>
-
-              <div className="hero-stagger flex flex-wrap items-center gap-3.5 pt-2">
-                <a
-                  href="#how-it-works"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#1760CE] to-[#2879E8] hover:from-[#1D6CE0] hover:to-[#3A8BFF] text-white text-sm font-semibold shadow-[0_14px_32px_rgba(40,121,232,0.35)] transition-all hover:-translate-y-0.5"
-                >
-                  Explore VEYRA
-                  <ArrowRight size={16} />
-                </a>
-                <button
-                  type="button"
-                  onClick={() => navigate('/login?role=PATIENT')}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white text-[#07152E] hover:bg-[#EAF2FC] text-sm font-semibold transition-all hover:-translate-y-0.5 cursor-pointer"
-                >
-                  Enter as Patient
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigate('/login?role=DOCTOR')}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/8 hover:bg-white/15 border border-white/25 hover:border-[#63C9F5] text-white text-sm font-semibold transition-all hover:-translate-y-0.5 cursor-pointer"
-                >
-                  Enter as Doctor
-                </button>
-              </div>
-
-              <div className="hero-stagger pt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#9BB6D9]">
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck size={15} className="text-[#55C8FF]" />
-                  Your records. Your control. Your consent.
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock size={15} className="text-[#55C8FF]" />
-                  Time-bound doctor access
-                </span>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 hero-card-animate">
-              <MedicalIntelligenceScene />
-            </div>
-          </div>
-        </section>
+        <HeroShowcase />
 
         {/* 3. VEYRA INTRODUCTION */}
         <Journey />
+
+        {/* Health intelligence card (moved from the old hero) */}
+        <div className="max-w-xl mx-auto px-5 py-16">
+          <MedicalIntelligenceScene />
+        </div>
 
         <section id="about" className="reveal-section py-20 bg-white border-b border-[#E1EAF5]">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">

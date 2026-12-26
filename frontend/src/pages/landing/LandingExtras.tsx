@@ -89,7 +89,7 @@ export function PortalSwitch() {
 }
 
 const GUIDE: [string, string][] = [
-  ['.veyra-hero-bg', 'Start here: enter the patient or doctor portal.'],
+  ['.vh', 'Start here: enter the patient or doctor portal.'],
   ['.vx-journey', 'Click a step to see how a record moves through VEYRA.'],
   ['#about', 'What VEYRA is and the problem it addresses.'],
   ['#how-it-works', 'The steps from a paper document to a verified record.'],
