@@ -22,6 +22,8 @@ import { Footer } from '../../components/layout/Footer';
 import { MedicalIntelligenceScene } from '../../components/three/MedicalIntelligenceScene';
 import { useSmoothScroll } from '../../hooks/useSmoothScroll';
 import './LandingPage.css';
+import { Object3D } from '../../components/experience/Object3D';
+import { HeroDecor, Journey, ScrollProgress, RotatingWord, PortalSwitch, SectionGuide } from './LandingExtras';
 
 
 const HOW_IT_WORKS_STEPS = [
@@ -133,12 +135,15 @@ export function LandingPage() {
   }, []);
 
   return (
-    <div ref={rootRef} className="min-h-screen flex flex-col bg-[#F5F9FF]">
+    <div ref={rootRef} className="vx-page min-h-screen flex flex-col bg-[#F5F9FF]">
+      <ScrollProgress />
+      <SectionGuide />
       <Navbar />
 
       <main className="flex-1">
         {/* 2. CINEMATIC HERO SECTION */}
         <section className="relative overflow-hidden veyra-hero-bg text-white">
+          <HeroDecor />
           <div className="absolute inset-0 veyra-grid-dark opacity-70 pointer-events-none" />
           <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#2879E8]/25 blur-3xl veyra-orb-drift pointer-events-none" />
           <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-[#55C8FF]/15 blur-3xl veyra-orb-drift-slow pointer-events-none" />
@@ -153,7 +158,7 @@ export function LandingPage() {
               <h1 className="hero-stagger font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-white">
                 Your health,{' '}
                 <span className="bg-gradient-to-r from-[#63C9F5] via-[#9BE2FF] to-white bg-clip-text text-transparent">
-                  all in one place.
+                  <RotatingWord />
                 </span>
               </h1>
 
@@ -205,6 +210,8 @@ export function LandingPage() {
         </section>
 
         {/* 3. VEYRA INTRODUCTION */}
+        <Journey />
+
         <section id="about" className="reveal-section py-20 bg-white border-b border-[#E1EAF5]">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5 reveal-item">
@@ -318,6 +325,8 @@ export function LandingPage() {
                 Purpose-built spaces for the people who receive care and the clinicians who deliver it.
               </p>
             </div>
+
+            <PortalSwitch />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-7 max-w-5xl mx-auto">
               {/* Patient Card */}
@@ -459,6 +468,7 @@ export function LandingPage() {
 
         {/* 8. FINAL CTA */}
         <section className="reveal-section py-20 bg-gradient-to-r from-[#07152E] via-[#0E2854] to-[#15458E] text-white relative overflow-hidden">
+          <div className="vx-final"><Object3D kind="summary" /></div>
           <div className="absolute inset-0 veyra-grid-dark opacity-45 pointer-events-none" />
           <div className="relative max-w-4xl mx-auto px-5 sm:px-8 text-center space-y-6 reveal-item">
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">
