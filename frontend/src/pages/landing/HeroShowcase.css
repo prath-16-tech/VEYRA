@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap');
+.vh{position:relative;overflow:hidden;padding:3rem max(1.25rem,calc((100% - 80rem)/2)) 2rem;color:#07152e;background:radial-gradient(ellipse 45% 55% at 78% 35%,#0b46c4,#06205c 70%,transparent 71%),radial-gradient(ellipse 50% 40% at 95% 80%,rgba(56,189,248,.55),transparent 70%),linear-gradient(110deg,#fff,#dceaff 55%,#b8d4ff)}
+.vh-main{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;align-items:center}
+.vh em{font-style:italic;color:#1d4ed8}
+.vh-eyebrow{font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:#3b5b8c}
+.vh h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(2.8rem,6vw,5rem);line-height:1.02;margin:1rem 0;min-height:3.1em}
+.vh-text{max-width:30rem;color:#33507d;line-height:1.7}
+.vh-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+.vh-actions>*{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:999px;border:1px solid #1d4ed8;font-weight:600;font-size:.9rem;cursor:pointer;transition:.2s}
+.vh-actions>*:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(29,78,216,.25)}
+.vh-primary{background:#0b2f8a;color:#fff}
+.vh-stage{position:relative;height:540px}
+.vh-stage svg{width:100%;height:100%}
+.vh-plate{fill:rgba(255,255,255,.12);stroke:#7dd3fc;stroke-width:2}
+.vh-rings{fill:none;stroke:#bae6fd;stroke-width:1.5;stroke-dasharray:220 60;animation:vhSpin 9s linear infinite}
+@keyframes vhSpin{to{stroke-dashoffset:-1120}}
+.vh-heart{transform-origin:208px 160px;animation:vhPulse 1.6s ease-in-out infinite}
+@keyframes vhPulse{50%{transform:scale(1.3)}}
+.vh-chip{position:absolute;display:flex;align-items:center;gap:.5rem;padding:.8rem 1rem;border-radius:14px;background:rgba(255,255,255,.85);border:1px solid #fff;box-shadow:0 14px 30px rgba(3,18,60,.3);font-size:.85rem;font-weight:600;color:#0b2559;cursor:pointer;animation:vhFloat 4s ease-in-out infinite alternate}
+.vh-chip:hover{background:#1d4ed8;color:#fff}
+@keyframes vhFloat{to{translate:0 -14px}}
+.vh-bar{position:relative;display:grid;grid-template-columns:1fr 1.5fr repeat(3,auto);gap:1.5rem;align-items:center;padding:1.5rem 2rem;border-radius:24px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);box-shadow:0 20px 45px rgba(6,32,92,.2)}
+.vh-bar h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:2rem;line-height:1.1}
+.vh-bar p{font-size:.9rem;color:#33507d}
+.vh-bar span{display:flex;flex-direction:column;align-items:center;gap:.4rem;font-size:.8rem;color:#0b2f8a}
+@media(max-width:900px){.vh-bar{grid-template-columns:1fr}.vh-chip{padding:.5rem .6rem;font-size:.7rem}}
+@media(prefers-reduced-motion:reduce){.vh-rings,.vh-heart,.vh-chip{animation:none}}
+
+/* Light navbar to match */
+@media(min-width:768px){
+  .vx-page header{background:rgba(255,255,255,.95)!important;box-shadow:0 6px 20px rgba(6,32,92,.1)!important}
+  .vx-page header :is(a,nav a,span){color:#0b2559}
+  .vx-page header a[class*="gradient"],.vx-page header a[class*="gradient"] *{color:#fff}
+}
+
+/* Fit the hero into one laptop screen */
+@media(min-width:901px){
+  .vh{padding-top:1.25rem;padding-bottom:1rem}
+  .vh-main{grid-template-columns:1fr 1.15fr;gap:2rem}
+  .vh h1{font-size:clamp(2.6rem,7.5vh,4.5rem);margin:.5rem 0}
+  .vh-text{line-height:1.55}
+  .vh-actions{margin-top:1rem}
+  .vh-stage{height:clamp(360px,58vh,520px)}
+  .vh-stage .vh-chip:nth-of-type(-n+3){left:0!important}
+  .vh-stage .vh-chip:nth-of-type(n+4){left:auto!important;right:0}
+  .vh-bar{padding:.9rem 1.5rem}
+  .vh-bar h2{font-size:1.6rem}
+}
+
+/* Clean structure: even cards, normal icons, one neat panel */
+.vh{background:linear-gradient(120deg,#ffffff,#eaf2ff 55%,#d6e6ff)}
+.vh h1{min-height:2.1em}
+.vh-stage{border-radius:32px;background:radial-gradient(circle at 50% 35%,#1457d9,#08286e 55%,#061a4a);box-shadow:0 24px 50px rgba(6,32,92,.3);overflow:hidden}
+.vh-stage>svg{width:100%;height:92%;margin-top:4%}
+.vh-stage .vh-chip svg{width:18px;height:18px;margin:0;flex:none}
+.vh-stage .vh-chip{width:188px;height:48px;padding:0 .9rem;justify-content:flex-start;white-space:nowrap;font-size:.82rem}
+.vh-stage .vh-chip svg:last-child{margin-left:auto;width:14px}
+.vh-stage .vh-chip:nth-of-type(-n+3){left:18px!important}
+.vh-stage .vh-chip:nth-of-type(n+4){left:auto!important;right:18px}
+.vh-stage .vh-chip:nth-of-type(3n+1){top:16%!important}
+.vh-stage .vh-chip:nth-of-type(3n+2){top:44%!important}
+.vh-stage .vh-chip:nth-of-type(3n){top:72%!important}
+@media(max-width:900px){.vh-stage .vh-chip{width:140px;font-size:.68rem}}
+
+/* Hero fills the whole first screen */
+.vh{display:flex;flex-direction:column;min-height:calc(100vh - 80px);padding-bottom:2rem}
+.vh-main{flex:1}
+.vh-bar{margin-top:1.75rem}

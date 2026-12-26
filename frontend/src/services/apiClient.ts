@@ -14,6 +14,9 @@ export function setAppMode(mode: 'demo' | 'real') {
   sessionStorage.removeItem('veyra_session_v1');
 }
 
+// Real backend for login, signup and documents. Other pages stay on demo data.
+export const USE_REAL_CORE = import.meta.env.VITE_REAL_CORE === 'true';
+
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
   timeout: 90000,

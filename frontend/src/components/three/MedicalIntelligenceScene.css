@@ -11,3 +11,8 @@
 .veyra-intel__detail small{color:#4b648f}
 .veyra-intel__detail-icon{background:#e3edff;color:#1d4ed8}
 .veyra-intel__detail-status{color:#1d4ed8}
+
+.veyra-intel--compact{background:linear-gradient(135deg,#06205c,#1d4ed8 60%,#0891b2)}
+.veyra-intel--compact .veyra-intel__top{color:#fff}
+
+.veyra-intel--compact{max-width:none}

@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
 import { FileText, HeartPulse, Pill, ShieldCheck } from 'lucide-react';
 import { Helix3D } from './Helix3D';
+import { Object3D } from '../experience/Object3D';
 import './MedicalIntelligenceScene.css';
 
 type Props = { compact?: boolean; label?: string };
@@ -34,7 +35,7 @@ export function MedicalIntelligenceScene({ compact = false, label = 'Connected m
       <div className="veyra-intel__top"><span className="veyra-intel__pulse" /> LIVE HEALTH INTELLIGENCE <span className="veyra-intel__topline" /></div>
       <div ref={sceneRef} className="veyra-intel__stage" onMouseMove={move} onMouseLeave={reset}>
         <div className="veyra-intel__grid" />
-        <Helix3D />
+        {compact ? <Object3D kind="atom" /> : <Helix3D />}
         {nodes.map(({ name, icon: Icon }, index) => (
           <button key={name} type="button" className={`veyra-intel__node veyra-intel__node--${index + 1} ${active === name ? 'is-active' : ''}`} onClick={() => setActive(name)} aria-pressed={active === name}>
             <Icon size={17} /><span>{name}</span>

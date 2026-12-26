@@ -507,7 +507,7 @@ export function UploadDocumentsPage() {
                                 med.confidence >= 0.85 ? 'blue' : 'amber'
                               }
                             >
-                              {Math.round(med.confidence * 100)}% confidence
+                              {med.confidence ? `${Math.round(med.confidence * 100)}% confidence` : 'Read from PDF'}
                             </Badge>
                             {med.uncertain && (
                               <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-800">
